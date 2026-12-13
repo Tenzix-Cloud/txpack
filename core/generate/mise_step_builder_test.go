@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/resolver"
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
 	"github.com/stretchr/testify/require"
 )
 

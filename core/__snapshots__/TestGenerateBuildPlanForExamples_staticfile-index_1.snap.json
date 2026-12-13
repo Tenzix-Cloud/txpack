@@ -1,12 +1,12 @@
 {
  "deploy": {
   "base": {
-   "image": "ghcr.io/railwayapp/railpack-runtime:mise-2026.12.3"
+   "image": "ghcr.io/tenzix-cloud/txpack-runtime:mise-2026.12.3"
   },
   "inputs": [
    {
     "include": [
-     "/railpack/caddy"
+     "/txpack/caddy"
     ],
     "step": "packages:caddy"
    },
@@ -19,25 +19,25 @@
   ],
   "startCommand": "caddy run --config Caddyfile --adapter caddyfile 2\u003e\u00261",
   "variables": {
-   "RAILPACK_VERSION": "dev"
+   "TXPACK_VERSION": "dev"
   }
  },
  "steps": [
   {
    "commands": [
     {
-     "cmd": "mise install-into caddy@2.11.9 /railpack/caddy"
+     "cmd": "mise install-into caddy@2.11.9 /txpack/caddy"
     },
     {
-     "path": "/railpack/caddy"
+     "path": "/txpack/caddy"
     },
     {
-     "path": "/railpack/caddy/bin"
+     "path": "/txpack/caddy/bin"
     }
    ],
    "inputs": [
     {
-     "image": "ghcr.io/railwayapp/railpack-builder:mise-2026.12.3"
+     "image": "ghcr.io/tenzix-cloud/txpack-builder:mise-2026.12.3"
     }
    ],
    "name": "packages:caddy",

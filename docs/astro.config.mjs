@@ -7,14 +7,15 @@ import starlightPageActions from "starlight-page-actions";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://railpack.com",
+  // used for absolute links in the sitemap and llms.txt
+  site: process.env.DOCS_SITE_URL ?? "http://localhost:4321",
 
   redirects: {
     "/architecture/buildkit": "/platforms/buildkit",
     "/architecture/caching": "/platforms/caching",
     "/architecture/recommendations": "/config/recommendations",
-    "/guides/running-railpack-in-production":
-      "/platforms/running-railpack-in-production",
+    "/guides/running-txpack-in-production":
+      "/platforms/running-txpack-in-production",
     "/reference/frontend": "/platforms/buildkit-frontend",
     "/resolving-errors": "/config/resolving-errors",
   },
@@ -26,16 +27,16 @@ export default defineConfig({
 
   integrations: [
     starlight({
-      title: "Railpack Docs",
+      title: "TxPack Docs",
       social: [
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/railwayapp/railpack",
+          href: "https://github.com/Tenzix-Cloud/txpack",
         },
       ],
       editLink: {
-        baseUrl: "https://github.com/railwayapp/railpack/edit/main/docs/",
+        baseUrl: "https://github.com/Tenzix-Cloud/txpack/edit/main/docs/",
       },
       favicon: "/favicon.svg?v=2",
       customCss: [
@@ -50,7 +51,7 @@ export default defineConfig({
         "@fontsource/jetbrains-mono/500.css",
       ],
       expressiveCode: {
-        // Shell blocks use terminal frames so we can render a Railway-style
+        // Shell blocks use terminal frames so we can render a custom
         // top bar (label left, copy right). Other langs keep auto/code frames.
         defaultProps: {
           overridesByLang: {
@@ -61,7 +62,7 @@ export default defineConfig({
         },
         styleOverrides: {
           borderRadius: "0.5rem",
-          // Match railpack.com code metrics
+          // Match the body code metrics
           codeFontFamily: "var(--font-mono)",
           codeFontSize: "0.875rem",
           codeLineHeight: "1.75",
@@ -78,11 +79,11 @@ export default defineConfig({
           position: "table-of-contents",
         }),
         starlightLlmsTxt({
-          projectName: "Railpack",
+          projectName: "TxPack",
           description:
             "Zero-config application builder that analyzes code and builds an image. Built on BuildKit with support for Node, Python, Go, PHP, and more.",
           details:
-            "Railpack provides a seamless way to build container images from your source code without complex configuration. It automatically detects your project type and generates appropriate build steps.",
+            "TxPack provides a seamless way to build container images from your source code without complex configuration. It automatically detects your project type and generates appropriate build steps.",
           customSets: [
             {
               label: "Languages Reference",
@@ -93,7 +94,7 @@ export default defineConfig({
             {
               label: "Architecture",
               description:
-                "Technical details about Railpack's internal architecture",
+                "Technical details about TxPack's internal architecture",
               paths: ["architecture/**"],
             },
             {
@@ -104,7 +105,7 @@ export default defineConfig({
             {
               label: "Platforms",
               description:
-                "Documentation for integrating Railpack into hosting platforms",
+                "Documentation for integrating TxPack into hosting platforms",
               paths: ["platforms/**"],
             },
             {
@@ -114,7 +115,7 @@ export default defineConfig({
             },
             {
               label: "Deploying",
-              description: "Deployment guides for Railway and GitHub Actions",
+              description: "Deployment guide for GitHub Actions",
               paths: ["deploying/**"],
             },
             {
@@ -125,19 +126,14 @@ export default defineConfig({
           ],
           optionalLinks: [
             {
-              label: "Railpack GitHub Repository",
+              label: "TxPack GitHub Repository",
+              url: "https://github.com/Tenzix-Cloud/txpack",
+              description: "Source code and issue tracking for TxPack",
+            },
+            {
+              label: "Railpack",
               url: "https://github.com/railwayapp/railpack",
-              description: "Source code and issue tracking for Railpack",
-            },
-            {
-              label: "Railway",
-              url: "https://railway.com",
-              description: "Cloud platform that created Railpack",
-            },
-            {
-              label: "Railway Railpack Guide",
-              url: "https://docs.railway.com/guides/build-configuration#railpack",
-              description: "How to use Railpack on Railway platform",
+              description: "Upstream project that TxPack is forked from",
             },
           ],
           promote: ["index*", "getting-started*", "installation*", "config/**"],
@@ -212,7 +208,6 @@ export default defineConfig({
         {
           label: "Deploying",
           items: [
-            { label: "Railway", link: "/deploying/railway" },
             { label: "GitHub Actions", link: "/deploying/github-actions" },
           ],
         },
@@ -247,12 +242,12 @@ export default defineConfig({
           label: "Platforms",
           items: [
             {
-              label: "Build with Railpack",
-              link: "/platforms/build-with-railpack",
+              label: "Build with TxPack",
+              link: "/platforms/build-with-txpack",
             },
             {
-              label: "Running Railpack in Production",
-              link: "/platforms/running-railpack-in-production",
+              label: "Running TxPack in Production",
+              link: "/platforms/running-txpack-in-production",
             },
             {
               label: "BuildKit Frontend",

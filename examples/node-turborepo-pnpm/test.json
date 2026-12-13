@@ -1,7 +1,7 @@
 [
   {
     "envs": {
-      "RAILPACK_START_CMD": "pnpm --filter web start"
+      "TXPACK_START_CMD": "pnpm --filter web start"
     },
     "httpCheck": {
       "path": "/",

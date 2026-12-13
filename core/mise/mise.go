@@ -13,14 +13,14 @@ import (
 	"strings"
 
 	"github.com/BurntSushi/toml"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 	"github.com/alexflint/go-filemutex"
 	"github.com/charmbracelet/log"
-	"github.com/railwayapp/railpack/internal/utils"
 )
 
 const (
-	InstallDir                = "/tmp/railpack/mise"
-	TestInstallDir            = "/tmp/railpack/mise-test"
+	InstallDir                = "/tmp/txpack/mise"
+	TestInstallDir            = "/tmp/txpack/mise-test"
 	IdiomaticVersionFileTools = "python,node,ruby,elixir,go,java,yarn,pnpm,bun,deno,dotnet,rust"
 	// applied only to the first GetLatestVersion check to skip very recent releases
 	MinimumReleaseAge = "14d"
@@ -224,7 +224,7 @@ func (m *Mise) runCmdWithEnv(extraEnv []string, args ...string) (string, error) 
 
 	// Mise also discovers configs from process CWD, not only --cd. Run outside the monorepo so
 	// host mise.toml (e.g. locked=true) does not pollute app version resolution.
-	// cacheDir is the install root for the host mise binary (e.g. /tmp/railpack/mise).
+	// cacheDir is the install root for the host mise binary (e.g. /tmp/txpack/mise).
 	cmd.Dir = m.cacheDir
 
 	// https://github.com/jdx/mise/blob/main/src/dirs.rs

@@ -1,14 +1,14 @@
 ---
 title: Caching
-description: Understanding Railpack's caching mechanisms
+description: Understanding TxPack's caching mechanisms
 ---
 
-Railpack uses both BuildKit layer and mount caches to speed up successive
+TxPack uses both BuildKit layer and mount caches to speed up successive
 builds.
 
 ## Layer Cache
 
-Railpack uses BuildKit's layer cache and avoids busting the cache
+TxPack uses BuildKit's layer cache and avoids busting the cache
 when possible. Cache busting events are defined in a granular way as part of the
 [steps commands list](/architecture/overview/#build-step). These include:
 
@@ -19,10 +19,10 @@ when possible. Cache busting events are defined in a granular way as part of the
 
 ### Cache Backends
 
-Railpack supports all [BuildKit cache
+TxPack supports all [BuildKit cache
 backends](https://docs.docker.com/build/cache/backends/).
 
-- `railpack build` supports the same CLI arguments as `docker buildx` for cache
+- `txpack build` supports the same CLI arguments as `docker buildx` for cache
   import/export. See the [CLI reference](/reference/cli/#build) for more
   information.
 - Cache import/export references are supported when using the frontend directly

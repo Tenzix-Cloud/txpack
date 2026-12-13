@@ -3,10 +3,10 @@ package core
 import (
 	"testing"
 
-	"github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/logger"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/core/providers"
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/logger"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/providers"
 	"github.com/stretchr/testify/require"
 )
 

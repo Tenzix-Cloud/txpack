@@ -1,9 +1,9 @@
 ---
 title: Shell Scripts
-description: Deploy applications using shell scripts with Railpack
+description: Deploy applications using shell scripts with TxPack
 ---
 
-Railpack can deploy applications that use shell scripts as their entry point.
+TxPack can deploy applications that use shell scripts as their entry point.
 
 ## Detection
 
@@ -11,7 +11,7 @@ Your project will be automatically detected as a shell script application if any
 of these conditions are met:
 
 - A `start.sh` script exists in the root directory
-- The `RAILPACK_SHELL_SCRIPT` environment variable is set to a valid script file
+- The `TXPACK_SHELL_SCRIPT` environment variable is set to a valid script file
 
 ## Script File
 
@@ -25,7 +25,7 @@ echo "Hello world..."
 
 ## Shell Interpreter Detection
 
-Railpack automatically detects which shell interpreter to use by reading the
+TxPack automatically detects which shell interpreter to use by reading the
 shebang line in your script. The following shells are supported:
 
 | Shell  | Shebang Example      | Notes                            |
@@ -45,27 +45,27 @@ may need to install them manually in your script or use a supported shell.
 
 ## Custom Installation
 
-You can use the `RAILPACK_INSTALL_CMD` environment variable to run a custom installation command before the build step. This is useful for creating configuration files, downloading artifacts, or setting up the environment.
+You can use the `TXPACK_INSTALL_CMD` environment variable to run a custom installation command before the build step. This is useful for creating configuration files, downloading artifacts, or setting up the environment.
 
 ```bash
-RAILPACK_INSTALL_CMD="mkdir -p config && echo 'production=true' > config/settings.conf"
+TXPACK_INSTALL_CMD="mkdir -p config && echo 'production=true' > config/settings.conf"
 ```
 
 You can also execute a custom script from your repository:
 
 ```bash
-RAILPACK_INSTALL_CMD="bash setup.sh"
+TXPACK_INSTALL_CMD="bash setup.sh"
 ```
 
 Files created during this step are available in the build step and the final image.
 
 ## Additional Packages
 
-You can install additional packages using the `RAILPACK_PACKAGES` environment variable for Mise-supported tools, and `RAILPACK_BUILD_APT_PACKAGES` or `RAILPACK_DEPLOY_APT_PACKAGES` for system packages.
+You can install additional packages using the `TXPACK_PACKAGES` environment variable for Mise-supported tools, and `TXPACK_BUILD_APT_PACKAGES` or `TXPACK_DEPLOY_APT_PACKAGES` for system packages.
 
 ```bash
-RAILPACK_PACKAGES="jq@latest python@3.11"
-RAILPACK_DEPLOY_APT_PACKAGES="ffmpeg"
+TXPACK_PACKAGES="jq@latest python@3.11"
+TXPACK_DEPLOY_APT_PACKAGES="ffmpeg"
 ```
 
 For more details, see the [environment variables documentation](/config/environment-variables).
@@ -74,4 +74,4 @@ For more details, see the [environment variables documentation](/config/environm
 
 | Variable | Description | Example |
 | :--- | :--- | :--- |
-| `RAILPACK_SHELL_SCRIPT` | Specify a custom shell script to execute | `deploy.sh` |
+| `TXPACK_SHELL_SCRIPT` | Specify a custom shell script to execute | `deploy.sh` |

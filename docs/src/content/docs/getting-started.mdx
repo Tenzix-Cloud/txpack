@@ -1,13 +1,12 @@
 ---
 title: Getting Started
-description: How to get up and running with Railpack
+description: How to get up and running with TxPack
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-The easiest way to use Railpack is to deploy on a platform like Railway. Builds
-should work out of the box with minimal configuration. From there, you can see
-the docs for each language that Railpack supports.
+Builds should work out of the box with minimal configuration. See the docs for
+each language that TxPack supports.
 
 - [Node](languages/node)
 - [Python](languages/python)
@@ -27,23 +26,23 @@ the docs for each language that Railpack supports.
 
 ---
 
-If you want to run Railpack locally, follow the steps below. Follow [this
-guide](/platforms/running-railpack-in-production) if you want to run Railpack on
+If you want to run TxPack locally, follow the steps below. Follow [this
+guide](/platforms/running-txpack-in-production) if you want to run TxPack on
 a platform in production.
 
 ## Installation
 
-Install Railpack on Mac or Linux from GH releases ([or install with another
+Install TxPack on Mac or Linux from GH releases ([or install with another
 method](/installation)).
 
 ```sh
-curl -sSL https://railpack.com/install.sh | sh
+curl -sSL https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/install.sh | sh
 ```
 
-Confirm that Railpack is installed correctly:
+Confirm that TxPack is installed correctly:
 
 ```sh
-railpack --help
+txpack --help
 ```
 
 ## Help
@@ -61,15 +60,15 @@ docker run --rm --privileged -d --name buildkit moby/buildkit
 export BUILDKIT_HOST='docker-container://buildkit'
 ```
 
-Now you can build your image using Railpack:
+Now you can build your image using TxPack:
 
 ```sh
-railpack build ./path/to/project
+txpack build ./path/to/project
 ```
 
 For a remote BuildKit host on a different CPU architecture, set `--platform`
 to an architecture supported by the remote builder.
 
-_(there are many examples in the [Railpack
-repo](https://github.com/railwayapp/railpack/tree/main/examples) that you can
+_(there are many examples in the [TxPack
+repo](https://github.com/Tenzix-Cloud/txpack/tree/main/examples) that you can
 test with)_

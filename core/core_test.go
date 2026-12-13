@@ -10,11 +10,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/logger"
+	"github.com/Tenzix-Cloud/txpack/core/mise"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 	"github.com/gkampitakis/go-snaps/snaps"
-	"github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/logger"
-	"github.com/railwayapp/railpack/core/mise"
-	"github.com/railwayapp/railpack/core/plan"
 	"github.com/stretchr/testify/require"
 )
 
@@ -143,13 +143,13 @@ func TestGenerateBuildPlan_DisableCachesRequiresEnvironmentArgument(t *testing.T
 	userApp, err := app.NewApp("../examples/java-gradle")
 	require.NoError(t, err)
 
-	t.Setenv("RAILPACK_DISABLE_CACHES", "gradle")
+	t.Setenv("TXPACK_DISABLE_CACHES", "gradle")
 	buildResult, err := GenerateBuildPlan(userApp, app.NewEnvironment(nil), &GenerateBuildPlanOptions{})
 	require.NoError(t, err)
 	require.True(t, buildResult.Success)
 	require.Contains(t, buildResult.Plan.Caches, "gradle")
 
-	envVars := map[string]string{"RAILPACK_DISABLE_CACHES": "gradle"}
+	envVars := map[string]string{"TXPACK_DISABLE_CACHES": "gradle"}
 	buildResult, err = GenerateBuildPlan(userApp, app.NewEnvironment(&envVars), &GenerateBuildPlanOptions{})
 	require.NoError(t, err)
 	require.True(t, buildResult.Success)
@@ -168,7 +168,7 @@ func TestGenerateConfigFromFile_NotFound(t *testing.T) {
 	env := app.NewEnvironment(nil)
 	l := logger.NewLogger()
 
-	options := &GenerateBuildPlanOptions{ConfigFilePath: "does-not-exist.railpack.json"}
+	options := &GenerateBuildPlanOptions{ConfigFilePath: "does-not-exist.txpack.json"}
 	cfg, genErr := GenerateConfigFromFile(userApp, env, options, l)
 
 	require.Error(t, genErr, "expected an error when explicit config file does not exist")
@@ -183,11 +183,49 @@ func TestGenerateConfigFromFile_Malformed(t *testing.T) {
 	env := app.NewEnvironment(nil)
 	l := logger.NewLogger()
 
-	options := &GenerateBuildPlanOptions{ConfigFilePath: "railpack.malformed.json"}
+	options := &GenerateBuildPlanOptions{ConfigFilePath: "txpack.malformed.json"}
 	cfg, genErr := GenerateConfigFromFile(userApp, env, options, l)
 
 	require.Error(t, genErr, "expected an error for malformed JSON config file")
 	require.Nil(t, cfg, "config should be nil on error")
+}
+
+func TestGenerateConfigFromFile_FallsBackToRailpackConfig(t *testing.T) {
+	tests := []struct {
+		name             string
+		files            map[string]string
+		expectedStartCmd string
+	}{
+		{
+			name:             "reads railpack.json when txpack.json is absent",
+			files:            map[string]string{"railpack.json": `{"deploy":{"startCommand":"legacy"}}`},
+			expectedStartCmd: "legacy",
+		},
+		{
+			name: "prefers txpack.json when both exist",
+			files: map[string]string{
+				"railpack.json": `{"deploy":{"startCommand":"legacy"}}`,
+				"txpack.json":   `{"deploy":{"startCommand":"current"}}`,
+			},
+			expectedStartCmd: "current",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			tempDir := t.TempDir()
+			for name, contents := range tt.files {
+				require.NoError(t, os.WriteFile(filepath.Join(tempDir, name), []byte(contents), 0644))
+			}
+			userApp, err := app.NewApp(tempDir)
+			require.NoError(t, err)
+
+			cfg, err := GenerateConfigFromFile(userApp, app.NewEnvironment(nil), &GenerateBuildPlanOptions{}, logger.NewLogger())
+
+			require.NoError(t, err)
+			require.Equal(t, tt.expectedStartCmd, cfg.Deploy.StartCmd)
+		})
+	}
 }
 
 func TestGetConfig_MergesEnvironmentAndFileSecrets(t *testing.T) {
@@ -337,7 +375,7 @@ func TestGenerateBuildPlan_StaticSiteMetadataKeepsAnAbsoluteRoot(t *testing.T) {
 	userApp, err := app.NewApp("../examples/staticfile-index")
 	require.NoError(t, err)
 	// Caddy serves an absolute root as given, not under /app.
-	env := app.NewEnvironment(&map[string]string{"RAILPACK_STATIC_FILE_ROOT": "/srv/site"})
+	env := app.NewEnvironment(&map[string]string{"TXPACK_STATIC_FILE_ROOT": "/srv/site"})
 	buildResult, err := GenerateBuildPlan(userApp, env, &GenerateBuildPlanOptions{})
 	require.NoError(t, err)
 	require.True(t, buildResult.Success)

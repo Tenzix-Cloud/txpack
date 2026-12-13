@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/railwayapp/railpack/core/app"
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 	"github.com/stretchr/testify/require"
 )
 

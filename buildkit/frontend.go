@@ -1,4 +1,4 @@
-// for platforms: used by `ghcr.io/railwayapp/railpack-frontend` as a buildkit frontend
+// for platforms: used by `ghcr.io/tenzix-cloud/txpack-frontend` as a buildkit frontend
 // the buildkit library consumes buildkit input and exposes it to us via the client.Client interface
 // note that `frontend` and `build` are completely separate paths
 
@@ -11,6 +11,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 	"github.com/charmbracelet/log"
 	"github.com/moby/buildkit/client/llb"
 	"github.com/moby/buildkit/exporter/containerimage/exptypes"
@@ -19,7 +20,6 @@ import (
 	"github.com/moby/buildkit/util/appcontext"
 	specs "github.com/opencontainers/image-spec/specs-go/v1"
 	"github.com/pkg/errors"
-	"github.com/railwayapp/railpack/core/plan"
 )
 
 const (
@@ -27,10 +27,12 @@ const (
 	// This is "dockerfile" because that is commonly used for the config file mount
 	configMountName = "dockerfile"
 
-	// default filename for the serialized Railpack plan
-	defaultRailpackPlan = "railpack-plan.json"
+	// default filename for the serialized TxPack plan
+	defaultTxPackPlan = "txpack-plan.json"
+	// default filename used by Railpack, only read when txpack-plan.json is absent
+	legacyRailpackPlan = "railpack-plan.json"
 
-	// railpack build args
+	// txpack build args
 	secretsHash = "secrets-hash"
 	cacheKey    = "cache-key"
 	githubToken = "github-token"
@@ -67,7 +69,7 @@ func Build(ctx context.Context, c client.Client) (*client.Result, error) {
 		return nil, err
 	}
 
-	plan, err := readRailpackPlan(ctx, c)
+	plan, err := readTxPackPlan(ctx, c)
 	if err != nil {
 		return nil, err
 	}
@@ -121,22 +123,28 @@ func Build(ctx context.Context, c client.Client) (*client.Result, error) {
 	return res, nil
 }
 
-func readRailpackPlan(ctx context.Context, c client.Client) (*plan.BuildPlan, error) {
+func readTxPackPlan(ctx context.Context, c client.Client) (*plan.BuildPlan, error) {
 	opts := c.BuildOpts().Opts
 	filename := opts["filename"]
 	if filename == "" {
-		filename = defaultRailpackPlan
+		filename = defaultTxPackPlan
 	}
 
 	fileContents, err := readFile(ctx, c, filename)
+	if err != nil && opts["filename"] == "" {
+		// keep the original error if neither default exists, since it names the preferred file
+		if legacyContents, legacyErr := readFile(ctx, c, legacyRailpackPlan); legacyErr == nil {
+			fileContents, err = legacyContents, nil
+		}
+	}
 	if err != nil {
-		return nil, errors.Wrap(err, "failed to read railpack plan")
+		return nil, errors.Wrap(err, "failed to read txpack plan")
 	}
 
 	plan := plan.NewBuildPlan()
 	err = json.Unmarshal([]byte(fileContents), plan)
 	if err != nil {
-		return nil, errors.Wrap(err, "failed to parse railpack plan")
+		return nil, errors.Wrap(err, "failed to parse txpack plan")
 	}
 
 	return plan, nil
@@ -160,7 +168,7 @@ func validatePlatform(opts map[string]string) (specs.Platform, error) {
 }
 
 // Read a file from the build context. The frontend does not have a full `App` struct, which is why we have this helper
-// to read railpack-plan.json.
+// to read txpack-plan.json.
 func readFile(ctx context.Context, c client.Client, filename string) (string, error) {
 	// Create a Local source for the dockerfile
 	src := llb.Local(configMountName,

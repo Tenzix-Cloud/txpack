@@ -1,4 +1,4 @@
-# Base image for the final runtime image created by railpack
+# Base image for the final runtime image created by txpack
 FROM debian:trixie-slim
 
 ENV DEBIAN_FRONTEND=noninteractive

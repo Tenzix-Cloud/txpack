@@ -5,9 +5,9 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/resolver"
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 )
 
 func TestDetect(t *testing.T) {
@@ -57,8 +57,8 @@ func TestRubyVersion(t *testing.T) {
 			name:    "env overrides lockfile",
 			path:    "../../../examples/ruby-execjs",
 			version: "3.3",
-			source:  "RAILPACK_RUBY_VERSION",
-			env:     map[string]string{"RAILPACK_RUBY_VERSION": "3.3"},
+			source:  "TXPACK_RUBY_VERSION",
+			env:     map[string]string{"TXPACK_RUBY_VERSION": "3.3"},
 		},
 		{
 			name:    "mise config overrides lockfile",

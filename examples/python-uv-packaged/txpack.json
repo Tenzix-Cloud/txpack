@@ -1,0 +1,6 @@
+{
+  "$schema":"https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
+  "deploy": {
+    "startCommand": "python-uv-packaged"
+  }
+}

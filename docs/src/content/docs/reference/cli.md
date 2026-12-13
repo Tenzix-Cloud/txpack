@@ -1,9 +1,9 @@
 ---
 title: CLI Reference
-description: Complete reference for the Railpack CLI commands
+description: Complete reference for the TxPack CLI commands
 ---
 
-Complete reference documentation for all Railpack CLI commands.
+Complete reference documentation for all TxPack CLI commands.
 
 ## Common Options
 
@@ -16,7 +16,7 @@ The following options are available across multiple commands:
 | `--build-cmd`           | Build command to use                                                                                                       |
 | `--start-cmd`           | Start command to use                                                                                                       |
 | `--config-file`         | Path to config file to use                                                                                                 |
-| `--error-missing-start` | Error if no start command is found. Enabled by default on Railway.                                                         |
+| `--error-missing-start` | Error if no start command is found.                                                         |
 
 ## Commands
 
@@ -27,7 +27,7 @@ Builds a container image from a project directory using BuildKit.
 **Usage:**
 
 ```bash
-railpack build [options] DIRECTORY
+txpack build [options] DIRECTORY
 ```
 
 **Options:**
@@ -48,7 +48,7 @@ When `--platform` is omitted, the build uses `DOCKER_DEFAULT_PLATFORM` if that
 variable is set, then a Linux platform for the CPU of the machine running the
 command (`linux/amd64` or `linux/arm64`).
 
-`railpack build` uses credentials from your Docker CLI config
+`txpack build` uses credentials from your Docker CLI config
 (`$DOCKER_CONFIG`, default `~/.docker/config.json`) so BuildKit can pull or
 push private registry images. Log in with `docker login` first if needed.
 
@@ -57,14 +57,14 @@ push private registry images. Log in with `docker login` first if needed.
 Generates build configuration and metadata files without performing the actual build. This is the recommended command for platforms and CI build pipelines that want to:
 
 - Build with a custom frontend and need to save the build plan to a
-  `railpack-plan.json` file
-- Log the Railpack pretty output to stdout
+  `txpack-plan.json` file
+- Log the TxPack pretty output to stdout
 - Save the additional build information for later use (even if planning fails)
 
 **Usage:**
 
 ```bash
-railpack prepare [options] DIRECTORY
+txpack prepare [options] DIRECTORY
 ```
 
 **Options:**
@@ -87,7 +87,7 @@ Analyzes a directory and outputs the build plan that would be used.
 **Usage:**
 
 ```bash
-railpack plan [options] DIRECTORY
+txpack plan [options] DIRECTORY
 ```
 
 **Options:**
@@ -104,7 +104,7 @@ dependencies, and build requirements.
 **Usage:**
 
 ```bash
-railpack info [options] DIRECTORY
+txpack info [options] DIRECTORY
 ```
 
 **Options:**
@@ -117,13 +117,13 @@ railpack info [options] DIRECTORY
 
 ### schema
 
-Outputs the JSON schema for Railpack configuration files, used by IDEs for
+Outputs the JSON schema for TxPack configuration files, used by IDEs for
 autocompletion and validation.
 
 **Usage:**
 
 ```bash
-railpack schema
+txpack schema
 ```
 
 ### completion
@@ -133,7 +133,7 @@ Generates shell completion scripts for your preferred shell.
 **Usage:**
 
 ```bash
-railpack completion [bash|zsh|fish|pwsh]
+txpack completion [bash|zsh|fish|pwsh]
 ```
 
 #### Setup
@@ -144,21 +144,21 @@ The most reliable way to enable completion is to source it directly in your shel
 Add this to your `~/.zshrc`:
 
 ```bash title="~/.zshrc"
-source <(railpack completion zsh)
+source <(txpack completion zsh)
 ```
 
 **Bash**
 Add this to your `~/.bashrc`:
 
 ```bash title="~/.bashrc"
-source <(railpack completion bash)
+source <(txpack completion bash)
 ```
 
 **Fish**
 Add this to your `~/.config/fish/config.fish`:
 
 ```fish title="~/.config/fish/config.fish"
-railpack completion fish | source
+txpack completion fish | source
 ```
 
 #### Advanced: Zsh Plugin Managers
@@ -167,7 +167,7 @@ If you use a plugin manager like **Zinit**, you can load the completion without 
 
 ```zsh
 zinit ice wait'0'
-zinit snippet https://raw.githubusercontent.com/railwayapp/railpack/main/railpack.plugin.zsh
+zinit snippet https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.plugin.zsh
 ```
 
 ### frontend
@@ -177,7 +177,7 @@ Starts the BuildKit GRPC frontend server for internal build system use.
 **Usage:**
 
 ```bash
-railpack frontend
+txpack frontend
 ```
 
 ## Global Options
@@ -203,6 +203,6 @@ built, such as a network error while downloading Mise. Everything else — no
 provider detected, a missing start command, an invalid config file — exits
 with `1` and will fail the same way on every attempt.
 
-Platforms that run Railpack in a build pipeline should retry on `75` and fail
+Platforms that run TxPack in a build pipeline should retry on `75` and fail
 the build on `1`. If the process exits without a code at all (the driver never
 ran), that is also worth retrying.

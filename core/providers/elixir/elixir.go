@@ -7,11 +7,11 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/core/providers/node"
-	"github.com/railwayapp/railpack/internal/utils"
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/providers/node"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 )
 
 const (
@@ -80,7 +80,7 @@ func (p *ElixirProvider) Plan(ctx *generate.GenerateContext) error {
 func (p *ElixirProvider) CleansePlan(buildPlan *plan.BuildPlan) {}
 
 func (p *ElixirProvider) StartCommandHelp() string {
-	return "To start your Elixir application, Railpack will look for:\n\n" +
+	return "To start your Elixir application, TxPack will look for:\n\n" +
 		"1. A mix.exs file in your project root\n\n" +
 		"The start command will run your application server using the generated release."
 }

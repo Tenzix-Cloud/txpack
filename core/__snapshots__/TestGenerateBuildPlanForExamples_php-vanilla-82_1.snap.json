@@ -19,8 +19,8 @@
    "LOG_LEVEL": "debug",
    "OCTANE_SERVER": "frankenphp",
    "PHP_INI_DIR": "/usr/local/etc/php",
-   "RAILPACK_VERSION": "dev",
-   "SERVER_NAME": ":80"
+   "SERVER_NAME": ":80",
+   "TXPACK_VERSION": "dev"
   }
  },
  "steps": [

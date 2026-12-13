@@ -3,7 +3,7 @@ package cli
 import (
 	"testing"
 
-	"github.com/railwayapp/railpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/app"
 	"github.com/stretchr/testify/require"
 )
 

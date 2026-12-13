@@ -14,6 +14,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Tenzix-Cloud/txpack/core"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 	"github.com/charmbracelet/log"
 	"github.com/containerd/platforms"
 	"github.com/docker/cli/cli/config"
@@ -27,8 +29,6 @@ import (
 	"github.com/moby/buildkit/util/appcontext"
 	_ "github.com/moby/buildkit/util/grpcutil/encoding/proto"
 	"github.com/moby/buildkit/util/progress/progressui"
-	"github.com/railwayapp/railpack/core"
-	"github.com/railwayapp/railpack/core/plan"
 	"github.com/tonistiigi/fsutil"
 )
 
@@ -46,7 +46,7 @@ Most likely the $BUILDKIT_HOST is not running. Here's an example of how to start
 
 	docker run --rm --privileged -d --name buildkit moby/buildkit
 
-Use 'railpack --verbose' to view more error details`
+Use 'txpack --verbose' to view more error details`
 )
 
 type BuildWithBuildkitClientOptions struct {
@@ -198,7 +198,7 @@ func BuildWithBuildkitClient(appDir string, plan *plan.BuildPlan, opts BuildWith
 	dockerConfig := config.LoadDefaultConfigFile(os.Stderr)
 	sessionAttachables := []session.Attachable{
 		secrets,
-		// buildkit does not use the local auth arguments by default, which prevents private repo access when running `railpack build`
+		// buildkit does not use the local auth arguments by default, which prevents private repo access when running `txpack build`
 		authprovider.NewDockerAuthProvider(authprovider.DockerAuthProviderConfig{
 			AuthConfigProvider: authprovider.LoadAuthConfig(dockerConfig),
 		}),
@@ -286,7 +286,7 @@ func getImageName(appDir string) string {
 
 	// TODO how could this happen in practice?
 	if name == "" {
-		name = "railpack-app" // Fallback if path ends in separator
+		name = "txpack-app" // Fallback if path ends in separator
 	}
 
 	// Docker requires image names to be lowercase

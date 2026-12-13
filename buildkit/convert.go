@@ -1,4 +1,4 @@
-// converts a railpack build plan to a BuildKit LLB state and image config
+// converts a txpack build plan to a BuildKit LLB state and image config
 package buildkit
 
 import (
@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Tenzix-Cloud/txpack/buildkit/build_llb"
+	p "github.com/Tenzix-Cloud/txpack/core/plan"
 	"github.com/moby/buildkit/client/llb"
 	"github.com/moby/buildkit/util/system"
 	specs "github.com/opencontainers/image-spec/specs-go/v1"
-	"github.com/railwayapp/railpack/buildkit/build_llb"
-	p "github.com/railwayapp/railpack/core/plan"
 )
 
 type ConvertPlanOptions struct {
@@ -112,7 +112,7 @@ func getImageEnv(graphOutput *build_llb.BuildGraphOutput, plan *p.BuildPlan) []s
 	maps.Copy(envMap, plan.Deploy.Variables)
 
 	envMap["PATH"] = pathString
-	envMap["RAILPACK_BUILT_AT"] = strconv.FormatInt(time.Now().Unix(), 10)
+	envMap["TXPACK_BUILT_AT"] = strconv.FormatInt(time.Now().Unix(), 10)
 
 	envVars := make([]string, 0, len(envMap))
 	for _, k := range slices.Sorted(maps.Keys(envMap)) {

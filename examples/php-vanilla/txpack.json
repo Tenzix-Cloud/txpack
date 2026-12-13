@@ -1,5 +1,5 @@
 {
-  "$schema": "https://schema.railpack.com",
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
   "deploy": {
     // PHP deploys from the FrankenPHP image instead of the standard runtime image,
     // so build and deploy Apt packages are installed together on that image.

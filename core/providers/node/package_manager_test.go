@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/core/resolver"
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 	"github.com/stretchr/testify/require"
 )
 
@@ -76,7 +76,7 @@ func TestInstallDeps_NpmInstallOverride(t *testing.T) {
 	require.NoError(t, os.WriteFile(filepath.Join(tmpDir, "package-lock.json"), []byte("{}"), 0o644))
 
 	ctx := testingUtils.CreateGenerateContext(t, tmpDir)
-	ctx.Env.Variables["RAILPACK_NODE_NPM_INSTALL"] = "npm ci"
+	ctx.Env.Variables["TXPACK_NODE_NPM_INSTALL"] = "npm ci"
 	install := ctx.NewCommandStep("install")
 
 	PackageManagerNpm.installDeps(ctx, install, false)

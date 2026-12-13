@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"regexp"
 
-	"github.com/railwayapp/railpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
 )
 
 func (p *PythonProvider) getDjangoAppName(ctx *generate.GenerateContext) string {

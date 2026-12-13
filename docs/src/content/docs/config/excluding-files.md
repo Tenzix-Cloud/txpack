@@ -3,13 +3,13 @@ title: Excluding Files
 description: How to exclude files from your build using .dockerignore
 ---
 
-Railpack supports the standard `.dockerignore` file syntax to exclude files
+TxPack supports the standard `.dockerignore` file syntax to exclude files
 from your build. For a complete reference on the syntax, please refer to the
 [official Docker documentation](https://docs.docker.com/build/building/context/#dockerignore-files).
 
 ## How .dockerignore Works
 
-When you use a `.dockerignore` file, Railpack parses it and passes all
+When you use a `.dockerignore` file, TxPack parses it and passes all
 patterns (including negations) to BuildKit in a single `exclude` list.
 BuildKit's native pattern matching handles both exclusions and negations
 (lines starting with `!`).
@@ -28,9 +28,9 @@ Given a `.dockerignore` file:
 !important.log
 ```
 
-When you run `railpack build --show-plan`, you'll see this gets converted to:
+When you run `txpack build --show-plan`, you'll see this gets converted to:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "exclude": [
     "**/node_modules",
@@ -43,14 +43,14 @@ When you run `railpack build --show-plan`, you'll see this gets converted to:
 }
 ```
 
-## Using railpack.json
+## Using txpack.json
 
-You can also specify `exclude` patterns directly in your `railpack.json`
+You can also specify `exclude` patterns directly in your `txpack.json`
 configuration file instead of using `.dockerignore`. Pick one of those
 approaches. Negation patterns (starting with `!`) can be included in the
 `exclude` array:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "exclude": [
     "**/node_modules",
@@ -66,13 +66,13 @@ approaches. Negation patterns (starting with `!`) can be included in the
 ```
 
 This keeps exclude patterns with the rest of your build configuration. If both
-`.dockerignore` and `railpack.json` exclude patterns are present, the lists are
+`.dockerignore` and `txpack.json` exclude patterns are present, the lists are
 merged and can negate each other. See
 [Pick One Ignore Approach](/config/recommendations#pick-one-ignore-approach).
 
 ## Default Behavior
 
-If no `.dockerignore` file is present in your project root, Railpack defaults
+If no `.dockerignore` file is present in your project root, TxPack defaults
 to including **all files** in the build context.
 
 ## Common Patterns

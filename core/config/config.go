@@ -3,13 +3,13 @@ package config
 import (
 	"encoding/json"
 
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 	"github.com/invopop/jsonschema"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/internal/utils"
 )
 
 const (
-	SchemaUrl = "https://schema.railpack.com"
+	SchemaUrl = "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json"
 )
 
 type DeployConfig struct {

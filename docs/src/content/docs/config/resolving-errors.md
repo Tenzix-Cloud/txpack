@@ -29,7 +29,7 @@ file at your application's root. For `>=3.11,<3.13`, use Python 3.12:
 ```
 
 Commit the file and rebuild. Alternatively, set the build environment variable
-`RAILPACK_PYTHON_VERSION=3.12`. This variable takes precedence over version files,
+`TXPACK_PYTHON_VERSION=3.12`. This variable takes precedence over version files,
 so update or remove it if it selects an incompatible version.
 
 Keep `requires-python` in `pyproject.toml` to describe your project's supported
@@ -67,7 +67,7 @@ application's lock file does not pin this separate global installation.
 
 If your build still shows this mismatch, update your builder or switch to a
 supported Node.js LTS release, such as the latest Node.js 24. Set
-`RAILPACK_NODE_VERSION=24`, or update your project's
+`TXPACK_NODE_VERSION=24`, or update your project's
 [Node.js version configuration](/languages/node#nodejs). A prebuilt native binary
 may bypass compilation, so a successful install on another machine does not
 rule out this mismatch.

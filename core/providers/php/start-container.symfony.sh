@@ -2,7 +2,7 @@
 
 set -e
 
-if [ "$RAILPACK_SKIP_MIGRATIONS" != "true" ]; then
+if [ "${TXPACK_SKIP_MIGRATIONS:-$RAILPACK_SKIP_MIGRATIONS}" != "true" ]; then
   # Only when Doctrine Migrations is available (webapp pack / doctrine-migrations-bundle)
   # https://symfony.com/doc/current/doctrine.html#migrations-creating-the-database-tables-schema
   if php bin/console list --raw 2>/dev/null | grep -q '^doctrine:migrations:migrate'; then

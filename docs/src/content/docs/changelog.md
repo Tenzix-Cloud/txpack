@@ -1,11 +1,14 @@
 ---
 title: Changelog
-description: Release notes for each published version of Railpack.
+description: Release notes for each published version of TxPack.
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
   maxHeadingLevel: 2
 ---
+
+TxPack is a fork of [Railpack](https://github.com/railwayapp/railpack). The
+releases below are Railpack releases from before the fork.
 
 ## v0.45.0
 December 2, 2026 · [GitHub release](https://github.com/railwayapp/railpack/releases/tag/v0.45.0)

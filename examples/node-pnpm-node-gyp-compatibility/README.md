@@ -6,7 +6,7 @@ on an older Node version. Reproduces
 with the reported Node 20.20.2, pnpm 9.0.0, and better-sqlite3 12.11.1 versions.
 The `.npmrc` forces compilation from source so a prebuilt binary cannot bypass
 `node-gyp`. There is no project-local node-gyp dependency or override: the example
-exercises the global version selected by Railpack.
+exercises the global version selected by TxPack.
 
 From this directory, run:
 

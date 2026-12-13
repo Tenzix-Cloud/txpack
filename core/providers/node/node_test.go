@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/plan"
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 	"github.com/stretchr/testify/require"
 )
 
@@ -70,12 +70,12 @@ func TestNode(t *testing.T) {
 			packageManager: PackageManagerNpm,
 		},
 		{
-			name:           "railpack node version overrides engines",
+			name:           "txpack node version overrides engines",
 			path:           "../../../examples/node-version-precedence",
 			detected:       true,
 			packageManager: PackageManagerNpm,
 			nodeVersion:    "22",
-			envVars:        map[string]string{"RAILPACK_NODE_VERSION": "22"},
+			envVars:        map[string]string{"TXPACK_NODE_VERSION": "22"},
 		},
 		{
 			name:           "pnpm from devEngines via mise idiomatic files",
@@ -357,7 +357,7 @@ func TestPlaywrightInstallationIsOptIn(t *testing.T) {
 
 	t.Run("installs when enabled", func(t *testing.T) {
 		ctx := testingUtils.CreateGenerateContext(t, "../../../examples/node-playwright")
-		ctx.Env.Variables["RAILPACK_NODE_PLAYWRIGHT_INSTALL"] = "1"
+		ctx.Env.Variables["TXPACK_NODE_PLAYWRIGHT_INSTALL"] = "1"
 		provider := NodeProvider{}
 
 		require.NoError(t, provider.Initialize(ctx))

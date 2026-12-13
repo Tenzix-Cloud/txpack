@@ -3,7 +3,7 @@ package node
 import (
 	"testing"
 
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 	"github.com/stretchr/testify/require"
 )
 

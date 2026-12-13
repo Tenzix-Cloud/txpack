@@ -7,14 +7,14 @@ import (
 	"sort"
 	"strings"
 
+	a "github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/config"
+	"github.com/Tenzix-Cloud/txpack/core/logger"
+	"github.com/Tenzix-Cloud/txpack/core/mise"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 	"github.com/charmbracelet/log"
-	a "github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/config"
-	"github.com/railwayapp/railpack/core/logger"
-	"github.com/railwayapp/railpack/core/mise"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/core/resolver"
-	"github.com/railwayapp/railpack/internal/utils"
 )
 
 type BuildStepOptions struct {
@@ -85,8 +85,8 @@ func NewGenerateContext(app *a.App, env *a.Environment, config *config.Config, l
 	// Later patterns win, so an entry in one list can undo a pattern from the other.
 	if len(dockerignoreCtx.Excludes) > 0 && len(config.Exclude) > 0 {
 		logger.LogSuggestion(
-			"Use either `.dockerignore` or `railpack.json` `exclude`. These lists are merged and can negate each other",
-			"/config/recommendations#pick-one-ignore-approach",
+			"Use either `.dockerignore` or `txpack.json` `exclude`. These lists are merged and can negate each other",
+			"/config/recommendations.md#pick-one-ignore-approach",
 		)
 	}
 
@@ -200,7 +200,7 @@ func (c *GenerateContext) Generate() (*plan.BuildPlan, map[string]*resolver.Reso
 }
 
 func (c *GenerateContext) getExcludePatterns() []string {
-	// .dockerignore comes first so a later railpack.json pattern can negate it.
+	// .dockerignore comes first so a later txpack.json pattern can negate it.
 	if c.dockerignoreCtx.HasFile || c.Config.Exclude != nil {
 		return slices.Concat(c.dockerignoreCtx.Excludes, c.Config.Exclude)
 	}
@@ -208,7 +208,7 @@ func (c *GenerateContext) getExcludePatterns() []string {
 	if len(c.providerDefaultExcludes) == 0 {
 		c.Logger.LogSuggestion(
 			"Add a `.dockerignore` file to exclude files from the build",
-			"/config/excluding-files",
+			"/config/excluding-files.md",
 		)
 		return nil
 	}
@@ -220,7 +220,7 @@ func (c *GenerateContext) getExcludePatterns() []string {
 
 	c.Logger.LogSuggestion(
 		fmt.Sprintf("Applying default exclude patterns: %s. Add a `.dockerignore` to customize", strings.Join(formattedExcludes, ", ")),
-		"/config/excluding-files",
+		"/config/excluding-files.md",
 	)
 
 	return slices.Clone(c.providerDefaultExcludes)
@@ -239,12 +239,12 @@ func (o *BuildStepOptions) NewAptInstallCommand(pkgs []string) plan.Command {
 func (c *GenerateContext) applyPackagesFromConfig() {
 	miseStep := c.GetMiseStepBuilder()
 
-	// railpack.json supports defining custom packages, if we find them we seed the mise builder versions with those user-specified values
+	// txpack.json supports defining custom packages, if we find them we seed the mise builder versions with those user-specified values
 	// other more specific version definitions (such as package.json, ENV vars, etc) will take precedence over these
 	for _, pkg := range slices.Sorted(maps.Keys(c.Config.Packages)) {
 		version := c.Config.Packages[pkg]
 		pkgRef := miseStep.Default(pkg, version)
-		// `custom config` and not `railpack.json` is used since the source of the custom config could be a CLI flag or custom config file
+		// `custom config` and not `txpack.json` is used since the source of the custom config could be a CLI flag or custom config file
 		miseStep.Version(pkgRef, version, "custom config")
 	}
 }
@@ -336,8 +336,8 @@ func (c *GenerateContext) applyBuildAptPackages() {
 
 	if !slices.Contains(configuredPackages, "...") {
 		// TODO the names of these configs will probably change in a future release as well...
-		c.Logger.LogDeprecation("`buildAptPackages` without a `...` entry will replace Railpack packages in the future")
-		c.Logger.LogSuggestion("Add `...` to `buildAptPackages` to retain Railpack packages", "/guides/installing-packages")
+		c.Logger.LogDeprecation("`buildAptPackages` without a `...` entry will replace TxPack packages in the future")
+		c.Logger.LogSuggestion("Add `...` to `buildAptPackages` to retain TxPack packages", "/guides/installing-packages.md")
 
 		// TODO: Remove this implicit spread so lists without "..." replace generated packages.
 		configuredPackages = append([]string{"..."}, configuredPackages...)
@@ -350,7 +350,7 @@ func (c *GenerateContext) applyBuildAptPackages() {
 func (c *GenerateContext) applyDeployAptPackages() {
 	configuredPackages := c.Config.Deploy.AptPackages
 	if configuredPackages != nil && !slices.Contains(configuredPackages, "...") {
-		c.Logger.LogSuggestion("Add `...` to `deploy.aptPackages` to retain Railpack packages", "/guides/installing-packages")
+		c.Logger.LogSuggestion("Add `...` to `deploy.aptPackages` to retain TxPack packages", "/guides/installing-packages.md")
 	}
 
 	c.Deploy.AptPackages = plan.SpreadStrings(configuredPackages, c.Deploy.AptPackages)
@@ -367,7 +367,7 @@ func (c *GenerateContext) GetLogger() *logger.Logger {
 	return c.Logger
 }
 
-// Dockerignore patterns come first so a later railpack.json `exclude` entry
+// Dockerignore patterns come first so a later txpack.json `exclude` entry
 // can negate them. The planner and BuildKit both apply this single list.
 func (c *GenerateContext) ExcludePatterns() []string {
 	return slices.Concat(c.dockerignoreCtx.Excludes, c.Config.Exclude)

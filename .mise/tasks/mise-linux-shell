@@ -13,7 +13,7 @@
 
 set -euo pipefail
 
-NAME=railpack-linux
+NAME=txpack-linux
 # Alpine is used because Apple container machines require /sbin/init in the
 # image. Stock ubuntu:24.04 does not have it (needs a custom systemd image /
 # Dockerfile). Alpine ships busybox init and needs no image build.
@@ -27,10 +27,10 @@ MISE_CACHE_DIR_GUEST=/var/cache/mise
 MISE_CONFIG_DIR_GUEST=/var/lib/mise/config
 # Host path of this repo (same path inside the machine via the /Users mount).
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-RAILPACK_MISE_VERSION="$(<"${PROJECT_ROOT}/core/mise/version.txt")"
-RAILPACK_MISE_DIR=/tmp/railpack/mise
+TXPACK_MISE_VERSION="$(<"${PROJECT_ROOT}/core/mise/version.txt")"
+TXPACK_MISE_DIR=/tmp/txpack/mise
 RUNTIME_ROOT="${TMPDIR:-/tmp}"
-PROXY_STATE_DIR="${RUNTIME_ROOT%/}/railpack-linux-shell-${UID}"
+PROXY_STATE_DIR="${RUNTIME_ROOT%/}/txpack-linux-shell-${UID}"
 PROXY_STATE_FILE="${PROXY_STATE_DIR}/socat.state"
 PROXY_LOCK_FILE="${PROXY_STATE_DIR}/socat.lock"
 PROXY_LOG_FILE="${PROXY_STATE_DIR}/socat.log"
@@ -489,21 +489,21 @@ bootstrap_machine() {
 	machine_run --root \
 		-e MISE_INSTALL_MUSL=1 \
 		-e MISE_INSTALL_PATH=/usr/local/bin/mise \
-		-e "MISE_VERSION=${RAILPACK_MISE_VERSION}" \
+		-e "MISE_VERSION=${TXPACK_MISE_VERSION}" \
 		-- sh /tmp/mise-install.sh
 
 	ensure_mise_dirs
 	setup_zsh
 }
 
-# Railpack caches a separate mise binary for host-side version resolution. Its
+# TxPack caches a separate mise binary for host-side version resolution. Its
 # generic Linux download is glibc-linked, so reuse the pinned musl binary that
 # this Alpine machine already installed instead.
-configure_railpack_mise() {
-	log "==> Configuring Railpack to use musl mise ${RAILPACK_MISE_VERSION}"
-	machine_run -- mkdir -p "$RAILPACK_MISE_DIR"
+configure_txpack_mise() {
+	log "==> Configuring TxPack to use musl mise ${TXPACK_MISE_VERSION}"
+	machine_run -- mkdir -p "$TXPACK_MISE_DIR"
 	machine_run -- \
-		ln -sfn /usr/local/bin/mise "${RAILPACK_MISE_DIR}/mise-${RAILPACK_MISE_VERSION}"
+		ln -sfn /usr/local/bin/mise "${TXPACK_MISE_DIR}/mise-${TXPACK_MISE_VERSION}"
 }
 
 # mise stops at the ceiling and does not load configs *at* that path. Use the
@@ -559,10 +559,10 @@ setup_zsh() {
 
 	# Write zshrc via the shared project mount (no stdin pipe into machine run).
 	mkdir -p "${PROJECT_ROOT}/tmp"
-	zshrc_host="$(mktemp "${PROJECT_ROOT}/tmp/railpack-linux-zshrc.XXXXXX")"
+	zshrc_host="$(mktemp "${PROJECT_ROOT}/tmp/txpack-linux-zshrc.XXXXXX")"
 	trap 'rm -f -- "$zshrc_host"' EXIT
 	printf '%s\n' \
-		'# railpack-linux-shell — https://github.com/wintermi/zsh-mise' \
+		'# txpack-linux-shell — https://github.com/wintermi/zsh-mise' \
 		'if (( $+commands[mise] )); then' \
 		'  source <(mise activate zsh)' \
 		'  source <(mise hook-env -s zsh)' \
@@ -630,7 +630,7 @@ else
 fi
 
 wait_machine_ready
-configure_railpack_mise
+configure_txpack_mise
 
 CEILING="$(guest_ceiling)"
 

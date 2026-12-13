@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"regexp"
 
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 )
 
 const (
@@ -45,7 +45,7 @@ func (p *ZigProvider) Initialize(ctx *generate.GenerateContext) error {
 func (p *ZigProvider) CleansePlan(buildPlan *plan.BuildPlan) {}
 
 func (p *ZigProvider) StartCommandHelp() string {
-	return "To start your Zig application, Railpack runs the executable that `zig build` writes to zig-out/bin.\n\n" +
+	return "To start your Zig application, TxPack runs the executable that `zig build` writes to zig-out/bin.\n\n" +
 		"The executable is named after the `.name` field in build.zig.zon."
 }
 

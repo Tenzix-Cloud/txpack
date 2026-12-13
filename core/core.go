@@ -8,25 +8,27 @@ import (
 	"path/filepath"
 	"slices"
 
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	c "github.com/Tenzix-Cloud/txpack/core/config"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/logger"
+	"github.com/Tenzix-Cloud/txpack/core/mise"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/providers"
+	"github.com/Tenzix-Cloud/txpack/core/providers/procfile"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 	"github.com/charmbracelet/log"
-	"github.com/railwayapp/railpack/core/app"
-	c "github.com/railwayapp/railpack/core/config"
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/logger"
-	"github.com/railwayapp/railpack/core/mise"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/core/providers"
-	"github.com/railwayapp/railpack/core/providers/procfile"
-	"github.com/railwayapp/railpack/core/resolver"
-	"github.com/railwayapp/railpack/internal/utils"
 )
 
 const (
-	defaultConfigFileName = "railpack.json"
+	defaultConfigFileName = "txpack.json"
+	// used by projects written for Railpack, only read when txpack.json is absent
+	legacyConfigFileName = "railpack.json"
 )
 
 type GenerateBuildPlanOptions struct {
-	RailpackVersion          string
+	TxPackVersion            string
 	BuildCommand             string
 	StartCommand             string
 	PreviousVersions         map[string]string
@@ -35,7 +37,7 @@ type GenerateBuildPlanOptions struct {
 }
 
 type BuildResult struct {
-	RailpackVersion   string                               `json:"railpackVersion,omitempty"`
+	TxPackVersion     string                               `json:"txpackVersion,omitempty"`
 	Plan              *plan.BuildPlan                      `json:"plan,omitempty"`
 	ResolvedPackages  map[string]*resolver.ResolvedPackage `json:"resolvedPackages,omitempty"`
 	Metadata          map[string]string                    `json:"metadata,omitempty"`
@@ -109,19 +111,19 @@ func GenerateBuildPlan(app *app.App, env *app.Environment, options *GenerateBuil
 		return failedBuildResult(logger, err)
 	}
 
-	// before `Generate()` any commands provided by railpack.json are *not* merged into the provider-generated
-	// buildPlan. This means providers can't view any of the custom structure provided by the user via a railpack.json
+	// before `Generate()` any commands provided by txpack.json are *not* merged into the provider-generated
+	// buildPlan. This means providers can't view any of the custom structure provided by the user via a txpack.json
 	buildPlan, resolvedPackages, err := ctx.Generate()
 	if err != nil {
 		return failedBuildResult(logger, err)
 	}
 
-	railpackVersion := options.RailpackVersion
-	if railpackVersion == "" {
-		railpackVersion = "dev"
+	txpackVersion := options.TxPackVersion
+	if txpackVersion == "" {
+		txpackVersion = "dev"
 	}
 	// Bake the builder version into the runtime image for observability
-	buildPlan.Deploy.Variables["RAILPACK_VERSION"] = railpackVersion
+	buildPlan.Deploy.Variables["TXPACK_VERSION"] = txpackVersion
 
 	if providerToUse != nil {
 		providerToUse.CleansePlan(buildPlan)
@@ -130,7 +132,7 @@ func GenerateBuildPlan(app *app.App, env *app.Environment, options *GenerateBuil
 	if env != nil {
 		disabledCaches, _ := env.GetConfigVariableList("DISABLE_CACHES")
 		if len(disabledCaches) > 1 && slices.Contains(disabledCaches, "*") {
-			logger.LogWarn("RAILPACK_DISABLE_CACHES contains `*`; all other cache keys will be ignored.")
+			logger.LogWarn("TXPACK_DISABLE_CACHES contains `*`; all other cache keys will be ignored.")
 		}
 		disablePlanCaches(buildPlan, disabledCaches)
 	}
@@ -143,7 +145,7 @@ func GenerateBuildPlan(app *app.App, env *app.Environment, options *GenerateBuil
 	}
 
 	buildResult := &BuildResult{
-		RailpackVersion:   railpackVersion,
+		TxPackVersion:     txpackVersion,
 		Plan:              buildPlan,
 		ResolvedPackages:  resolvedPackages,
 		Metadata:          ctx.Metadata.Properties,
@@ -224,6 +226,10 @@ func GenerateConfigFromFile(app *app.App, env *app.Environment, options *Generat
 	config := c.EmptyConfig()
 
 	configFileName := defaultConfigFileName
+	if !app.HasFile(defaultConfigFileName) && app.HasFile(legacyConfigFileName) {
+		configFileName = legacyConfigFileName
+	}
+
 	if options.ConfigFilePath != "" {
 		configFileName = options.ConfigFilePath
 	}
@@ -252,7 +258,10 @@ func GenerateConfigFromFile(app *app.App, env *app.Environment, options *Generat
 	}
 
 	logger.LogInfo("Using config file `%s`", configFileName)
-	logger.LogWarn("The `railpack.json` format is still evolving and may change in future releases.")
+	if configFileName == legacyConfigFileName {
+		logger.LogDeprecation("`railpack.json` is deprecated. Rename it to `txpack.json`.", "/config/options.md#migrating-from-railpack")
+	}
+	logger.LogWarn("The `txpack.json` format is still evolving and may change in future releases.")
 
 	return config, nil
 }

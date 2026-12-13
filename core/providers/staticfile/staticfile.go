@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 )
 
 //go:embed Caddyfile.template
@@ -88,8 +88,8 @@ func (p *StaticfileProvider) Plan(ctx *generate.GenerateContext) error {
 func (p *StaticfileProvider) CleansePlan(buildPlan *plan.BuildPlan) {}
 
 func (p *StaticfileProvider) StartCommandHelp() string {
-	return "Railpack serves static files using Caddy. To configure the static file root, Railpack will check:\n\n" +
-		"1. The RAILPACK_STATIC_FILE_ROOT environment variable\n\n" +
+	return "TxPack serves static files using Caddy. To configure the static file root, TxPack will check:\n\n" +
+		"1. The TXPACK_STATIC_FILE_ROOT environment variable\n\n" +
 		"2. The \"root\" field in a Staticfile in your project root:\n" +
 		"   root: dist\n\n" +
 		"3. A \"public\" directory\n\n" +

@@ -2,7 +2,7 @@
 
 set -e
 
-if [ "$RAILPACK_SKIP_MIGRATIONS" != "true" ]; then
+if [ "${TXPACK_SKIP_MIGRATIONS:-$RAILPACK_SKIP_MIGRATIONS}" != "true" ]; then
   # Run migrations and seeding
   # https://laravel.com/docs/12.x/migrations#forcing-migrations-to-run-in-production
   echo "Running migrations and seeding database ..."

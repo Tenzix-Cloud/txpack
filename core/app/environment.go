@@ -1,12 +1,19 @@
 package app
 
 import (
-	"fmt"
 	"maps"
 	"os"
 	"regexp"
 	"slices"
 	"strings"
+)
+
+const (
+	configPrefix = "TXPACK_"
+
+	// TxPack is a fork of Railpack. Existing projects may still set this prefix,
+	// which is only read when the TXPACK_ name is absent.
+	legacyConfigPrefix = "RAILPACK_"
 )
 
 type Environment struct {
@@ -60,18 +67,19 @@ func (e *Environment) SetVariable(name, value string) {
 	e.Variables[name] = value
 }
 
-// ConfigVariable returns the RAILPACK_ prefixed version of a variable name
+// ConfigVariable returns the TXPACK_ prefixed version of a variable name
 func (e *Environment) ConfigVariable(name string) string {
-	return fmt.Sprintf("RAILPACK_%s", name)
+	return configPrefix + name
 }
 
-// returns the value of a RAILPACK_ prefixed variable with newlines removed
-// Returns both the value and the name of the config variable
+// returns the value of a TXPACK_ prefixed variable with newlines removed,
+// falling back to the RAILPACK_ prefix
+// Returns both the value and the name of the config variable that was set
 func (e *Environment) GetConfigVariable(name string) (string, string) {
-	configVar := e.ConfigVariable(name)
-
-	if val, exists := e.Variables[configVar]; exists {
-		return strings.TrimSpace(val), configVar
+	for _, configVar := range []string{e.ConfigVariable(name), legacyConfigPrefix + name} {
+		if val, exists := e.Variables[configVar]; exists {
+			return strings.TrimSpace(val), configVar
+		}
 	}
 	return "", ""
 }
@@ -86,7 +94,7 @@ func (e *Environment) GetConfigVariableList(name string) ([]string, string) {
 	return strings.Split(val, " "), configVar
 }
 
-// checks if a RAILPACK_ prefixed variable is set to "1" or "true"
+// checks if a TXPACK_ prefixed variable is set to "1" or "true"
 func (e *Environment) IsConfigVariableTruthy(name string) bool {
 	if val, _ := e.GetConfigVariable(name); val != "" {
 		lowerVal := strings.ToLower(val)

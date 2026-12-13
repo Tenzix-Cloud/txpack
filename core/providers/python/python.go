@@ -6,11 +6,11 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 	"github.com/charmbracelet/log"
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/core/resolver"
-	"github.com/railwayapp/railpack/internal/utils"
 )
 
 const (
@@ -109,8 +109,8 @@ func (p *PythonProvider) Plan(ctx *generate.GenerateContext) error {
 	// Automatic browser installation caused issues for an existing user, so keep this opt-in.
 	if usesPlaywright && !installPlaywright {
 		ctx.Logger.LogSuggestion(
-			"Set `RAILPACK_PYTHON_PLAYWRIGHT_INSTALL=1` to install Playwright browsers",
-			"/languages/python#playwright",
+			"Set `TXPACK_PYTHON_PLAYWRIGHT_INSTALL=1` to install Playwright browsers",
+			"/languages/python.md#playwright",
 		)
 	}
 
@@ -192,7 +192,7 @@ func (p *PythonProvider) getMainPythonFile(ctx *generate.GenerateContext) string
 func (p *PythonProvider) CleansePlan(buildPlan *plan.BuildPlan) {}
 
 func (p *PythonProvider) StartCommandHelp() string {
-	return "To start your Python application, Railpack will automatically:\n\n" +
+	return "To start your Python application, TxPack will automatically:\n\n" +
 		"1. Start FastHTML projects with uvicorn\n" +
 		"2. Start FastAPI projects with uvicorn\n" +
 		"3. Start Flask projects with gunicorn\n" +
@@ -453,8 +453,8 @@ func (p *PythonProvider) suggestExplicitPythonVersion(ctx *generate.GenerateCont
 	}
 
 	ctx.Logger.LogSuggestion(
-		"`requires-python` in `pyproject.toml` does not select the Python version. Set `.python-version` or `RAILPACK_PYTHON_VERSION` to a compatible version",
-		"/config/resolving-errors#python-version-mismatch",
+		"`requires-python` in `pyproject.toml` does not select the Python version. Set `.python-version` or `TXPACK_PYTHON_VERSION` to a compatible version",
+		"/config/resolving-errors.md#python-version-mismatch",
 	)
 }
 

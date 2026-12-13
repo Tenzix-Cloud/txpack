@@ -28,7 +28,7 @@
   "inputs": [
    {
     "include": [
-     "/railpack/caddy"
+     "/txpack/caddy"
     ],
     "step": "packages:caddy"
    },
@@ -54,7 +54,7 @@
    "NPM_CONFIG_FUND": "false",
    "NPM_CONFIG_PRODUCTION": "false",
    "NPM_CONFIG_UPDATE_NOTIFIER": "false",
-   "RAILPACK_VERSION": "dev"
+   "TXPACK_VERSION": "dev"
   }
  },
  "exclude": [
@@ -81,7 +81,7 @@
    ],
    "inputs": [
     {
-     "image": "ghcr.io/railwayapp/railpack-builder:mise-2026.12.3"
+     "image": "ghcr.io/tenzix-cloud/txpack-builder:mise-2026.12.3"
     }
    ],
    "name": "packages:mise",
@@ -165,18 +165,18 @@
   {
    "commands": [
     {
-     "cmd": "mise install-into caddy@2.11.9 /railpack/caddy"
+     "cmd": "mise install-into caddy@2.11.9 /txpack/caddy"
     },
     {
-     "path": "/railpack/caddy"
+     "path": "/txpack/caddy"
     },
     {
-     "path": "/railpack/caddy/bin"
+     "path": "/txpack/caddy/bin"
     }
    ],
    "inputs": [
     {
-     "image": "ghcr.io/railwayapp/railpack-builder:mise-2026.12.3"
+     "image": "ghcr.io/tenzix-cloud/txpack-builder:mise-2026.12.3"
     }
    ],
    "name": "packages:caddy",
@@ -220,7 +220,7 @@
    ],
    "inputs": [
     {
-     "image": "ghcr.io/railwayapp/railpack-runtime:mise-2026.12.3"
+     "image": "ghcr.io/tenzix-cloud/txpack-runtime:mise-2026.12.3"
     }
    ],
    "name": "packages:apt:runtime"

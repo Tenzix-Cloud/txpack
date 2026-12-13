@@ -1,4 +1,4 @@
-// Integration test assertion: Railpack should omit Node for Bun-only apps with no dependencies.
+// Integration test assertion: TxPack should omit Node for Bun-only apps with no dependencies.
 // We shell out to `which -a` instead of Bun.which() because `bun run` injects a temporary node
 // shim at /tmp/bun-node-*/node for npm script compatibility that Bun.which() sees but is not on PATH.
 const result = Bun.spawnSync({

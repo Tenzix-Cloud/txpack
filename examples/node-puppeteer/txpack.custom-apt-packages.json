@@ -1,5 +1,5 @@
 {
-  "$schema": "https://schema.railpack.com",
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
   "buildAptPackages": ["...", "curl"],
   "deploy": {
     "aptPackages": ["...", "curl"]

@@ -11,10 +11,10 @@ import (
 
 	_ "embed"
 
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/core/providers/node"
-	"github.com/railwayapp/railpack/internal/utils"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/providers/node"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 	"github.com/stretchr/objx"
 )
 
@@ -151,7 +151,7 @@ func (p *PhpProvider) Prepare(ctx *generate.GenerateContext, prepare *generate.C
 		"PHP_INI_DIR":   "/usr/local/etc/php",
 		"OCTANE_SERVER": "frankenphp",
 		// Copied start-container.sh files still branch on $IS_LARAVEL. Unset, they skip Laravel startup.
-		// https://github.com/railwayapp/railpack/blob/main/core/providers/php/start-container.sh
+		// https://github.com/Tenzix-Cloud/txpack/blob/main/core/providers/php/start-container.sh
 		"IS_LARAVEL": strconv.FormatBool(framework == "laravel"),
 	}
 	if framework == "symfony" {
@@ -460,13 +460,15 @@ type ConfigFiles struct {
 func (p *PhpProvider) getConfigFiles(ctx *generate.GenerateContext) (*ConfigFiles, error) {
 	framework := p.getFramework(ctx)
 	phpRootDir := "/app"
-	if variable := ctx.Env.GetVariable("RAILPACK_PHP_ROOT_DIR"); variable != "" {
+	if variable, _ := ctx.Env.GetConfigVariable("PHP_ROOT_DIR"); variable != "" {
 		phpRootDir = variable
 	} else if framework == "laravel" || framework == "symfony" {
 		phpRootDir = "/app/public"
 	}
 
 	data := map[string]any{
+		"TXPACK_PHP_ROOT_DIR": phpRootDir,
+		// apps can ship their own Caddyfile template, which may use the Railpack name
 		"RAILPACK_PHP_ROOT_DIR": phpRootDir,
 	}
 

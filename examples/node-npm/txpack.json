@@ -1,8 +1,8 @@
 {
-  "$schema": "https://schema.railpack.com",
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
   "steps": {
     "install": {
-      // Railpack defaults to `npm install` so out-of-sync lockfiles still succeed.
+      // TxPack defaults to `npm install` so out-of-sync lockfiles still succeed.
       // Opt into `npm ci` when the lockfile is kept in sync for deterministic installs.
       //
       // Configuring a step auto-adds it to deploy with include: ["."]. Use an empty

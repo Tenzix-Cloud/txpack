@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/railwayapp/railpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
 )
 
 // isNx reports whether this is an Nx workspace we can drive with nx CLI fallbacks.
@@ -136,7 +136,7 @@ func (p *NodeProvider) resolveNxDeployPackage(ctx *generate.GenerateContext) (*W
 			}
 		}
 
-		ctx.Logger.LogWarn("RAILPACK_NX_APP=%s did not match any Next.js app package", selector)
+		ctx.Logger.LogWarn("TXPACK_NX_APP=%s did not match any Next.js app package", selector)
 		return nil, "", false
 	}
 
@@ -149,7 +149,7 @@ func (p *NodeProvider) resolveNxDeployPackage(ctx *generate.GenerateContext) (*W
 	for _, pkg := range packages {
 		names = append(names, nxProjectName(pkg))
 	}
-	ctx.Logger.LogWarn("Multiple Next.js apps found in Nx workspace (%s). Set RAILPACK_NX_APP to choose one.", strings.Join(names, ", "))
+	ctx.Logger.LogWarn("Multiple Next.js apps found in Nx workspace (%s). Set TXPACK_NX_APP to choose one.", strings.Join(names, ", "))
 	return nil, "", false
 }
 

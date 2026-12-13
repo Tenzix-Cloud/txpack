@@ -1,9 +1,9 @@
 ---
 title: Static Sites
-description: Deploy static websites with Railpack
+description: Deploy static websites with TxPack
 ---
 
-Railpack can automatically build and set up a server for static sites that
+TxPack can automatically build and set up a server for static sites that
 require no build steps. The [Caddy](https://caddyserver.com/) server is used as
 the underlying web server.
 
@@ -14,13 +14,13 @@ Your project will be automatically detected as a static site if any of these con
 - A `Staticfile` configuration file exists in the root directory
 - An `index.html` file exists in the root directory
 - A `public` directory exists
-- The `RAILPACK_STATIC_FILE_ROOT` environment variable is set
+- The `TXPACK_STATIC_FILE_ROOT` environment variable is set
 
 ## Root Directory Resolution
 
 The provider determines the root directory in this order:
 
-1. `RAILPACK_STATIC_FILE_ROOT` environment variable if set
+1. `TXPACK_STATIC_FILE_ROOT` environment variable if set
 2. `root` directory specified in `Staticfile` if present
 3. `public` directory if it exists
 4. Current directory (`.`) if `index.html` exists in root
@@ -48,11 +48,11 @@ the server should always serve `index.html` for unmatched paths.
 
 | Variable                    | Description                 | Example  |
 | --------------------------- | --------------------------- | -------- |
-| `RAILPACK_STATIC_FILE_ROOT` | Override the root directory | `public` |
+| `TXPACK_STATIC_FILE_ROOT` | Override the root directory | `public` |
 
 ### Custom Caddyfile
 
-Railpack uses a custom
-[Caddyfile](https://github.com/railwayapp/railpack/blob/main/core/providers/staticfile/Caddyfile.template)
+TxPack uses a custom
+[Caddyfile](https://github.com/Tenzix-Cloud/txpack/blob/main/core/providers/staticfile/Caddyfile.template)
 that is used to serve the static files. You can overwrite this file with your
 own Caddyfile at the root of your project.

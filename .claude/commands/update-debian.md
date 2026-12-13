@@ -1,4 +1,4 @@
-Update Railpack's builder and runtime images to a new Debian stable release. Focus on code changes and tests. If `$ARGUMENTS` is a Debian codename (e.g. `forky`), use that; otherwise pick the current Debian stable.
+Update TxPack's builder and runtime images to a new Debian stable release. Focus on code changes and tests. If `$ARGUMENTS` is a Debian codename (e.g. `forky`), use that; otherwise pick the current Debian stable.
 
 Do not commit, push, or open a PR unless asked.
 
@@ -14,7 +14,7 @@ Confirm the current stable Debian version and codename (wiki.debian.org/DebianRe
 
 Update all three to the new codename. Keep the `-scm` / `-slim` suffixes.
 
-CI only rebuilds and pushes `ghcr.io/railwayapp/railpack-{builder,runtime}:mise-*` when `core/mise/version.txt` is **newer than origin/main**. Dockerfile `FROM` changes do nothing in production until that happens. **Never overwrite an existing `mise-*` tag.**
+CI only rebuilds and pushes `ghcr.io/tenzix-cloud/txpack-{builder,runtime}:mise-*` when `core/mise/version.txt` is **newer than origin/main**. Dockerfile `FROM` changes do nothing in production until that happens. **Never overwrite an existing `mise-*` tag.**
 
 - If `version.txt` already differs from origin/main, the Debian change can ride that bump.
 - Otherwise set `core/mise/version.txt` to the latest mise release (`gh release view --repo jdx/mise --json tagName --jq .tagName`, strip a leading `v`).
@@ -32,10 +32,10 @@ Search the repo for the old codename and for hardcoded apt names. Typical call s
 | Python native / Playwright deps | `core/providers/python/python.go` |
 | Other provider apt | `core/providers/{ruby,golang,dotnet,shell}` |
 | Builder apt packages | `images/debian/build/Dockerfile` |
-| Example apt packages | `examples/**/railpack*.json` |
+| Example apt packages | `examples/**/txpack*.json` |
 | Docs | `docs/src/content/docs/architecture/overview.md` |
 
-Do **not** change `core/generate/context_test.go` deploy-base fixtures unless they are asserting Railpack's default image; those tests use a user-configured `debian:*-slim`.
+Do **not** change `core/generate/context_test.go` deploy-base fixtures unless they are asserting TxPack's default image; those tests use a user-configured `debian:*-slim`.
 
 Do **not** edit the generated changelog.
 
@@ -60,14 +60,14 @@ Do not add comments that explain what the previous Debian release dropped or ren
 
 ## 4. Local images for CLI / integration tests
 
-`mise run cli` and integration tests pull `ghcr.io/railwayapp/railpack-{builder,runtime}:mise-$(cat core/mise/version.txt)`, not `:local`. Build, then retag so those refs resolve to the new Dockerfiles:
+`mise run cli` and integration tests pull `ghcr.io/tenzix-cloud/txpack-{builder,runtime}:mise-$(cat core/mise/version.txt)`, not `:local`. Build, then retag so those refs resolve to the new Dockerfiles:
 
 ```bash
 mise run image-builder-build
 mise run image-runtime-build
 ver=$(cat core/mise/version.txt)
-docker tag railpack-builder:local "ghcr.io/railwayapp/railpack-builder:mise-${ver}"
-docker tag railpack-runtime:local "ghcr.io/railwayapp/railpack-runtime:mise-${ver}"
+docker tag txpack-builder:local "ghcr.io/tenzix-cloud/txpack-builder:mise-${ver}"
+docker tag txpack-runtime:local "ghcr.io/tenzix-cloud/txpack-runtime:mise-${ver}"
 ```
 
 Confirm `/etc/os-release` on the runtime image shows the new `VERSION_CODENAME`.

@@ -1,8 +1,11 @@
 package buildkit
 
 import (
+	"context"
+	"os"
 	"testing"
 
+	"github.com/moby/buildkit/frontend/gateway/client"
 	"github.com/stretchr/testify/require"
 )
 
@@ -70,4 +73,53 @@ func TestParseCacheImports(t *testing.T) {
 		require.Error(t, err)
 		require.Contains(t, err.Error(), keyCacheImports)
 	})
+}
+
+// Serves a single file from the build context.
+type singleFileClient struct {
+	client.Client
+	opts     map[string]string
+	filename string
+	contents string
+}
+
+type singleFileReference struct {
+	client.Reference
+	file *singleFileClient
+}
+
+func (c *singleFileClient) BuildOpts() client.BuildOpts {
+	return client.BuildOpts{Opts: c.opts}
+}
+
+func (c *singleFileClient) Solve(context.Context, client.SolveRequest) (*client.Result, error) {
+	res := client.NewResult()
+	res.SetRef(&singleFileReference{file: c})
+	return res, nil
+}
+
+func (r *singleFileReference) ReadFile(_ context.Context, req client.ReadRequest) ([]byte, error) {
+	if req.Filename != r.file.filename {
+		return nil, os.ErrNotExist
+	}
+	return []byte(r.file.contents), nil
+}
+
+func TestReadTxPackPlanFallsBackToRailpackPlan(t *testing.T) {
+	contents := `{"deploy":{"startCommand":"./legacy"}}`
+
+	// only the Railpack default filename exists
+	plan, err := readTxPackPlan(context.Background(), &singleFileClient{filename: "railpack-plan.json", contents: contents})
+
+	require.NoError(t, err)
+	require.Equal(t, "./legacy", plan.Deploy.StartCmd)
+
+	// an explicit filename must not silently load a different plan
+	_, err = readTxPackPlan(context.Background(), &singleFileClient{
+		opts:     map[string]string{"filename": "custom.json"},
+		filename: "railpack-plan.json",
+		contents: contents,
+	})
+
+	require.ErrorIs(t, err, os.ErrNotExist)
 }

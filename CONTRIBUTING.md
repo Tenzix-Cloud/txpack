@@ -1,4 +1,4 @@
-# Contributing to Railpack
+# Contributing to TxPack
 
 ## Pull Requests
 
@@ -27,4 +27,4 @@ of maintainers of the project, we have some guidelines around the use of AI in c
 
 ## Development Workflow
 
-[Checkout this guide.](https://railpack.com/guides/developing-locally/)
+[Checkout this guide.](https://github.com/Tenzix-Cloud/txpack/blob/main/docs/src/content/docs/guides/developing-locally.md)

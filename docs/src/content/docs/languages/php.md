@@ -1,9 +1,9 @@
 ---
 title: PHP
-description: Building PHP applications with Railpack
+description: Building PHP applications with TxPack
 ---
 
-Railpack can automatically build and deploy PHP applications with FrankenPHP, a
+TxPack can automatically build and deploy PHP applications with FrankenPHP, a
 modern and efficient PHP application server.
 
 ## Detection
@@ -25,7 +25,7 @@ Only PHP 8.2 and above are supported.
 
 ## Configuration
 
-Railpack will configure [FrankenPHP](https://frankenphp.dev/) for your
+TxPack will configure [FrankenPHP](https://frankenphp.dev/) for your
 application. For Laravel and Symfony applications, the document root is set to
 the `public` directory.
 
@@ -33,16 +33,16 @@ the `public` directory.
 
 | Variable                   | Description                                         | Example            |
 | -------------------------- | --------------------------------------------------- | ------------------ |
-| `RAILPACK_PHP_ROOT_DIR`    | Override the document root                          | `/app/public`      |
-| `RAILPACK_PHP_EXTENSIONS`  | Additional PHP extensions to install                | `gd,imagick,redis` |
-| `RAILPACK_SKIP_MIGRATIONS` | Disable DB migrations on start (default: false)     | `true`             |
+| `TXPACK_PHP_ROOT_DIR`    | Override the document root                          | `/app/public`      |
+| `TXPACK_PHP_EXTENSIONS`  | Additional PHP extensions to install                | `gd,imagick,redis` |
+| `TXPACK_SKIP_MIGRATIONS` | Disable DB migrations on start (default: false)     | `true`             |
 
 ### Custom Configuration
 
-Railpack uses default
-[Caddyfile](https://github.com/railwayapp/railpack/blob/main/core/providers/php/Caddyfile)
+TxPack uses default
+[Caddyfile](https://github.com/Tenzix-Cloud/txpack/blob/main/core/providers/php/Caddyfile)
 and
-[php.ini](https://github.com/railwayapp/railpack/blob/main/core/providers/php/php.ini)
+[php.ini](https://github.com/Tenzix-Cloud/txpack/blob/main/core/providers/php/php.ini)
 configuration files. You can override these by placing your own versions in your
 project root:
 
@@ -51,16 +51,16 @@ project root:
 
 ### Startup Process
 
-The application is started with `/start-container.sh`. Railpack picks a
+The application is started with `/start-container.sh`. TxPack picks a
 framework-specific default at build time (vanilla, Laravel, or Symfony) and
 installs it under that path:
 
-- [Vanilla](https://github.com/railwayapp/railpack/blob/main/core/providers/php/start-container.sh)
-- [Laravel](https://github.com/railwayapp/railpack/blob/main/core/providers/php/start-container.laravel.sh)
-  — migrations (disable with `RAILPACK_SKIP_MIGRATIONS`), storage link, optimize
-- [Symfony](https://github.com/railwayapp/railpack/blob/main/core/providers/php/start-container.symfony.sh)
+- [Vanilla](https://github.com/Tenzix-Cloud/txpack/blob/main/core/providers/php/start-container.sh)
+- [Laravel](https://github.com/Tenzix-Cloud/txpack/blob/main/core/providers/php/start-container.laravel.sh)
+  — migrations (disable with `TXPACK_SKIP_MIGRATIONS`), storage link, optimize
+- [Symfony](https://github.com/Tenzix-Cloud/txpack/blob/main/core/providers/php/start-container.symfony.sh)
   — Doctrine migrations when available (disable with
-  `RAILPACK_SKIP_MIGRATIONS`), cache warmup
+  `TXPACK_SKIP_MIGRATIONS`), cache warmup
 
 All variants start FrankenPHP via the Caddyfile configuration.
 
@@ -72,7 +72,7 @@ in the project root.
 PHP extensions are automatically installed based on:
 
 - Requirements specified in `composer.json` (e.g., `ext-redis`, `ext-pdo_pgsql`)
-- Extensions listed in the `RAILPACK_PHP_EXTENSIONS` environment variable
+- Extensions listed in the `TXPACK_PHP_EXTENSIONS` environment variable
 
 Example `composer.json` with required extensions:
 
@@ -88,9 +88,9 @@ Example `composer.json` with required extensions:
 
 ## Apt Packages
 
-Railpack normally normally installs build and deploy apt packages on different images.
+TxPack normally normally installs build and deploy apt packages on different images.
 However, PHP uses the FrankenPHP image for both the build and the final image, instead of
-the standard railpack runtime base because mise does not support precompiled PHP binaries natively.
+the standard txpack runtime base because mise does not support precompiled PHP binaries natively.
 
 [`buildAptPackages`](/guides/installing-packages#apt) and
 [`deploy.aptPackages`](/guides/installing-packages#apt) are therefore installed
@@ -101,9 +101,9 @@ Packages added for Composer (`git`, `zip`, `unzip`, and `ca-certificates`) stay 
 
 For example:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
-  "$schema": "https://schema.railpack.com",
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
   "buildAptPackages": ["libpng-dev"],
   "deploy": {
     "aptPackages": ["jq", "ffmpeg"]
@@ -140,7 +140,7 @@ When detected:
 - `APP_ENV` is set to `prod` and `APP_DEBUG` to `0`
 - `var/cache` and `var/log` are created and made writable when the container starts
 - On startup, Doctrine migrations run when available (unless
-  `RAILPACK_SKIP_MIGRATIONS` is set) and the production cache is warmed
+  `TXPACK_SKIP_MIGRATIONS` is set) and the production cache is warmed
 
 ## Node.js Integration
 

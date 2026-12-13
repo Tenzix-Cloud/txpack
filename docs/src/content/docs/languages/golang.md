@@ -1,9 +1,9 @@
 ---
 title: Go
-description: Building Go applications with Railpack
+description: Building Go applications with TxPack
 ---
 
-Railpack builds and deploys Go applications with static binary compilation.
+TxPack builds and deploys Go applications with static binary compilation.
 
 ## Detection
 
@@ -20,22 +20,22 @@ The Go version is determined in the following order:
 
 - Any mise-supported version file (`mise.toml`, `.tool-versions`, etc)
 - Read from the `go.mod` file
-- Set via the `RAILPACK_GO_VERSION` environment variable
+- Set via the `TXPACK_GO_VERSION` environment variable
 - Defaults to `1.26`
 
 ## Configuration
 
-Railpack builds your Go application as a static binary by default. The build
+TxPack builds your Go application as a static binary by default. The build
 process:
 
 - Installs Go dependencies
 - Builds your application with optimized flags (`-ldflags="-w -s"`)
 - Names the output binary `out`
 
-Railpack determines the main package to build in the following order:
+TxPack determines the main package to build in the following order:
 
-1. The module specified by the `RAILPACK_GO_WORKSPACE_MODULE` environment variable (for workspaces)
-2. The package specified by the `RAILPACK_GO_BIN` environment variable
+1. The module specified by the `TXPACK_GO_WORKSPACE_MODULE` environment variable (for workspaces)
+2. The package specified by the `TXPACK_GO_BIN` environment variable
 3. The root directory if it contains a `main` package
 4. The first subdirectory in the `cmd/` directory containing a `main` package
 5. For workspaces: the first module containing a `main` package
@@ -45,19 +45,19 @@ Railpack determines the main package to build in the following order:
 
 | Variable                       | Description                                  | Example  |
 | ------------------------------ | -------------------------------------------- | -------- |
-| `RAILPACK_GO_VERSION`          | Override the Go version                      | `1.22`   |
-| `RAILPACK_GO_BIN`              | Specify which command in cmd/ to build       | `server` |
-| `RAILPACK_GO_WORKSPACE_MODULE` | Specify which workspace module to build      | `api`    |
+| `TXPACK_GO_VERSION`          | Override the Go version                      | `1.22`   |
+| `TXPACK_GO_BIN`              | Specify which command in cmd/ to build       | `server` |
+| `TXPACK_GO_WORKSPACE_MODULE` | Specify which workspace module to build      | `api`    |
 | `CGO_ENABLED`                  | Enable CGO for non-static binary compilation | `1`      |
 
 ### Go Workspaces
 
-Railpack supports Go workspaces (introduced in Go 1.18) for multi-module projects:
+TxPack supports Go workspaces (introduced in Go 1.18) for multi-module projects:
 
 - Detects projects with a `go.work` file at the root
 - Automatically discovers and copies all module dependencies
 - Builds the first module with a `main.go` file by default
-- Use `RAILPACK_GO_WORKSPACE_MODULE` to specify which module to build
+- Use `TXPACK_GO_WORKSPACE_MODULE` to specify which module to build
 
 Example workspace structure:
 
@@ -74,16 +74,16 @@ Example workspace structure:
 To build a specific module:
 
 ```bash
-RAILPACK_GO_WORKSPACE_MODULE=api
+TXPACK_GO_WORKSPACE_MODULE=api
 ```
 
 ### CGO Support
 
-By default, Railpack builds static binaries with `CGO_ENABLED=0`. If you need
+By default, TxPack builds static binaries with `CGO_ENABLED=0`. If you need
 CGO support:
 
 - Set the `CGO_ENABLED` environment variable to `1`
-- Railpack will include the necessary build dependencies (gcc, g++, libc6-dev)
+- TxPack will include the necessary build dependencies (gcc, g++, libc6-dev)
 - The runtime image will include libc6 for dynamic linking
 
 ## BuildKit Caching

@@ -12,9 +12,9 @@ hits or don't want to affect the automatically generated provider commands.
 
 To add a step, you can use the `steps` field in your configuration file.
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
-  "$schema": "https://schema.railpack.com",
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
   "steps": {
     "new-step": {
       "commands": ["echo 'Hello, world!'"]
@@ -25,7 +25,7 @@ To add a step, you can use the `steps` field in your configuration file.
 
 The default `inputs` for a new step is:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 "inputs": [
   { "step": "packages:mise" }
 ]
@@ -37,9 +37,9 @@ build apt packages.
 If you want to run after a specific provider-generated step, you can specify the
 inputs. For example, this will run the `new-step` after the `build` step.
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
-  "$schema": "https://schema.railpack.com",
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
   "steps": {
     "new-step": {
       "inputs": [
@@ -57,9 +57,9 @@ By default, the entire `/app` directory is included in the final image. You can
 customize this by specifying a `deployOutputs` field. For example, this will
 include the `dist` directory in the final image.
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
-  "$schema": "https://schema.railpack.com",
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
   "steps": {
     "new-step": {
       "commands": ["echo 'Hello, world!'"],
@@ -74,9 +74,9 @@ include the `dist` directory in the final image.
 _Note: `deployOutputs` is syntactic sugar for adding this layer to the
 `deploy.inputs` field. The above example is equivalent to._
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
-  "$schema": "https://schema.railpack.com",
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
   "steps": {
     "new-step": {
       "commands": ["echo 'Hello, world!'"],

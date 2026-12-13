@@ -30,11 +30,11 @@ composer require ext-pdo_pgsql:* --no-interaction
 # drop nested VCS if create-project initialized one
 rm -rf .git
 
-# Root railpack .gitignore ignores bare `bin` and `*.test` repo-wide.
+# Root txpack .gitignore ignores bare `bin` and `*.test` repo-wide.
 # Re-include Symfony entrypoints so they can be committed with the example.
 cat >> .gitignore <<'EOF'
 
-# Railpack: un-ignore paths matched by the repo-root .gitignore
+# TxPack: un-ignore paths matched by the repo-root .gitignore
 !/bin/
 !/bin/**
 !/.env.test

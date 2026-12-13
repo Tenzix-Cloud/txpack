@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/railwayapp/railpack/core/plan"
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 	"github.com/stretchr/testify/require"
 )
 
@@ -186,18 +186,18 @@ func TestGolangBuildCommand(t *testing.T) {
 			expectedCmd: `go build -ldflags="-w -s" -o out main.go`,
 		},
 		{
-			name: "RAILPACK_GO_BIN selects specified cmd binary over root main and earlier cmd",
+			name: "TXPACK_GO_BIN selects specified cmd binary over root main and earlier cmd",
 			files: map[string]string{
 				"go.mod":             "module example.com/app\n\ngo 1.25\n",
 				"main.go":            "package main\n\nfunc main() {}\n",
 				"cmd/server/main.go": "package main\n\nfunc main() {}\n",
 				"cmd/worker/main.go": "package main\n\nfunc main() {}\n",
 			},
-			envs:        map[string]string{"RAILPACK_GO_BIN": "worker"},
+			envs:        map[string]string{"TXPACK_GO_BIN": "worker"},
 			expectedCmd: `go build -ldflags="-w -s" -o out ./cmd/worker`,
 		},
 		{
-			name: "RAILPACK_GO_WORKSPACE_MODULE selects specified workspace module over earlier module",
+			name: "TXPACK_GO_WORKSPACE_MODULE selects specified workspace module over earlier module",
 			files: map[string]string{
 				"go.work":        "go 1.25\n\nuse (\n\t./api\n\t./worker\n)\n",
 				"api/go.mod":     "module example.com/api\n\ngo 1.25\n",
@@ -205,7 +205,7 @@ func TestGolangBuildCommand(t *testing.T) {
 				"worker/go.mod":  "module example.com/worker\n\ngo 1.25\n",
 				"worker/main.go": "package main\n\nfunc main() {}\n",
 			},
-			envs:        map[string]string{"RAILPACK_GO_WORKSPACE_MODULE": "worker"},
+			envs:        map[string]string{"TXPACK_GO_WORKSPACE_MODULE": "worker"},
 			expectedCmd: `go build -ldflags="-w -s" -o out ./worker`,
 		},
 	}

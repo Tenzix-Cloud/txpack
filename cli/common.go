@@ -4,13 +4,13 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"github.com/Tenzix-Cloud/txpack/core"
+	a "github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/config"
+	"github.com/Tenzix-Cloud/txpack/core/mise"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 	"github.com/charmbracelet/log"
-	"github.com/railwayapp/railpack/core"
-	a "github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/config"
-	"github.com/railwayapp/railpack/core/mise"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/internal/utils"
 	"github.com/urfave/cli/v3"
 )
 
@@ -21,7 +21,7 @@ const (
 	ExitCodeFailure = 1
 
 	// EX_TEMPFAIL: the command failed for a transient reason (e.g. a network error
-	// downloading mise) and is worth retrying. Platforms that run Railpack in a
+	// downloading mise) and is worth retrying. Platforms that run TxPack in a
 	// build pipeline key their retry logic on this.
 	ExitCodeTransient = 75
 )
@@ -55,7 +55,7 @@ func commonPlanFlags() []cli.Flag {
 		},
 		&cli.StringFlag{
 			Name:  "config-file",
-			Usage: "relative path to railpack config file (default: railpack.json)",
+			Usage: "relative path to txpack config file (default: txpack.json)",
 		},
 		&cli.BoolFlag{
 			Name:  "error-missing-start",
@@ -86,7 +86,7 @@ func GenerateBuildResultForCommand(cmd *cli.Command) (*core.BuildResult, *a.App,
 	}
 
 	// if --verbose is passed as a CLI global argument, enable verbose mise logging so the user don't have to understand
-	// the railpack build system deeply to get this debugging information.
+	// the txpack build system deeply to get this debugging information.
 	if cmd.Bool("verbose") && env.GetVariable("MISE_VERBOSE") == "" {
 		env.SetVariable("MISE_VERBOSE", "1")
 	}
@@ -94,7 +94,7 @@ func GenerateBuildResultForCommand(cmd *cli.Command) (*core.BuildResult, *a.App,
 	previousVersions := utils.ParsePackageWithVersion(cmd.StringSlice("previous"))
 
 	generateOptions := &core.GenerateBuildPlanOptions{
-		RailpackVersion:          Version,
+		TxPackVersion:            Version,
 		BuildCommand:             cmd.String("build-cmd"),
 		StartCommand:             cmd.String("start-cmd"),
 		PreviousVersions:         previousVersions,

@@ -1,9 +1,9 @@
 ---
 title: High Level Overview
-description: Understanding Railpack's architecture and components
+description: Understanding TxPack's architecture and components
 ---
 
-Railpack is split up into three main components:
+TxPack is split up into three main components:
 
 - Core
   - The main logic that analyzes the app and generates the build plan
@@ -13,7 +13,7 @@ Railpack is split up into three main components:
   - Starts a custom frontend or creates a BuildKit client to execute the build
     plan and generate an image
 - CLI
-  - The main entry point for Railpack
+  - The main entry point for TxPack
 
 The core can be thought of as a _compiler_. The build plan that is generated is
 independent from Docker, BuildKit, or any other tool that can be used to
@@ -113,31 +113,31 @@ will:
 
 ## Docker Images
 
-Each Railpack binary has the builder and runtime image tags baked in at
+Each TxPack binary has the builder and runtime image tags baked in at
 compile time, derived from a single pinned mise version in
 `core/mise/version.txt`:
 
-- **Builder image** (`ghcr.io/railwayapp/railpack-builder:mise-<version>`):
+- **Builder image** (`ghcr.io/tenzix-cloud/txpack-builder:mise-<version>`):
   used during the build process. Contains mise, common languages, and build
   tools. Not included in the final image.
-- **Runtime image** (`ghcr.io/railwayapp/railpack-runtime:mise-<version>`):
+- **Runtime image** (`ghcr.io/tenzix-cloud/txpack-runtime:mise-<version>`):
   a minimal Debian image used as the base for the final output image.
 
 Both images include the `en_US.UTF-8` locale (generated at image build time).
-Railpack does not set `LANG` or `LC_ALL` by default; set them yourself if your
+TxPack does not set `LANG` or `LC_ALL` by default; set them yourself if your
 application needs a UTF-8 locale (for example Python or Ruby apps that call
 `locale.setlocale`).
 
-Because the image tags are pinned to the mise version, upgrading Railpack
+Because the image tags are pinned to the mise version, upgrading TxPack
 automatically uses the corresponding builder and runtime images. There is no
 `latest` tag ambiguity — a given binary always references the same images.
 
 If you want to use a specific builder or runtime image, you can customize the image
-references in your `railpack.json`.
+references in your `txpack.json`.
 
 ## Config
 
 The build plan can be customized through [environment
-variables](/config/environment-variables) (typically prefixed with `RAILPACK_`)
+variables](/config/environment-variables) (typically prefixed with `TXPACK_`)
 or through a [configuration file](/config/file). The configuration is applied to
 the generate context after the providers have run.

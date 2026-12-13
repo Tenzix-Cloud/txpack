@@ -3,11 +3,11 @@ package python
 import (
 	"testing"
 
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 	"github.com/stretchr/testify/require"
 
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 )
 
 func TestDetect(t *testing.T) {
@@ -201,7 +201,7 @@ func TestPlaywrightInstallationIsOptIn(t *testing.T) {
 
 	t.Run("install when enabled", func(t *testing.T) {
 		ctx := testingUtils.CreateGenerateContext(t, "../../../examples/python-playwright")
-		ctx.Env.Variables["RAILPACK_PYTHON_PLAYWRIGHT_INSTALL"] = "1"
+		ctx.Env.Variables["TXPACK_PYTHON_PLAYWRIGHT_INSTALL"] = "1"
 		provider := PythonProvider{}
 
 		require.NoError(t, provider.Plan(ctx))

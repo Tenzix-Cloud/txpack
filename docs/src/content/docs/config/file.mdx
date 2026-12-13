@@ -1,19 +1,19 @@
 ---
 title: Configuration File
-description: Learn about the railpack.json configuration file format and options
+description: Learn about the txpack.json configuration file format and options
 ---
 
-Railpack will look for a `railpack.json` file in the root of the directory being
-built. You can override this by setting the `RAILPACK_CONFIG_FILE` environment
+TxPack will look for a `txpack.json` file in the root of the directory being
+built. You can override this by setting the `TXPACK_CONFIG_FILE` environment
 variable to a path relative to the directory being built.
 
 If found, that configuration will be used to change how the plan is built.
 
 A config file looks something like this:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
-  "$schema": "https://schema.railpack.com",
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
   "steps": {
     "install": {
       "commands": ["npm install"]
@@ -44,10 +44,10 @@ Layers are used both for steps and for the deploy section. The deploy section
 explicitly has a `base` layer defined that is used as the base file system for
 the final image. For example, the layers of a Node build might look like this:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 "deploy": {
   "base": {
-    "image": "ghcr.io/railwayapp/railpack-runtime:mise-2026.2.22"
+    "image": "ghcr.io/tenzix-cloud/txpack-runtime:mise-2026.2.22"
   },
   "inputs": [
     {
@@ -70,7 +70,7 @@ the final image. For example, the layers of a Node build might look like this:
 
 Use another step's output as a layer:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "step": "install",
   "include": ["."], // "." represents the working directory (/app)
@@ -82,7 +82,7 @@ Use another step's output as a layer:
 
 Use a Docker image as a layer:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "image": "macabees/neofetch",
   "include": ["/usr/bin/neofetch"]
@@ -93,7 +93,7 @@ Use a Docker image as a layer:
 
 Use local files as a layer:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "local": true,
   "include": ["."]
@@ -117,7 +117,7 @@ it completely.
 
 For example:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "steps": {
     "build": {
@@ -152,7 +152,7 @@ The root configuration can have these fields:
 
 For example:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "provider": "node",
   "buildAptPackages": ["git", "curl"],
@@ -165,7 +165,7 @@ For example:
 
 ### Provider Values
 
-Railpack autodetects the provider by default. If you need to force a provider,
+TxPack autodetects the provider by default. If you need to force a provider,
 set the root `provider` field to one of these values:
 
 | Provider     | Use case                         |
@@ -206,7 +206,7 @@ following properties:
 
 For example:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "caches": {
     "npm-install": {
@@ -246,7 +246,7 @@ Each step in the build process can have:
 
 A list of commands to run in a step. For example:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "commands": [
     // Copy the package.json file from the local context into the build
@@ -334,7 +334,7 @@ Both the builder and runtime images include `en_US.UTF-8`, but do not set
 `LANG` or `LC_ALL` by default. To enable it at runtime, set them in
 `deploy.variables`:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 "deploy": {
   "variables": {
     "LANG": "en_US.UTF-8",
@@ -348,25 +348,25 @@ configuration.
 
 ## Editor Support
 
-Railpack allows comments in `railpack.json`, but VS Code treats files with a
+TxPack allows comments in `txpack.json`, but VS Code treats files with a
 `.json` extension as standard JSON by default. Add this file association to
 your user or workspace `settings.json` so comments are recognized:
 
 ```json title=".vscode/settings.json"
 {
   "files.associations": {
-    "railpack.json": "json5"
+    "txpack.json": "json5"
   }
 }
 ```
 
-The [`railpack.json` schema](https://schema.railpack.com) should be recognized
+The [`txpack.json` schema](https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json) should be recognized
 automatically. If your editor does not detect it, add the `$schema` property
-to the root of `railpack.json`:
+to the root of `txpack.json`:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
-  "$schema": "https://schema.railpack.com",
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
   // Additional configuration
 }
 ```

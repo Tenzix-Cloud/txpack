@@ -7,11 +7,11 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/config"
+	"github.com/Tenzix-Cloud/txpack/core/logger"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 	"github.com/gkampitakis/go-snaps/snaps"
-	"github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/config"
-	"github.com/railwayapp/railpack/core/logger"
-	"github.com/railwayapp/railpack/core/plan"
 	"github.com/stretchr/testify/require"
 )
 
@@ -118,7 +118,7 @@ func TestGenerateContextAppliesConfiguredAptPackages(t *testing.T) {
 		require.Contains(t, ctx.Logger.Logs[0].Msg, "in the future")
 		require.Equal(t, logger.Suggestion, ctx.Logger.Logs[1].Level)
 		require.Contains(t, ctx.Logger.Logs[1].Msg, "Add `...` to `buildAptPackages`")
-		require.Equal(t, "/guides/installing-packages", ctx.Logger.Logs[1].DocsPath)
+		require.Equal(t, "/guides/installing-packages.md", ctx.Logger.Logs[1].DocsPath)
 	})
 
 	t.Run("build packages explicitly extend generated packages", func(t *testing.T) {
@@ -147,7 +147,7 @@ func TestGenerateContextAppliesConfiguredAptPackages(t *testing.T) {
 		require.Equal(t, []string{"curl"}, ctx.Deploy.AptPackages)
 		require.Equal(t, logger.Suggestion, ctx.Logger.Logs[0].Level)
 		require.Contains(t, ctx.Logger.Logs[0].Msg, "Add `...` to `deploy.aptPackages`")
-		require.Equal(t, "/guides/installing-packages", ctx.Logger.Logs[0].DocsPath)
+		require.Equal(t, "/guides/installing-packages.md", ctx.Logger.Logs[0].DocsPath)
 	})
 
 	t.Run("deploy packages explicitly extend generated packages", func(t *testing.T) {

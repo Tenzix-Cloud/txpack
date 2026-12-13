@@ -16,7 +16,7 @@ Group by example directory. Keep a directory when both groups are non-empty. `co
 
 ## 2. Refresh
 
-Run from the example directory so that directory is the project config root. The repo root has its own `mise.toml`; `mise lock` there updates Railpack's lockfile, not the example.
+Run from the example directory so that directory is the project config root. The repo root has its own `mise.toml`; `mise lock` there updates TxPack's lockfile, not the example.
 
 Example configs are often untrusted. Pass `MISE_TRUSTED_CONFIG_PATHS` for the command. Do not run `mise trust`; that writes the user's trust database.
 

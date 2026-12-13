@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 )
 
 func TestParseZonName(t *testing.T) {

@@ -15,7 +15,7 @@
  },
  "deploy": {
   "base": {
-   "image": "ghcr.io/railwayapp/railpack-runtime:mise-2026.12.3"
+   "image": "ghcr.io/tenzix-cloud/txpack-runtime:mise-2026.12.3"
   },
   "inputs": [
    {
@@ -30,8 +30,8 @@
   ],
   "startCommand": "./bin/bin1",
   "variables": {
-   "RAILPACK_VERSION": "dev",
-   "ROCKET_ADDRESS": "0.0.0.0"
+   "ROCKET_ADDRESS": "0.0.0.0",
+   "TXPACK_VERSION": "dev"
   }
  },
  "steps": [
@@ -55,7 +55,7 @@
    ],
    "inputs": [
     {
-     "image": "ghcr.io/railwayapp/railpack-builder:mise-2026.12.3"
+     "image": "ghcr.io/tenzix-cloud/txpack-builder:mise-2026.12.3"
     }
    ],
    "name": "packages:mise",

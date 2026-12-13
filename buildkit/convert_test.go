@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Tenzix-Cloud/txpack/buildkit/build_llb"
+	"github.com/Tenzix-Cloud/txpack/core"
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 	specs "github.com/opencontainers/image-spec/specs-go/v1"
-	"github.com/railwayapp/railpack/buildkit/build_llb"
-	"github.com/railwayapp/railpack/core"
-	"github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/plan"
 	"github.com/stretchr/testify/require"
 )
 
@@ -23,7 +23,7 @@ func TestGetImageEnvIncludesBuiltAt(t *testing.T) {
 	}
 	buildPlan := plan.NewBuildPlan()
 	buildPlan.Deploy.Variables = map[string]string{
-		"RAILPACK_BUILT_AT": "custom",
+		"TXPACK_BUILT_AT": "custom",
 	}
 	before := time.Now().Unix()
 
@@ -32,7 +32,7 @@ func TestGetImageEnvIncludesBuiltAt(t *testing.T) {
 
 	builtAt := ""
 	for _, variable := range env {
-		if value, ok := strings.CutPrefix(variable, "RAILPACK_BUILT_AT="); ok {
+		if value, ok := strings.CutPrefix(variable, "TXPACK_BUILT_AT="); ok {
 			builtAt = value
 		}
 	}

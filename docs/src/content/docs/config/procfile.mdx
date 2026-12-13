@@ -5,7 +5,7 @@ description: Configure application start commands using a Procfile
 
 import { Aside } from '@astrojs/starlight/components';
 
-Railpack detects a `Procfile` in the project root and uses it to set the
+TxPack detects a `Procfile` in the project root and uses it to set the
 container start command. The file follows the
 [Heroku Procfile](https://devcenter.heroku.com/articles/procfile#procfile-format)
 format: one process type and command per line.
@@ -18,13 +18,13 @@ format: one process type and command per line.
 
 <Aside>
   Procfiles are deprecated and natively setting the start command with
-  `RAILPACK_START_CMD` or in the `railpack.json` config file is recommended.
+  `TXPACK_START_CMD` or in the `txpack.json` config file is recommended.
 </Aside>
 
 ## Detection
 
-Railpack will automatically detect a `Procfile` in your project root directory.
-No additional configuration is required - if a `Procfile` exists, Railpack will
+TxPack will automatically detect a `Procfile` in your project root directory.
+No additional configuration is required - if a `Procfile` exists, TxPack will
 use it to set the container start command.
 
 ## Format
@@ -62,12 +62,12 @@ includes the spaces. `web: 'python main.py'` exits 127. Write
 
 ## Process Type Priority
 
-Railpack prioritizes process types in the following order:
+TxPack prioritizes process types in the following order:
 
 1. **web** - Highest priority, typically used for HTTP servers
 2. **worker** - Second priority, typically used for background job processors
 3. **Any other process type** - If neither `web` nor `worker` are defined,
-   Railpack uses the first process in the file
+   TxPack uses the first process in the file
 
 This priority system ensures that web servers are preferred for containerized
 deployments, while still supporting applications that only define worker
@@ -95,7 +95,7 @@ worker: celery worker -A app.celery
 scheduler: celery beat -A app.celery
 ```
 
-In this example, Railpack will use the `web` command as the container start
+In this example, TxPack will use the `web` command as the container start
 command.
 
 ### Custom Process Types
@@ -105,20 +105,20 @@ api: ./bin/api-server
 urgentWorker: python urgent_tasks.py
 ```
 
-If no `web` or `worker` process types are defined, Railpack uses the first
+If no `web` or `worker` process types are defined, TxPack uses the first
 process in the file (in this case, `api`).
 
 ## Integration with Other Configuration
 
 The Procfile start command can be overridden by:
 
-- Setting `RAILPACK_START_CMD` environment variable
-- Defining `deploy.startCommand` in your [railpack.json config
+- Setting `TXPACK_START_CMD` environment variable
+- Defining `deploy.startCommand` in your [txpack.json config
   file](/config/file)
 
 The priority order is:
 
-1. `RAILPACK_START_CMD` environment variable (highest priority)
-2. `deploy.startCommand` in railpack.json
+1. `TXPACK_START_CMD` environment variable (highest priority)
+2. `deploy.startCommand` in txpack.json
 3. Procfile process types (web → worker → other)
 4. Provider-specific defaults (lowest priority)

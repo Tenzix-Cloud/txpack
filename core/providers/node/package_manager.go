@@ -5,9 +5,9 @@ import (
 	"strings"
 
 	semver "github.com/Masterminds/semver/v3"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 	"github.com/charmbracelet/log"
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/plan"
 )
 
 var pnpmPathLayoutVersion = semver.MustParse("11.0.0")
@@ -73,11 +73,11 @@ func (p PackageManager) RunScriptCommand(cmd string) string {
 }
 
 // Map the active package manager to the mise tool key whose app-local version
-// should override Railpack's inferred/default version.
+// should override TxPack's inferred/default version.
 //
 // Can't use Name() because it answers "which command do we run"; for npm that would return
 // "npm", but npm is not installed as a separate mise-managed tool in this flow.
-// This lets us ask mise for the app's resolved tool version and keep Railpack's
+// This lets us ask mise for the app's resolved tool version and keep TxPack's
 // package-manager selection consistent with the app's mise config.
 func (p PackageManager) misePackageName() string {
 	switch p {
@@ -161,7 +161,7 @@ func (p PackageManager) installDeps(ctx *generate.GenerateContext, install *gene
 	switch p {
 	case PackageManagerNpm:
 		if !ctx.App.HasFile("package-lock.json") {
-			ctx.Logger.LogSuggestion("Add a `package-lock.json` for more deterministic installs", "/architecture/recommendations")
+			ctx.Logger.LogSuggestion("Add a `package-lock.json` for more deterministic installs", "/config/recommendations.md")
 		}
 
 		// ideally, `npm ci` should be used instead of `npm install`, but we default to npm install to avoid build failures
@@ -188,7 +188,7 @@ func (p PackageManager) installDeps(ctx *generate.GenerateContext, install *gene
 			// Compare against the mise-resolved version rather than the requested one. The Node ecosystem
 			// permits x-ranges such as `engines.pnpm: "11.5.x"`, which are not valid semver and cannot be
 			// compared directly. Mise resolves them to a concrete version (e.g. "11.5.1"). Mise's idiomatic
-			// package.json parsing may also override Railpack's requested engines or lockfile fallback via
+			// package.json parsing may also override TxPack's requested engines or lockfile fallback via
 			// `devEngines.packageManager` or `packageManager` (including values with a hash suffix), so the
 			// resolved version is the authoritative version that will actually be installed.
 			if usesPnpmBinSubdir(ctx.Resolver.ResolveVersion("pnpm")) {
@@ -203,7 +203,7 @@ func (p PackageManager) installDeps(ctx *generate.GenerateContext, install *gene
 		if ctx.App.HasFile("pnpm-lock.yaml") {
 			install.AddCommand(plan.NewExecCommand("pnpm install --frozen-lockfile --prefer-offline"))
 		} else {
-			ctx.Logger.LogSuggestion("Add a `pnpm-lock.yaml` for more deterministic installs", "/architecture/recommendations")
+			ctx.Logger.LogSuggestion("Add a `pnpm-lock.yaml` for more deterministic installs", "/config/recommendations.md")
 			install.AddCommand(plan.NewExecCommand("pnpm install"))
 		}
 	case PackageManagerBun:

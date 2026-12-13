@@ -1,4 +1,4 @@
-module github.com/railwayapp/railpack
+module github.com/Tenzix-Cloud/txpack
 
 go 1.23
 

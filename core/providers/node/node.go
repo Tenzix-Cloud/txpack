@@ -8,11 +8,11 @@ import (
 	"strings"
 
 	semver "github.com/Masterminds/semver/v3"
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
 	"github.com/charmbracelet/log"
-	"github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/core/resolver"
 )
 
 type PackageManager string
@@ -72,7 +72,7 @@ var (
 	// bunCommandRegex matches "bun" or "bunx" as a command (not part of another word)
 	bunCommandRegex = regexp.MustCompile(`(^|\s|;|&|&&|\||\|\|)bunx?\s`)
 
-	// PackageManifestFiles is the precedence order Railpack searches for a Node
+	// PackageManifestFiles is the precedence order TxPack searches for a Node
 	// package manifest. package.json wins if both are present; package.json5 is
 	// supported because pnpm reads it natively (https://pnpm.io/package_json).
 	PackageManifestFiles = []string{"package.json", "package.json5"}
@@ -139,7 +139,7 @@ func (p *NodeProvider) Plan(ctx *generate.GenerateContext) error {
 	isSPA := p.isSPA(ctx)
 	if !isSPA && !ctx.Env.IsConfigVariableTruthy("NO_SPA") && p.hasCustomStartCommand(ctx) {
 		// it's easy for a user to trip over this wire and not understand that it would impact SPA deployment since using the start script
-		// is somewhat if a railpack-convention, so let's make it clear to them.
+		// is somewhat if a txpack-convention, so let's make it clear to them.
 		ctx.Logger.LogInfo("Custom start command detected, skipping Caddy start")
 	}
 
@@ -216,8 +216,8 @@ func (p *NodeProvider) Plan(ctx *generate.GenerateContext) error {
 	// Automatic browser installation caused issues for an existing user, so keep this opt-in.
 	if usesPlaywright && !installPlaywright {
 		ctx.Logger.LogSuggestion(
-			"Set `RAILPACK_NODE_PLAYWRIGHT_INSTALL=1` to install Playwright browsers",
-			"/languages/node#playwright",
+			"Set `TXPACK_NODE_PLAYWRIGHT_INSTALL=1` to install Playwright browsers",
+			"/languages/node.md#playwright",
 		)
 	}
 
@@ -256,7 +256,7 @@ func (p *NodeProvider) Plan(ctx *generate.GenerateContext) error {
 }
 
 func (p *NodeProvider) StartCommandHelp() string {
-	return "To configure your start command, Railpack will check:\n\n" +
+	return "To configure your start command, TxPack will check:\n\n" +
 		"1. A \"start\" script in your package.json:\n" +
 		"   \"scripts\": {\n" +
 		"     \"start\": \"node index.js\"\n" +
@@ -265,10 +265,10 @@ func (p *NodeProvider) StartCommandHelp() string {
 		"   \"main\": \"src/server.js\"\n\n" +
 		"3. An index.js or index.ts file in your project root\n\n" +
 		"4. An Nx workspace with a Next.js app (nx.json + next)\n\n" +
-		"If you have a static site, you can set the RAILPACK_SPA_OUTPUT_DIR environment variable\n" +
+		"If you have a static site, you can set the TXPACK_SPA_OUTPUT_DIR environment variable\n" +
 		"containing the directory of your built static files.\n\n" +
-		"For multi-app Nx workspaces, set RAILPACK_NX_APP to select which app to deploy.\n\n" +
-		"For more information, see the Node.js production deployment guide: https://railway.app/docs/deploy/node"
+		"For multi-app Nx workspaces, set TXPACK_NX_APP to select which app to deploy.\n\n" +
+		"For more information, see the Node docs: https://github.com/Tenzix-Cloud/txpack/blob/main/docs/src/content/docs/languages/node.md"
 }
 
 func (p *NodeProvider) GetStartCommand(ctx *generate.GenerateContext) string {
@@ -459,7 +459,7 @@ func corepackPackage(nodeVersion string) string {
 	return "corepack@latest"
 }
 
-// resolve node version from package.json or ENV (takes precedence over mise or railpack defaults)
+// resolve node version from package.json or ENV (takes precedence over mise or txpack defaults)
 func (p *NodeProvider) applyNodeVersionResolution(ctx *generate.GenerateContext, miseStep *generate.MiseStepBuilder, nodeToolRef resolver.PackageRef) {
 	// the order here is very important: we want to the package.json-defined node version to win out in most cases
 	// however, ENV-level config should always win which is why we check that ENV right after this block
@@ -491,7 +491,7 @@ func (p *NodeProvider) InstallMisePackages(ctx *generate.GenerateContext, miseSt
 
 	if p.requiresBun(ctx) {
 		// there isn't a bun provider, it's mixed into the node provider
-		// users will see a message that indicates that railpack detected node, but not that bun is selected as the runtime
+		// users will see a message that indicates that txpack detected node, but not that bun is selected as the runtime
 		// let's at least add a note the plan so users understand that the bun runtime is being used.
 		ctx.Logger.LogInfo("Bun runtime detected")
 
@@ -521,7 +521,7 @@ func (p *NodeProvider) InstallMisePackages(ctx *generate.GenerateContext, miseSt
 
 	p.packageManager.GetPackageManagerPackages(ctx, p.packageJson, miseStep)
 
-	// mise could override a package manager version inferred from the js environment or railpack defaults
+	// mise could override a package manager version inferred from the js environment or txpack defaults
 	// if it does, that version should be used within any logic in the node provider (such as changing the pnpm bin directory target)
 	// this is why we get the mise tool name for the package manager and pass to UseMiseVersions, which checks if the user has specified
 	// a version for this tool within the mise environment.
@@ -688,7 +688,7 @@ func (p *NodeProvider) getPackageManager(ctx *generate.GenerateContext) PackageM
 	}
 	ctx.Logger.LogSuggestion(
 		"Specify the package manager and version explicitly",
-		"/config/recommendations#specify-the-node-package-manager-version",
+		"/config/recommendations.md#specify-the-node-and-package-manager-version-explicitly",
 	)
 
 	return PackageManagerNpm

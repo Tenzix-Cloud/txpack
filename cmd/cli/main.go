@@ -4,10 +4,10 @@ import (
 	"context"
 	"os"
 
+	"github.com/Tenzix-Cloud/txpack/cli"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/log"
 	"github.com/muesli/termenv"
-	"github.com/railwayapp/railpack/cli"
 	urfave "github.com/urfave/cli/v3"
 )
 
@@ -50,7 +50,7 @@ func main() {
 	}
 
 	cmd := &urfave.Command{
-		Name:                  "railpack",
+		Name:                  "txpack",
 		Usage:                 "Automatically analyze and generate build plans for applications",
 		EnableShellCompletion: true,
 		ConfigureShellCompletionCommand: func(c *urfave.Command) {
@@ -61,7 +61,7 @@ func main() {
 			&urfave.BoolFlag{
 				Name:        "verbose",
 				Usage:       "Enable verbose logging",
-				Sources:     urfave.EnvVars("RAILPACK_VERBOSE"),
+				Sources:     urfave.EnvVars("TXPACK_VERBOSE", "RAILPACK_VERBOSE"),
 				Value:       false,
 				Destination: &verbose,
 			},

@@ -1,5 +1,5 @@
 {
-    "$schema": "https://schema.railpack.com",
+    "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
     "steps": {
       "build": {
       	// npm ci is generally run in the install phase, running it during build causes

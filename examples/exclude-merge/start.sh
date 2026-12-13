@@ -1,7 +1,7 @@
 set -eu
 
 if [ ! -f kept.txt ]; then
-	echo "kept.txt should survive the railpack.json negation" >&2
+	echo "kept.txt should survive the txpack.json negation" >&2
 	exit 1
 fi
 

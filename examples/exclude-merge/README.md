@@ -1,10 +1,10 @@
 # exclude-merge
 
-Tests that `.dockerignore` and `railpack.json` `exclude` are merged into one
+Tests that `.dockerignore` and `txpack.json` `exclude` are merged into one
 list. `.dockerignore` patterns come first, so a later `exclude` entry can
 negate them.
 
-`.dockerignore` drops `secret.txt` and `kept.txt`. `railpack.json` puts
+`.dockerignore` drops `secret.txt` and `kept.txt`. `txpack.json` puts
 `kept.txt` back with `!kept.txt` and drops `also-secret.txt`. The image keeps
 `kept.txt` and does not contain the other two.
 

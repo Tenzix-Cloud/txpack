@@ -4,15 +4,15 @@
   },
   {
     "expectedOutput": "custom start",
-    "configFile": "railpack.other.json"
+    "configFile": "txpack.other.json"
   },
   {
     "expectedOutput": "Hello via Bun",
-    "configFile": "railpack.invalid.json",
+    "configFile": "txpack.invalid.json",
     "shouldFail": true
   },
   {
-    "configFile": "railpack.malformed.json",
+    "configFile": "txpack.malformed.json",
     "shouldFail": true
   }
 ]

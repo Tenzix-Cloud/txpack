@@ -14,7 +14,7 @@
   },
   {
     "envs": {
-      "RAILPACK_GO_BIN": "worker"
+      "TXPACK_GO_BIN": "worker"
     },
     "expectedOutput": "Hello from Go go1.25.3 [cmd/worker]"
   }

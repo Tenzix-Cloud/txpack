@@ -1,7 +1,7 @@
 [
   {
     "envs": {
-      "RAILPACK_NODE_PLAYWRIGHT_INSTALL": "1"
+      "TXPACK_NODE_PLAYWRIGHT_INSTALL": "1"
     },
     "expectedOutput": "Hello from playwright"
   }

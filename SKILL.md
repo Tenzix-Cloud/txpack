@@ -1,74 +1,74 @@
 ---
-name: railpack
+name: txpack
 description: >-
-  Configure and troubleshoot Railpack builds, with emphasis on RAILPACK_*
-  environment variables, railpack.json overlays, build-plan inspection, local
-  CLI installation and usage, and local BuildKit containers. Use for Railpack
+  Configure and troubleshoot TxPack builds, with emphasis on TXPACK_*
+  environment variables, txpack.json overlays, build-plan inspection, local
+  CLI installation and usage, and local BuildKit containers. Use for TxPack
   provider configuration, custom install/build/start commands, Mise or Apt
   packages, build or runtime variables and secrets, generated-plan debugging,
-  BUILDKIT_HOST errors, or running Railpack from a release or source checkout.
+  BUILDKIT_HOST errors, or running TxPack from a release or source checkout.
 ---
 
-# Railpack
+# TxPack
 
 Customize the generated BuildKit LLB without introducing a Dockerfile. Do not
-propose a Dockerfile as the solution to a Railpack configuration problem.
+propose a Dockerfile as the solution to a TxPack configuration problem.
 
 ## Use current sources
 
-Fetch <https://railpack.com/llms.txt> as the documentation index before relying
-on Railpack behavior. Open only the pages relevant to the task. Search
-<https://railpack.com/llms-full.txt> when the answer spans several sections.
+Use the Markdown pages under <https://github.com/Tenzix-Cloud/txpack/tree/main/docs/src/content/docs>
+as the documentation source before relying on TxPack behavior. Open only the
+pages relevant to the task.
 
 Prioritize:
 
-- Environment Variables plus the detected language's page for `RAILPACK_*`.
-- Configuration File for `railpack.json` fields and merge behavior.
+- Environment Variables plus the detected language's page for `TXPACK_*`.
+- Configuration File for `txpack.json` fields and merge behavior.
 - Secrets and Environment Variables for build-time versus runtime values.
 - CLI Reference, Installation, and Getting Started for local commands.
 
-When working in a Railpack source checkout, also inspect its instructions,
+When working in a TxPack source checkout, also inspect its instructions,
 `mise.toml`, current documentation source, and CLI implementation. The checkout
-may be ahead of the published docs. Verify flags with `railpack --help` or the
+may be ahead of the published docs. Verify flags with `txpack --help` or the
 checkout's CLI task. Link the relevant public docs in user-facing guidance.
 
 ## Follow the configuration workflow
 
 1. Inspect the application manifests, lockfiles, version files, start scripts,
-   existing `railpack.json`, and deployment configuration. Do not expose secret
+   existing `txpack.json`, and deployment configuration. Do not expose secret
    values while inspecting the environment.
 2. Generate a baseline plan before changing configuration when the CLI is
    available:
 
    ```sh
-   railpack info .
-   railpack plan .
+   txpack info .
+   txpack plan .
    ```
 
-3. Use a documented `RAILPACK_*` variable for a simple supported override. Use
-   `railpack.json` for structured changes, additions to generated arrays,
+3. Use a documented `TXPACK_*` variable for a simple supported override. Use
+   `txpack.json` for structured changes, additions to generated arrays,
    custom steps, layers, caches, variables, or secrets.
 4. Generate the plan again and compare the relevant steps, deploy inputs,
    packages, variables, and start command.
 5. Run a BuildKit build only when execution is part of the request.
 
 Prefer the smallest targeted override. Do not set the same option through CLI
-flags, environment variables, and `railpack.json`; mixed configuration obscures
+flags, environment variables, and `txpack.json`; mixed configuration obscures
 which value wins.
 
-## Configure with `RAILPACK_*`
+## Configure with `TXPACK_*`
 
 Confirm every name and value format in the shared environment-variable page or
 the relevant language page. Common build-plan variables include:
 
-- `RAILPACK_INSTALL_CMD`
-- `RAILPACK_BUILD_CMD`
-- `RAILPACK_START_CMD`
-- `RAILPACK_PACKAGES`
-- `RAILPACK_BUILD_APT_PACKAGES`
-- `RAILPACK_DEPLOY_APT_PACKAGES`
-- `RAILPACK_DISABLE_CACHES`
-- `RAILPACK_CONFIG_FILE`
+- `TXPACK_INSTALL_CMD`
+- `TXPACK_BUILD_CMD`
+- `TXPACK_START_CMD`
+- `TXPACK_PACKAGES`
+- `TXPACK_BUILD_APT_PACKAGES`
+- `TXPACK_DEPLOY_APT_PACKAGES`
+- `TXPACK_DISABLE_CACHES`
+- `TXPACK_CONFIG_FILE`
 
 Treat this list as a routing aid, not a complete reference. Provider-specific
 variables control language versions, package managers, framework selection, and
@@ -76,19 +76,19 @@ provider features.
 
 Understand replacement semantics:
 
-- `RAILPACK_INSTALL_CMD` and `RAILPACK_BUILD_CMD` replace provider-generated
+- `TXPACK_INSTALL_CMD` and `TXPACK_BUILD_CMD` replace provider-generated
   command lists; they do not append.
-- `RAILPACK_START_CMD` replaces the detected start command.
-- Use `railpack.json` with `"..."` when adding a command while retaining
+- `TXPACK_START_CMD` replaces the detected start command.
+- Use `txpack.json` with `"..."` when adding a command while retaining
   generated commands.
 
 Use space-separated values for variables documented as lists. Include `...`
-when adding Apt packages without replacing Railpack's generated packages:
+when adding Apt packages without replacing TxPack's generated packages:
 
 ```sh
-RAILPACK_PACKAGES="node@22 jq@latest"
-RAILPACK_BUILD_APT_PACKAGES="... build-essential libssl-dev"
-RAILPACK_DEPLOY_APT_PACKAGES="... ffmpeg"
+TXPACK_PACKAGES="node@22 jq@latest"
+TXPACK_BUILD_APT_PACKAGES="... build-essential libssl-dev"
+TXPACK_DEPLOY_APT_PACKAGES="... ffmpeg"
 ```
 
 For local `plan`, `info`, and `build` commands, pass build-plan variables
@@ -96,13 +96,13 @@ through `--env`. The CLI does not automatically import arbitrary exported
 variables:
 
 ```sh
-railpack plan \
-  --env 'RAILPACK_PACKAGES=node@22 jq@latest' \
-  --env 'RAILPACK_START_CMD=node dist/server.js' \
+txpack plan \
+  --env 'TXPACK_PACKAGES=node@22 jq@latest' \
+  --env 'TXPACK_START_CMD=node dist/server.js' \
   .
 
-export RAILPACK_NODE_VERSION=22
-railpack build --env RAILPACK_NODE_VERSION .
+export TXPACK_NODE_VERSION=22
+txpack build --env TXPACK_NODE_VERSION .
 ```
 
 Prefer name-only `--env SECRET_NAME` after exporting a secret so its value is
@@ -112,23 +112,23 @@ build-time secrets, not runtime configuration.
 Set non-secret build-step values in `steps.<name>.variables`. Set values that
 must be baked into the final image in `deploy.variables`; prefer the hosting
 platform's runtime environment for environment-specific values. Never put
-secret values in `railpack.json`.
+secret values in `txpack.json`.
 
-Treat `RAILPACK_VERBOSE` separately: it is a process-level CLI option. Use
-`RAILPACK_VERBOSE=1 railpack build ...` or `railpack --verbose build ...`, not
-`--env RAILPACK_VERBOSE=1`.
+Treat `TXPACK_VERBOSE` separately: it is a process-level CLI option. Use
+`TXPACK_VERBOSE=1 txpack build ...` or `txpack --verbose build ...`, not
+`--env TXPACK_VERBOSE=1`.
 
-## Construct `railpack.json` as an overlay
+## Construct `txpack.json` as an overlay
 
-Place `railpack.json` at the build-context root. For another project-relative
+Place `txpack.json` at the build-context root. For another project-relative
 path, prefer `--config-file path/to/config.json`; when using
-`RAILPACK_CONFIG_FILE` with the local CLI, pass it through `--env`.
+`TXPACK_CONFIG_FILE` with the local CLI, pass it through `--env`.
 
 Always include the schema:
 
 ```json5
 {
-  "$schema": "https://schema.railpack.com"
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json"
 }
 ```
 
@@ -139,7 +139,7 @@ array.
 
 ```json5
 {
-  "$schema": "https://schema.railpack.com",
+  "$schema": "https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json",
   "packages": {
     "node": "22"
   },
@@ -168,46 +168,46 @@ Use the documented model:
 - Filter layer inputs with `include` and `exclude` when only selected artifacts
   should enter another step or the runtime image.
 
-Validate names and shapes against <https://schema.railpack.com>. Use plan
+Validate names and shapes against <https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/txpack.schema.json>. Use plan
 generation as the semantic validation:
 
 ```sh
-railpack plan --out tmp/railpack-plan.json .
-railpack info --format json --out tmp/railpack-info.json .
+txpack plan --out tmp/txpack-plan.json .
+txpack info --format json --out tmp/txpack-info.json .
 ```
 
 Inspect the generated output for accidental replacement of commands, Apt
 packages, inputs, paths, caches, or secrets. Keep generated plan files separate
-from the source `railpack.json` overlay.
+from the source `txpack.json` overlay.
 
 ## Install and run locally
 
 Check for an existing binary first:
 
 ```sh
-command -v railpack
-railpack --version
-railpack --help
+command -v txpack
+txpack --version
+txpack --help
 ```
 
 If installation is requested, choose a current documented method. With Mise:
 
 ```sh
-mise use github:railwayapp/railpack@latest
-railpack --help
+mise use github:Tenzix-Cloud/txpack@latest
+txpack --help
 ```
 
 Or use the official release installer:
 
 ```sh
-curl -sSL https://railpack.com/install.sh | sh
-railpack --help
+curl -sSL https://raw.githubusercontent.com/Tenzix-Cloud/txpack/main/install.sh | sh
+txpack --help
 ```
 
-Pin the Railpack version when reproducibility matters. Consult the Installation
+Pin the TxPack version when reproducibility matters. Consult the Installation
 page for current version and destination controls instead of inventing flags.
 
-Inside the Railpack repository, follow its checked-in instructions and
+Inside the TxPack repository, follow its checked-in instructions and
 `mise.toml`. Prefer its development task over an installed release:
 
 ```sh
@@ -216,8 +216,8 @@ mise run setup
 mise run cli -- --help
 ```
 
-Use `railpack plan` or `mise run cli -- plan` without BuildKit. Use
-`railpack build` for a normal local image build; reserve `prepare` and the
+Use `txpack plan` or `mise run cli -- plan` without BuildKit. Use
+`txpack build` for a normal local image build; reserve `prepare` and the
 BuildKit frontend workflow for platform integrations.
 
 ## Run a local BuildKit container
@@ -246,7 +246,7 @@ when command executions do not share exported shell state:
 
 ```sh
 BUILDKIT_HOST='docker-container://buildkit' \
-  railpack build \
+  txpack build \
     --name my-app \
     --show-plan \
     --progress plain \
@@ -266,12 +266,12 @@ disposable `--rm` container.
 
 1. Verify the installed or development CLI and relevant subcommand help.
 2. Generate a plan without BuildKit and resolve detection or config errors.
-3. Verify every `RAILPACK_*` variable, its list format, and whether it replaces
+3. Verify every `TXPACK_*` variable, its list format, and whether it replaces
    generated behavior.
 4. Verify every modified array retains `"..."` unless replacement is intended.
 5. Confirm Docker is reachable, the BuildKit worker is ready, and
    `BUILDKIT_HOST` names the correct container.
-6. Re-run with `railpack --verbose build`, `--show-plan`, and plain progress.
+6. Re-run with `txpack --verbose build`, `--show-plan`, and plain progress.
 7. Inspect BuildKit logs and Docker credentials for private images.
 
 Identify the failing layer before broadening configuration. Explain the cause

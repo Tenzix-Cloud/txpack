@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/railwayapp/railpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
 )
 
 var (

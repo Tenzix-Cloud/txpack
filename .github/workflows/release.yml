@@ -54,7 +54,7 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            MISE_VERSION=${{ env.RAILPACK_MISE_VERSION }}
+            MISE_VERSION=${{ env.TXPACK_MISE_VERSION }}
 
   publish-runtime:
     runs-on: ubuntu-latest
@@ -81,8 +81,8 @@ jobs:
         with:
           # the mise version is NOT required for the runtime image, but it is helpful to have them tagged using the same exact version
           # this makes it easy to ensure we (a) pin the runtime and build images to the same external build image and (b) allows us to build
-          # these images *before* the railpack binary build step to ensure they are properly created (railpack relies on them existing, so we want
-          # a successful builder + runtime image build before building and releasing a new railpack frontend).
+          # these images *before* the txpack binary build step to ensure they are properly created (txpack relies on them existing, so we want
+          # a successful builder + runtime image build before building and releasing a new txpack frontend).
           images: ${{ env.PRODUCTION_RUNTIME_IMAGE_NAME }}
           # latest tag is automatically generated
           tags: |
@@ -121,7 +121,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
           
-      - name: Release Updated Railpack CLI and Frontend Images
+      - name: Release Updated TxPack CLI and Frontend Images
         id: goreleaser
         uses: goreleaser/goreleaser-action@v7
         with:

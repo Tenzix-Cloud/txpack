@@ -27,22 +27,22 @@ plan_dir=$(mktemp -d -p "$TMP_DIR")
 
 mise run image-frontend-build
 
-# test.json pins Node via RAILPACK_NODE_VERSION for the example's own integration
+# test.json pins Node via TXPACK_NODE_VERSION for the example's own integration
 # test. Omit that override here so --previous is what selects the Node version.
 mise run cli prepare "$example_dir" \
   --previous "node@$previous_node" \
   --start-cmd "$start_cmd" \
-  --plan-out "$plan_dir/railpack-plan.json" \
-  --info-out "$plan_dir/railpack-info.json"
+  --plan-out "$plan_dir/txpack-plan.json" \
+  --info-out "$plan_dir/txpack-info.json"
 
-jq -e '.success == true' "$plan_dir/railpack-info.json" > /dev/null
+jq -e '.success == true' "$plan_dir/txpack-info.json" > /dev/null
 
-jq -e '.resolvedPackages.node.source == "previous installed version"' "$plan_dir/railpack-info.json" > /dev/null
-jq -e --arg ver "$previous_node" '.resolvedPackages.node.resolvedVersion == $ver' "$plan_dir/railpack-info.json" > /dev/null
-jq -e --arg cmd "$start_cmd" '.deploy.startCommand == $cmd' "$plan_dir/railpack-plan.json" > /dev/null
+jq -e '.resolvedPackages.node.source == "previous installed version"' "$plan_dir/txpack-info.json" > /dev/null
+jq -e --arg ver "$previous_node" '.resolvedPackages.node.resolvedVersion == $ver' "$plan_dir/txpack-info.json" > /dev/null
+jq -e --arg cmd "$start_cmd" '.deploy.startCommand == $cmd' "$plan_dir/txpack-plan.json" > /dev/null
 
 # Provide placeholders through files so secret names cannot overwrite the task environment.
-jq -r '.secrets[]?' "$plan_dir/railpack-plan.json" > "$plan_dir/secrets.txt"
+jq -r '.secrets[]?' "$plan_dir/txpack-plan.json" > "$plan_dir/secrets.txt"
 printf '%s' cli-e2e > "$plan_dir/secret-value"
 secret_args=()
 while IFS= read -r secret; do
@@ -55,7 +55,7 @@ if [[ -n "${GITHUB_TOKEN:-}" ]]; then
   github_token_args+=(--opt "build-arg:github-token=$GITHUB_TOKEN")
 fi
 
-# buildctl runs inside the BuildKit container, so it cannot see the host tag railpack-frontend:local.
+# buildctl runs inside the BuildKit container, so it cannot see the host tag txpack-frontend:local.
 # It pulls the frontend from the local registry. The buildx task uses that host tag directly.
 # populate the cache, verify an ordinary build reuses it, then verify --no-cache reruns commands
 for pass in warm cached no-cache; do
@@ -66,7 +66,7 @@ for pass in warm cached no-cache; do
   # progress must stay separate from the binary image stream consumed by docker load
   buildctl build \
     --frontend=gateway.v0 \
-    --opt source=host.docker.internal:7890/railpack-frontend:local \
+    --opt source=host.docker.internal:7890/txpack-frontend:local \
     "${github_token_args[@]}" "${cache_args[@]}" \
     --local "context=$example_dir" \
     --local "dockerfile=$plan_dir" \
@@ -78,9 +78,9 @@ for pass in warm cached no-cache; do
     }
   cat "$plan_dir/$pass.jsonl"
   if [[ "$pass" == cached ]]; then
-    assert_execution_cache "$plan_dir/railpack-plan.json" "$plan_dir/$pass.jsonl" true
+    assert_execution_cache "$plan_dir/txpack-plan.json" "$plan_dir/$pass.jsonl" true
   elif [[ "$pass" == no-cache ]]; then
-    assert_execution_cache "$plan_dir/railpack-plan.json" "$plan_dir/$pass.jsonl" false
+    assert_execution_cache "$plan_dir/txpack-plan.json" "$plan_dir/$pass.jsonl" false
   fi
 done
 

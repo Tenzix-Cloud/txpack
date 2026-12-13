@@ -3,8 +3,8 @@ package node
 import (
 	"testing"
 
-	"github.com/railwayapp/railpack/core/plan"
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 	"github.com/stretchr/testify/require"
 )
 
@@ -55,9 +55,9 @@ func TestResolveNxDeployPackage(t *testing.T) {
 		require.Equal(t, "@node-nx-next/web", name)
 	})
 
-	t.Run("RAILPACK_NX_APP selects by short name", func(t *testing.T) {
+	t.Run("TXPACK_NX_APP selects by short name", func(t *testing.T) {
 		ctx := testingUtils.CreateGenerateContext(t, "../../../examples/node-nx-next")
-		ctx.Env.Variables["RAILPACK_NX_APP"] = "web"
+		ctx.Env.Variables["TXPACK_NX_APP"] = "web"
 		provider := NodeProvider{}
 		err := provider.Initialize(ctx)
 		require.NoError(t, err)
@@ -68,9 +68,9 @@ func TestResolveNxDeployPackage(t *testing.T) {
 		require.Equal(t, "@node-nx-next/web", name)
 	})
 
-	t.Run("RAILPACK_NX_APP selects by package name", func(t *testing.T) {
+	t.Run("TXPACK_NX_APP selects by package name", func(t *testing.T) {
 		ctx := testingUtils.CreateGenerateContext(t, "../../../examples/node-nx-next")
-		ctx.Env.Variables["RAILPACK_NX_APP"] = "@node-nx-next/web"
+		ctx.Env.Variables["TXPACK_NX_APP"] = "@node-nx-next/web"
 		provider := NodeProvider{}
 		err := provider.Initialize(ctx)
 		require.NoError(t, err)

@@ -2,11 +2,12 @@ package config
 
 import (
 	"encoding/json"
+	"os"
 	"testing"
 
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 	"github.com/google/go-cmp/cmp"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/internal/utils"
 	"github.com/stretchr/testify/require"
 )
 
@@ -450,4 +451,15 @@ func TestDeployOutputsSchemaAcceptsPathStringsAndFilterObjects(t *testing.T) {
 
 	require.True(t, ok)
 	require.Equal(t, "string", stepInput.Type)
+}
+
+// Editors load the committed schema through SchemaUrl, so it must match the config types.
+func TestPublishedSchemaIsUpToDate(t *testing.T) {
+	published, err := os.ReadFile("../../txpack.schema.json")
+	require.NoError(t, err)
+
+	generated, err := json.Marshal(GetJsonSchema())
+
+	require.NoError(t, err)
+	require.JSONEq(t, string(generated), string(published), "regenerate with `mise run cli schema > txpack.schema.json`")
 }

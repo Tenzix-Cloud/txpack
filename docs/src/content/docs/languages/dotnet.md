@@ -1,9 +1,9 @@
 ---
 title: Dotnet
-description: Building Dotnet applications with Railpack
+description: Building Dotnet applications with TxPack
 ---
 
-Railpack builds and deploys Dotnet applications with zero configuration.
+TxPack builds and deploys Dotnet applications with zero configuration.
 
 ## Detection
 
@@ -15,12 +15,12 @@ The Dotnet version is determined in the following order:
 
 - Read `TargetFramework` from the first `*.csproj` file found in the project
 - Read `sdk.version` from the `global.json` file in the project root
-- Set via the `RAILPACK_DOTNET_VERSION` environment variable
+- Set via the `TXPACK_DOTNET_VERSION` environment variable
 - Defaults to `6.0.428`
 
 ## Configuration
 
-Railpack builds your Dotnet application based on your project structure. The build process:
+TxPack builds your Dotnet application based on your project structure. The build process:
 
 - Installs Dotnet SDK and Runtime
 - Caches dependencies using `dotnet restore`
@@ -31,7 +31,7 @@ Railpack builds your Dotnet application based on your project structure. The bui
 
 | Variable                  | Description                 | Example   |
 | ------------------------- | --------------------------- | --------- |
-| `RAILPACK_DOTNET_VERSION` | Override the Dotnet version | `6.0.428` |
+| `TXPACK_DOTNET_VERSION` | Override the Dotnet version | `6.0.428` |
 
 ### Runtime Packages
 
@@ -39,7 +39,7 @@ The `libicu-dev` package is installed to support internationalization in your Do
 
 ## Port Binding
 
-Railpack automatically configures your application to listen on the port specified by the `PORT` environment variable (defaulting to 3000).
+TxPack automatically configures your application to listen on the port specified by the `PORT` environment variable (defaulting to 3000).
 
 This is achieved by setting the `ASPNETCORE_URLS` environment variable in the start command:
 `ASPNETCORE_URLS=http://0.0.0.0:${PORT:-3000}`.

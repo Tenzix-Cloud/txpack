@@ -499,7 +499,7 @@ a[class*="action"][data-variant="primary"],
   div.expressive-code > figure.frame > figcaption.header + pre + div.copy
 */
 .expressive-code {
-  /* Match railpack.com / EC defaults (dev sometimes 404s the EC stylesheet). */
+  /* Match EC defaults (dev sometimes 404s the EC stylesheet). */
   --ec-codePadBlk: 0.75rem;
   --ec-codePadInl: 1rem;
   --ec-codeFontSize: 0.875rem;
@@ -833,15 +833,15 @@ main > .content-panel:has(h1#_top) + .content-panel {
   color: var(--gray-11);
 }
 
-railpack-toc-progress {
+txpack-toc-progress {
   display: block;
 }
 
-railpack-toc-progress[data-single-heading] starlight-toc {
+txpack-toc-progress[data-single-heading] starlight-toc {
   display: none;
 }
 
-railpack-toc-progress[data-single-heading]
+txpack-toc-progress[data-single-heading]
   .page-actions-toc-desktop
   .toc-actions {
   margin-top: 0;
@@ -856,16 +856,16 @@ railpack-toc-progress[data-single-heading]
   font-weight: 500;
 }
 
-.right-sidebar-panel .railpack-toc-list {
+.right-sidebar-panel .txpack-toc-list {
   position: relative;
 }
 
-.right-sidebar-panel .railpack-toc-list,
-.right-sidebar-panel .railpack-toc-list ul {
+.right-sidebar-panel .txpack-toc-list,
+.right-sidebar-panel .txpack-toc-list ul {
   margin: 0;
 }
 
-.right-sidebar-panel .railpack-toc-list a {
+.right-sidebar-panel .txpack-toc-list a {
   position: relative;
   z-index: 1;
   overflow: hidden;
@@ -878,11 +878,11 @@ railpack-toc-progress[data-single-heading]
   white-space: nowrap;
 }
 
-.right-sidebar-panel .railpack-toc-list a[aria-current="true"] {
+.right-sidebar-panel .txpack-toc-list a[aria-current="true"] {
   color: var(--gray-12);
 }
 
-.railpack-toc-indicator {
+.txpack-toc-indicator {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
@@ -891,37 +891,37 @@ railpack-toc-progress[data-single-heading]
   pointer-events: none;
 }
 
-.railpack-toc-track,
-.railpack-toc-progress {
+.txpack-toc-track,
+.txpack-toc-progress {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2;
 }
 
-.railpack-toc-track {
+.txpack-toc-track {
   stroke: var(--gray-6);
 }
 
-.railpack-toc-progress {
+.txpack-toc-progress {
   stroke: var(--purple-9);
   transition: none;
 }
 
-railpack-toc-progress[data-progress-ready] .railpack-toc-progress {
+txpack-toc-progress[data-progress-ready] .txpack-toc-progress {
   transition: stroke-dashoffset 0.2s ease-out;
 }
 
-.railpack-toc-end-dot {
+.txpack-toc-end-dot {
   fill: var(--gray-6);
 }
 
-.railpack-toc-active-dot {
+.txpack-toc-active-dot {
   fill: var(--purple-9);
   transition: none;
 }
 
-railpack-toc-progress[data-progress-ready] .railpack-toc-active-dot {
+txpack-toc-progress[data-progress-ready] .txpack-toc-active-dot {
   transition:
     cx 0.2s ease-out,
     cy 0.2s ease-out;
@@ -936,7 +936,7 @@ railpack-toc-progress[data-progress-ready] .railpack-toc-active-dot {
 
 .right-sidebar-panel
   .page-actions-toc-desktop
-  .railpack-page-actions-heading {
+  .txpack-page-actions-heading {
   margin: 0 0 0.5rem;
   color: var(--gray-11);
   font-size: var(--sl-text-sm);

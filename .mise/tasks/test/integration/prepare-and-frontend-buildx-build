@@ -12,16 +12,16 @@ example_dir="examples/$EXAMPLE_PROJECT_NAME"
 echo "Testing prepare-and-frontend-buildx-build with: $example_dir"
 plan_dir=$(mktemp -d -p "$TMP_DIR")
 
-docker build -f images/alpine/frontend/Dockerfile -t railpack-frontend:local .
+docker build -f images/alpine/frontend/Dockerfile -t txpack-frontend:local .
 
 mise run cli prepare "$example_dir" \
-  --plan-out "$plan_dir/railpack-plan.json" \
-  --info-out "$plan_dir/railpack-info.json"
+  --plan-out "$plan_dir/txpack-plan.json" \
+  --info-out "$plan_dir/txpack-info.json"
 
-jq -e '.success == true' "$plan_dir/railpack-info.json" > /dev/null
+jq -e '.success == true' "$plan_dir/txpack-info.json" > /dev/null
 
 # Provide placeholders through files so secret names cannot overwrite the task environment.
-jq -r '.secrets[]?' "$plan_dir/railpack-plan.json" > "$plan_dir/secrets.txt"
+jq -r '.secrets[]?' "$plan_dir/txpack-plan.json" > "$plan_dir/secrets.txt"
 printf '%s' cli-e2e > "$plan_dir/secret-value"
 secret_args=()
 while IFS= read -r secret; do
@@ -40,17 +40,17 @@ for pass in warm cached no-cache; do
   fi
   docker buildx build \
     "${github_token_args[@]}" \
-    --build-arg BUILDKIT_SYNTAX="railpack-frontend:local" \
+    --build-arg BUILDKIT_SYNTAX="txpack-frontend:local" \
     "${secret_args[@]}" "${cache_args[@]}" \
-    --progress rawjson -f "$plan_dir/railpack-plan.json" \
+    --progress rawjson -f "$plan_dir/txpack-plan.json" \
     "$example_dir" 2> "$plan_dir/$pass.jsonl" || {
       cat "$plan_dir/$pass.jsonl" >&2
       exit 1
     }
   cat "$plan_dir/$pass.jsonl"
   if [[ "$pass" == cached ]]; then
-    assert_execution_cache "$plan_dir/railpack-plan.json" "$plan_dir/$pass.jsonl" true
+    assert_execution_cache "$plan_dir/txpack-plan.json" "$plan_dir/$pass.jsonl" true
   elif [[ "$pass" == no-cache ]]; then
-    assert_execution_cache "$plan_dir/railpack-plan.json" "$plan_dir/$pass.jsonl" false
+    assert_execution_cache "$plan_dir/txpack-plan.json" "$plan_dir/$pass.jsonl" false
   fi
 done

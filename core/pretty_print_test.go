@@ -4,9 +4,9 @@ import (
 	"bytes"
 	"testing"
 
+	"github.com/Tenzix-Cloud/txpack/core/logger"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/muesli/termenv"
-	"github.com/railwayapp/railpack/core/logger"
 	"github.com/stretchr/testify/require"
 )
 
@@ -21,9 +21,9 @@ func TestPrettyPrintStyles(t *testing.T) {
 
 func TestPrettyPrintSectionHeader(t *testing.T) {
 	var output bytes.Buffer
-	PrettyPrintSectionHeader(&output, "Generated railpack-plan.json")
+	PrettyPrintSectionHeader(&output, "Generated txpack-plan.json")
 
-	require.Contains(t, output.String(), "Generated railpack-plan.json")
+	require.Contains(t, output.String(), "Generated txpack-plan.json")
 }
 
 func TestPrettyPrintDeprecationLog(t *testing.T) {
@@ -47,7 +47,7 @@ func TestPrettyPrintSuggestionLog(t *testing.T) {
 			{
 				Level:    logger.Suggestion,
 				Msg:      "include `...` in `buildAptPackages`",
-				DocsPath: "/guides/installing-packages",
+				DocsPath: "/guides/installing-packages.md",
 			},
 		},
 	}
@@ -55,7 +55,7 @@ func TestPrettyPrintSuggestionLog(t *testing.T) {
 	output := FormatBuildResult(buildResult)
 
 	require.Contains(t, output, "→ Include `...` in `buildAptPackages`")
-	require.Contains(t, output, "https://railpack.com/guides/installing-packages")
+	require.Contains(t, output, "https://github.com/Tenzix-Cloud/txpack/blob/main/docs/src/content/docs/guides/installing-packages.md")
 }
 
 func TestPrettyPrintJSON(t *testing.T) {

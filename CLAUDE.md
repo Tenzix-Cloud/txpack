@@ -1,4 +1,4 @@
-# What is Railpack
+# What is TxPack
 
 Zero-config application builder that analyzes code and builds an image. It's
 built on BuildKit with support for Node, Python, Go, PHP, and more.
@@ -88,8 +88,8 @@ docker cp tmp-js-container:/app/build/production/client public
 - Use the `cli` mise task to test your changes on a specific example project, i.e. `mise run cli -- --verbose build --show-plan examples/node-vite-react-router-spa/`
 - Run before finishing your work `mise run test-update-snapshots` and review the (possibly) updated snapshot files to make sure there are no unexpected changes.
 - Do not run any write operations with `git`
-- Do not use `bin/railpack` instead use `mise run cli` (which is the development build of `railpack`)
-  - Therefore do not run `mise build`, we don't need a `railpack` binary for local testing
+- Do not use `bin/txpack` instead use `mise run cli` (which is the development build of `txpack`)
+  - Therefore do not run `mise build`, we don't need a `txpack` binary for local testing
 - Use a local `tmp/` directory for temporary files instead of the global `/tmp/`
   directory. Don't worry about cleaning up tmp directories.
 - You can clone the mise repo (https://github.com/jdx/mise) into `tmp/` to
@@ -100,8 +100,8 @@ docker cp tmp-js-container:/app/build/production/client public
 There are normal unit tests, snapshot tests, and integration tests. The integration tests are most unique to this project:
 
 * They are located in `examples/` directories, and each example has a `test.json` and optionally a `docker-compose.yml` file
-* They represent example projects that would be built using the `railpack` CLI
-* CI builds and runs each example project in a distinct job to make sure `railpack` properly builds *and* runs the project
+* They represent example projects that would be built using the `txpack` CLI
+* CI builds and runs each example project in a distinct job to make sure `txpack` properly builds *and* runs the project
 * `test.json` and `docker-compose.yml` are used to help determine what assertions should be made and what services should be run for the test
 * The `size.json` is auto-generated and should never be manually created or updated.
 
@@ -124,8 +124,8 @@ There are normal unit tests, snapshot tests, and integration tests. The integrat
 
 # Documentation
 
-- Assume the reader knows the documentation is about Railpack. Avoid
-  redundantly naming Railpack when the subject is clear from context.
+- Assume the reader knows the documentation is about TxPack. Avoid
+  redundantly naming TxPack when the subject is clear from context.
 
 # File Conventions
 

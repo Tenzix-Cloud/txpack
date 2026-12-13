@@ -52,7 +52,7 @@
    "PYTHONFAULTHANDLER": "1",
    "PYTHONHASHSEED": "random",
    "PYTHONUNBUFFERED": "1",
-   "RAILPACK_VERSION": "dev"
+   "TXPACK_VERSION": "dev"
   }
  },
  "exclude": [
@@ -73,7 +73,7 @@
    ],
    "inputs": [
     {
-     "image": "ghcr.io/railwayapp/railpack-builder:mise-2026.12.3"
+     "image": "ghcr.io/tenzix-cloud/txpack-builder:mise-2026.12.3"
     }
    ],
    "name": "packages:apt:build"
@@ -186,7 +186,7 @@
    ],
    "inputs": [
     {
-     "image": "ghcr.io/railwayapp/railpack-runtime:mise-2026.12.3"
+     "image": "ghcr.io/tenzix-cloud/txpack-runtime:mise-2026.12.3"
     }
    ],
    "name": "packages:apt:runtime"

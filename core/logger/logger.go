@@ -15,13 +15,15 @@ const (
 	Suggestion  Level = "suggestion"
 	Error       Level = "error"
 
-	DocsBaseURL = "https://railpack.com"
+	// There is no hosted docs site, so docs paths are the Markdown sources on GitHub
+	// and must include the file extension.
+	DocsBaseURL = "https://github.com/Tenzix-Cloud/txpack/blob/main/docs/src/content/docs"
 )
 
 type Msg struct {
 	Level    Level
 	Msg      string
-	DocsPath string // optional Railpack-relative path or absolute URL
+	DocsPath string // optional docs source path (e.g. /config/file.mdx#deploy) or absolute URL
 }
 
 type Logger struct {
@@ -79,7 +81,7 @@ func (l *Logger) log(level Level, format string, args ...any) {
 	})
 }
 
-// DocsURL resolves Railpack-relative docs paths while preserving absolute URLs.
+// DocsURL resolves docs source paths while preserving absolute URLs.
 func DocsURL(docsPath string) string {
 	if docsPath == "" {
 		return DocsBaseURL

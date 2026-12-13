@@ -1,6 +1,6 @@
 ---
 title: Secrets and Environment Variables
-description: How Railpack handles secrets and environment variables
+description: How TxPack handles secrets and environment variables
 ---
 
 Build secrets and environment variables are treated separately. The main
@@ -18,7 +18,7 @@ Environment variables can be set in two ways:
 
 1. Through step variables:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "steps": {
     "install": {
@@ -32,7 +32,7 @@ Environment variables can be set in two ways:
 
 2. Through the deploy section for runtime variables:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "deploy": {
     "variables": {
@@ -42,18 +42,18 @@ Environment variables can be set in two ways:
 }
 ```
 
-## Runtime Railpack Variables
+## Runtime TxPack Variables
 
 The final image includes runtime metadata that is not available to build
 commands:
 
 | Name                | Description                              |
 | :------------------ | :--------------------------------------- |
-| `RAILPACK_VERSION`  | Version used to produce the image        |
-| `RAILPACK_BUILT_AT` | Build time as Unix epoch seconds (UTC)   |
+| `TXPACK_VERSION`  | Version used to produce the image        |
+| `TXPACK_BUILT_AT` | Build time as Unix epoch seconds (UTC)   |
 
 Runtime metadata is added after generating the build graph, so it does not
-invalidate application layer caches. The `RAILPACK_` namespace in the final
+invalidate application layer caches. The `TXPACK_` namespace in the final
 image is reserved for generated runtime metadata, which takes precedence over
 deploy variables with the same name.
 
@@ -66,7 +66,7 @@ secrets are available to every command as environment variables, only the ones
 listed in a step's `secrets` array will trigger a cache invalidation if
 modified.
 
-Under the hood, Railpack uses [BuildKit secrets
+Under the hood, TxPack uses [BuildKit secrets
 mounts](https://docs.docker.com/build/building/secrets/) to supply an exec
 command with the secret value as an environment variable.
 
@@ -75,7 +75,7 @@ You can explicitly specify which secrets a step should have access to using the
 `secrets` array. An empty array indicates that no secrets should be available to
 that step.
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "secrets": ["DATABASE_URL", "API_KEY", "STRIPE_LIVE_KEY"],
   "steps": {
@@ -89,7 +89,7 @@ that step.
 You can also use `"*"` in a step's secrets array to indicate that it should have
 access to all secrets defined in the build plan:
 
-```json5 title="railpack.json"
+```json5 title="txpack.json"
 {
   "secrets": ["DATABASE_URL", "API_KEY", "STRIPE_LIVE_KEY"],
   "steps": {
@@ -107,11 +107,11 @@ flag. The names of these variables will be added to the build plan as secrets.
 
 #### CLI Build
 
-If building with [the CLI](/reference/cli/#build), Railpack will check that all
+If building with [the CLI](/reference/cli/#build), TxPack will check that all
 the secrets defined in the build plan have variables.
 
 ```bash
-railpack build --env STRIPE_LIVE_KEY=sk_live_asdf
+txpack build --env STRIPE_LIVE_KEY=sk_live_asdf
 ```
 
 #### Custom Frontend
@@ -123,23 +123,23 @@ or BuildKit with the `--secret` flag.
 
 ```bash
 # Generate a build plan
-railpack plan --env STRIPE_LIVE_KEY=sk_live_asdf --out test/railpack-plan.json
+txpack plan --env STRIPE_LIVE_KEY=sk_live_asdf --out test/txpack-plan.json
 
 # Build with the custom frontend
 STRIPE_LIVE_KEY=asdf123456789 docker build \
-  --build-arg BUILDKIT_SYNTAX="ghcr.io/railwayapp/railpack:railpack-frontend" \
-  -f test/railpack-plan.json \
+  --build-arg BUILDKIT_SYNTAX="ghcr.io/tenzix-cloud/txpack-frontend" \
+  -f test/txpack-plan.json \
   --secret id=STRIPE_LIVE_KEY,env=STRIPE_LIVE_KEY \
   --build-arg secrets-hash=asdfasdf \
   examples/node-bun
 ```
 
-For more information about running Railpack in production, see the [Running
-Railpack in Production](/platforms/running-railpack-in-production) guide.
+For more information about running TxPack in production, see the [Running
+TxPack in Production](/platforms/running-txpack-in-production) guide.
 
 ### Layer Invalidation
 
 By default, BuildKit will not invalidate a layer if a secret is changed. To get
-around this, Railpack uses a hash of the secret values and mounts this as a file
+around this, TxPack uses a hash of the secret values and mounts this as a file
 in the layer. This will bust the layer cache if the secret is changed. Pass the
 secret hash to BuildKit with the `--build-arg secrets-hash=<hash>` flag.

@@ -52,13 +52,13 @@ func TestEnvironmentVariables(t *testing.T) {
 	require.Empty(t, env.GetVariable("MISSING"))
 	env.SetVariable("NAME", "value")
 	require.Equal(t, "value", env.GetVariable("NAME"))
-	require.Equal(t, "RAILPACK_NAME", env.ConfigVariable("NAME"))
+	require.Equal(t, "TXPACK_NAME", env.ConfigVariable("NAME"))
 }
 
 func TestGetConfigVariable(t *testing.T) {
 	envVars := map[string]string{
-		"RAILPACK_PACKAGES": " \n node@22 jq@latest \t",
-		"RAILPACK_EMPTY":    " \n\t ",
+		"TXPACK_PACKAGES": " \n node@22 jq@latest \t",
+		"TXPACK_EMPTY":    " \n\t ",
 	}
 	env := NewEnvironment(&envVars)
 
@@ -72,13 +72,13 @@ func TestGetConfigVariable(t *testing.T) {
 			name:               "trims surrounding whitespace",
 			variable:           "PACKAGES",
 			expectedValue:      "node@22 jq@latest",
-			expectedConfigName: "RAILPACK_PACKAGES",
+			expectedConfigName: "TXPACK_PACKAGES",
 		},
 		{
 			name:               "preserves the name of an empty variable",
 			variable:           "EMPTY",
 			expectedValue:      "",
-			expectedConfigName: "RAILPACK_EMPTY",
+			expectedConfigName: "TXPACK_EMPTY",
 		},
 		{
 			name:     "returns empty values for a missing variable",
@@ -96,11 +96,34 @@ func TestGetConfigVariable(t *testing.T) {
 	}
 }
 
+func TestGetConfigVariableFallsBackToRailpackPrefix(t *testing.T) {
+	envVars := map[string]string{
+		"RAILPACK_GO_VERSION":   "1.25",
+		"RAILPACK_PACKAGES":     "node@20",
+		"TXPACK_PACKAGES":       "node@22",
+		"RAILPACK_NODE_VERSION": "20",
+		"TXPACK_NODE_VERSION":   "",
+	}
+	env := NewEnvironment(&envVars)
+
+	legacyValue, legacyName := env.GetConfigVariable("GO_VERSION")
+	preferredValue, preferredName := env.GetConfigVariable("PACKAGES")
+	// an empty TXPACK_ variable is still set, so it overrides the Railpack value
+	emptyValue, emptyName := env.GetConfigVariable("NODE_VERSION")
+
+	require.Equal(t, "1.25", legacyValue)
+	require.Equal(t, "RAILPACK_GO_VERSION", legacyName)
+	require.Equal(t, "node@22", preferredValue)
+	require.Equal(t, "TXPACK_PACKAGES", preferredName)
+	require.Empty(t, emptyValue)
+	require.Equal(t, "TXPACK_NODE_VERSION", emptyName)
+}
+
 func TestGetConfigVariableList(t *testing.T) {
 	envVars := map[string]string{
-		"RAILPACK_PACKAGES": " node@22 jq@latest ",
-		"RAILPACK_SINGLE":   "python",
-		"RAILPACK_EMPTY":    "  ",
+		"TXPACK_PACKAGES": " node@22 jq@latest ",
+		"TXPACK_SINGLE":   "python",
+		"TXPACK_EMPTY":    "  ",
 	}
 	env := NewEnvironment(&envVars)
 
@@ -114,13 +137,13 @@ func TestGetConfigVariableList(t *testing.T) {
 			name:               "splits a space-separated list",
 			variable:           "PACKAGES",
 			expectedValues:     []string{"node@22", "jq@latest"},
-			expectedConfigName: "RAILPACK_PACKAGES",
+			expectedConfigName: "TXPACK_PACKAGES",
 		},
 		{
 			name:               "returns a single item",
 			variable:           "SINGLE",
 			expectedValues:     []string{"python"},
-			expectedConfigName: "RAILPACK_SINGLE",
+			expectedConfigName: "TXPACK_SINGLE",
 		},
 		{
 			name:     "returns no list for an empty variable",
@@ -144,13 +167,13 @@ func TestGetConfigVariableList(t *testing.T) {
 
 func TestIsConfigVariableTruthy(t *testing.T) {
 	envVars := map[string]string{
-		"RAILPACK_TRUE":        "true",
-		"RAILPACK_TRUE_CASE":   " True ",
-		"RAILPACK_TRUE_INT":    "\n1\t",
-		"RAILPACK_FALSE":       "false",
-		"RAILPACK_FALSE_INT":   "0",
-		"RAILPACK_OTHER_VALUE": "yes",
-		"RAILPACK_EMPTY":       "  ",
+		"TXPACK_TRUE":        "true",
+		"TXPACK_TRUE_CASE":   " True ",
+		"TXPACK_TRUE_INT":    "\n1\t",
+		"TXPACK_FALSE":       "false",
+		"TXPACK_FALSE_INT":   "0",
+		"TXPACK_OTHER_VALUE": "yes",
+		"TXPACK_EMPTY":       "  ",
 	}
 	env := NewEnvironment(&envVars)
 
@@ -178,12 +201,12 @@ func TestIsConfigVariableTruthy(t *testing.T) {
 
 func TestGetSecretsWithPrefix(t *testing.T) {
 	envVars := map[string]string{
-		"SECRET_":        "exact prefix",
-		"SECRET_ONE":     "one",
-		"SECRET_TWO":     "two",
-		"SECRETISH":      "not a match",
-		"OTHER_SECRET":   "not a match",
-		"RAILPACK_TOKEN": "not a match",
+		"SECRET_":      "exact prefix",
+		"SECRET_ONE":   "one",
+		"SECRET_TWO":   "two",
+		"SECRETISH":    "not a match",
+		"OTHER_SECRET": "not a match",
+		"TXPACK_TOKEN": "not a match",
 	}
 	env := NewEnvironment(&envVars)
 

@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # description: verifies execution cache hits or misses from the BuildKit log
 #
-# - $1 is the generated Railpack plan JSON path and $2 is the BuildKit rawjson log path
+# - $1 is the generated TxPack plan JSON path and $2 is the BuildKit rawjson log path
 # - $3 is true for an ordinary warm-cache build or false for a --no-cache build
 # - the plan only identifies execution steps through entries with a `cmd` field,
 #   using `customName` as the vertex name when present

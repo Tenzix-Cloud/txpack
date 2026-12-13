@@ -13,14 +13,14 @@ function countTocItems(items: NonNullable<typeof toc>["items"]): number {
 const hasMultipleHeadings = toc ? countTocItems(toc.items) > 1 : false;
 ---
 
-<railpack-toc-progress data-single-heading={hasMultipleHeadings ? undefined : ""}>
+<txpack-toc-progress data-single-heading={hasMultipleHeadings ? undefined : ""}>
   <PageActionsTableOfContents />
-</railpack-toc-progress>
+</txpack-toc-progress>
 
 <script>
   const svgNamespace = "http://www.w3.org/2000/svg";
 
-  class RailpackTocProgress extends HTMLElement {
+  class TxPackTocProgress extends HTMLElement {
     private mutationObserver?: MutationObserver;
     private resizeObserver?: ResizeObserver;
     private progressPath?: SVGPathElement;
@@ -41,12 +41,12 @@ const hasMultipleHeadings = toc ? countTocItems(toc.items) > 1 : false;
 
     private addActionsHeading() {
       const actions = this.querySelector(".toc-actions");
-      if (!actions || actions.querySelector(".railpack-page-actions-heading")) {
+      if (!actions || actions.querySelector(".txpack-page-actions-heading")) {
         return;
       }
 
       const heading = document.createElement("h2");
-      heading.className = "railpack-page-actions-heading";
+      heading.className = "txpack-page-actions-heading";
       heading.textContent = "Ask AI about this page";
       actions.prepend(heading);
     }
@@ -61,7 +61,7 @@ const hasMultipleHeadings = toc ? countTocItems(toc.items) > 1 : false;
       this.links = Array.from(list.querySelectorAll<HTMLAnchorElement>("a"));
       if (this.links.length === 0) return;
 
-      list.classList.add("railpack-toc-list");
+      list.classList.add("txpack-toc-list");
       this.renderIndicator(list);
 
       this.mutationObserver = new MutationObserver(() => {
@@ -80,7 +80,7 @@ const hasMultipleHeadings = toc ? countTocItems(toc.items) > 1 : false;
     }
 
     private renderIndicator(list: HTMLUListElement) {
-      list.querySelector(".railpack-toc-indicator")?.remove();
+      list.querySelector(".txpack-toc-indicator")?.remove();
 
       const listRect = list.getBoundingClientRect();
       this.points = this.links.map((link) => {
@@ -102,24 +102,24 @@ const hasMultipleHeadings = toc ? countTocItems(toc.items) > 1 : false;
       const height = Math.max(list.scrollHeight, this.points.at(-1)?.y ?? 0);
       const pathData = this.createPath(height);
       const svg = document.createElementNS(svgNamespace, "svg");
-      svg.classList.add("railpack-toc-indicator");
+      svg.classList.add("txpack-toc-indicator");
       svg.setAttribute("aria-hidden", "true");
       svg.setAttribute("width", "18");
       svg.setAttribute("height", String(height));
       svg.setAttribute("viewBox", `0 0 18 ${height}`);
 
       const track = document.createElementNS(svgNamespace, "path");
-      track.classList.add("railpack-toc-track");
+      track.classList.add("txpack-toc-track");
       track.setAttribute("d", pathData);
 
       this.progressPath = document.createElementNS(svgNamespace, "path");
-      this.progressPath.classList.add("railpack-toc-progress");
+      this.progressPath.classList.add("txpack-toc-progress");
       this.progressPath.setAttribute("d", pathData);
 
       const finalPoint = this.points.at(-1);
       if (finalPoint) {
         const endDot = document.createElementNS(svgNamespace, "circle");
-        endDot.classList.add("railpack-toc-end-dot");
+        endDot.classList.add("txpack-toc-end-dot");
         endDot.setAttribute("cx", String(finalPoint.x));
         endDot.setAttribute("cy", String(height));
         endDot.setAttribute("r", "3");
@@ -129,7 +129,7 @@ const hasMultipleHeadings = toc ? countTocItems(toc.items) > 1 : false;
       }
 
       this.activeDot = document.createElementNS(svgNamespace, "circle");
-      this.activeDot.classList.add("railpack-toc-active-dot");
+      this.activeDot.classList.add("txpack-toc-active-dot");
       this.activeDot.setAttribute("r", "3");
       svg.append(this.activeDot);
       this.updateProgress();
@@ -213,7 +213,7 @@ const hasMultipleHeadings = toc ? countTocItems(toc.items) > 1 : false;
     }
   }
 
-  if (!customElements.get("railpack-toc-progress")) {
-    customElements.define("railpack-toc-progress", RailpackTocProgress);
+  if (!customElements.get("txpack-toc-progress")) {
+    customElements.define("txpack-toc-progress", TxPackTocProgress);
   }
 </script>

@@ -5,7 +5,7 @@
   },
   {
     "envs": {
-      "RAILPACK_GO_WORKSPACE_MODULE": "worker"
+      "TXPACK_GO_WORKSPACE_MODULE": "worker"
     },
     "expectedOutput": ["This is the worker", "(from shared)"]
   }

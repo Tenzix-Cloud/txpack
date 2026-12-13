@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Test 'railpack schema' CLI output"
+#MISE description="Test 'txpack schema' CLI output"
 
 set -euo pipefail
 

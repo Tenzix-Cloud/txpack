@@ -5,8 +5,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/logger"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/logger"
 )
 
 type ProcfileProvider struct{}
@@ -39,7 +39,7 @@ func (p *ProcfileProvider) Plan(ctx *generate.GenerateContext) (bool, error) {
 		return false, nil
 	}
 
-	ctx.Logger.LogWarn("Procfile parsing has changed. See %s", logger.DocsURL("/config/procfile#format"))
+	ctx.Logger.LogWarn("Procfile parsing has changed. See %s", logger.DocsURL("/config/procfile.mdx#format"))
 
 	webCommand := ""
 	workerCommand := ""

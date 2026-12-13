@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 	"github.com/stretchr/testify/require"
 )
 
@@ -134,7 +134,7 @@ func TestDotnetVersionResolution(t *testing.T) {
 			expectedVersion: "8.0.404",
 		},
 		{
-			name:            "RAILPACK_DOTNET_VERSION overrides global.json and csproj",
+			name:            "TXPACK_DOTNET_VERSION overrides global.json and csproj",
 			csproj:          "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <TargetFramework>net6.0</TargetFramework>\n  </PropertyGroup>\n</Project>\n",
 			globalJSON:      `{"sdk": {"version": "8.0.404"}}`,
 			envVersion:      "9.0",
@@ -153,7 +153,7 @@ func TestDotnetVersionResolution(t *testing.T) {
 
 			ctx := testingUtils.CreateGenerateContext(t, dir)
 			if tt.envVersion != "" {
-				ctx.Env.SetVariable("RAILPACK_DOTNET_VERSION", tt.envVersion)
+				ctx.Env.SetVariable("TXPACK_DOTNET_VERSION", tt.envVersion)
 			}
 
 			provider := DotnetProvider{}

@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/railwayapp/railpack/core/logger"
-	"github.com/railwayapp/railpack/core/resolver"
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	"github.com/Tenzix-Cloud/txpack/core/logger"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 	"github.com/stretchr/testify/require"
 )
 
@@ -57,7 +57,7 @@ func TestRequiresPythonSuggestsExplicitVersionWhenUsingDefault(t *testing.T) {
 			pyprojectContents:       pyproject,
 			configuredPythonVersion: "3.12",
 			expectedVersion:         "3.12",
-			expectedSource:          "RAILPACK_PYTHON_VERSION",
+			expectedSource:          "TXPACK_PYTHON_VERSION",
 		},
 		{
 			name:              "idiomatic file selects interpreter",
@@ -89,7 +89,7 @@ func TestRequiresPythonSuggestsExplicitVersionWhenUsingDefault(t *testing.T) {
 
 			ctx := testingUtils.CreateGenerateContext(t, appDirectory)
 			if tt.configuredPythonVersion != "" {
-				ctx.Env.SetVariable("RAILPACK_PYTHON_VERSION", tt.configuredPythonVersion)
+				ctx.Env.SetVariable("TXPACK_PYTHON_VERSION", tt.configuredPythonVersion)
 			}
 			provider := PythonProvider{}
 			provider.InstallMisePackages(ctx, ctx.GetMiseStepBuilder())
@@ -114,10 +114,10 @@ func TestRequiresPythonSuggestsExplicitVersionWhenUsingDefault(t *testing.T) {
 				return
 			}
 			require.Len(t, suggestions, 1)
-			require.Equal(t, "/config/resolving-errors#python-version-mismatch", suggestions[0].DocsPath)
+			require.Equal(t, "/config/resolving-errors.md#python-version-mismatch", suggestions[0].DocsPath)
 			require.Contains(t, suggestions[0].Msg, "requires-python")
 			require.Contains(t, suggestions[0].Msg, ".python-version")
-			require.Contains(t, suggestions[0].Msg, "RAILPACK_PYTHON_VERSION")
+			require.Contains(t, suggestions[0].Msg, "TXPACK_PYTHON_VERSION")
 		})
 	}
 }

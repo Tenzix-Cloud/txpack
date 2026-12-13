@@ -13,10 +13,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/railwayapp/railpack/buildkit"
-	"github.com/railwayapp/railpack/core"
-	"github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/buildkit"
+	"github.com/Tenzix-Cloud/txpack/core"
+	"github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 	"github.com/urfave/cli/v3"
 )
 
@@ -98,7 +98,7 @@ var BuildCommand = &cli.Command{
 				return cli.Exit(err, ExitCodeFailure)
 			}
 
-			core.PrettyPrintSectionHeader(os.Stdout, "Generated railpack-plan.json")
+			core.PrettyPrintSectionHeader(os.Stdout, "Generated txpack-plan.json")
 			core.PrettyPrintJSON(os.Stdout, serializedPlan)
 		}
 

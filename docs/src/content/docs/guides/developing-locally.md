@@ -1,22 +1,22 @@
 ---
 title: Developing Locally
-description: Learn how to develop Railpack locally
+description: Learn how to develop TxPack locally
 ---
 
-We love contributions to Railpack! This guide is to help Railpack developers understand the system quickly.
+We love contributions to TxPack! This guide is to help TxPack developers understand the system quickly.
 
 Some pre-requisites:
 
-* [Check out the repo](https://github.com/railwayapp/railpack)
+* [Check out the repo](https://github.com/Tenzix-Cloud/txpack)
 * [Install Mise](https://mise.jdx.dev/installing-mise.html)
 
 ## Getting Setup
 
 [Mise](https://mise.jdx.dev/) is used to manage language dependencies and
-tasks for building and testing Railpack. Checkout `mise.toml` in the root
+tasks for building and testing TxPack. Checkout `mise.toml` in the root
 repo for more information on various lifecycle tasks.
 
-Install and use all versions of tools needed for Railpack:
+Install and use all versions of tools needed for TxPack:
 
 ```bash
 # optional: load dev tools from mise.dev.toml
@@ -32,7 +32,7 @@ directory for more information).
 
 Integration tests and local builds store images and BuildKit cache on
 the Docker host. Point Docker at another machine to keep tens of
-gigabytes of that data off your laptop if you are actively working on Railpack.
+gigabytes of that data off your laptop if you are actively working on TxPack.
 
 Set this in a `mise.local.toml` so both Docker and BuildKit operations run on the
 same remote host (instead of wearing out your laptop's disk and CPU):
@@ -68,24 +68,24 @@ the build uses the CPU of the machine running the CLI. `DOCKER_HOST` only
 changes where the build executes. An example can still set `"platform"` in
 `test.json` when that case needs a specific architecture.
 
-Use the `cli` task to run the Railpack CLI (this is like `railpack --help`)
+Use the `cli` task to run the TxPack CLI (this is like `txpack --help`)
 
 ```bash
 mise run cli --help
 ```
 
-If you want to compile a development build of Railpack to use elsewhere on your machine:
+If you want to compile a development build of TxPack to use elsewhere on your machine:
 
 ```bash
 mise run build
 
-# add the Railpack repo `bin/` directory to your path to use the newly-compiled Railpack on your machine
+# add the TxPack repo `bin/` directory to your path to use the newly-compiled TxPack on your machine
 export PATH="$PWD/bin:$PATH"
 ```
 
 ## Lifecyle of a Change
 
-Most improvements to Railpack look like:
+Most improvements to TxPack look like:
 
 1. There's a motivating problem: a new javascript framework that doesn't work without tinkering, a new language feature we want to support, etc.
 2. Reproduce the failure in a new `example/` project and make sure it fails with `mise run test-integration-cwd`.
@@ -104,7 +104,7 @@ Pro-tip: point your agent at this guide.
 Docker CLI. Run `mise run setup` to start a local BuildKit container, or
 point Docker at a remote host (see [Remote Docker host](#remote-docker-host)).
 
-Railpack will instantiate a BuildKit client and communicate over GRPC in
+TxPack will instantiate a BuildKit client and communicate over GRPC in
 order to build the generated LLB.
 
 ```bash
@@ -120,12 +120,12 @@ mise run cli build $(pwd)
 
 ## Docker Images
 
-Multiple Docker images are used in Railpack:
+Multiple Docker images are used in TxPack:
 
-* **`images/alpine/frontend/`** for the Railpack BuildKit frontend. These are simple: they include a railpack binary in a image that can be executed by the buildpack frontend. One is designed to be built for production, one is for local testing and development. These are not used by the user's application during build or runtime.
-* **`images/debian/*`:** for the Railpack build process. These are used within the buildpack exection of the railpack-generated llb.
+* **`images/alpine/frontend/`** for the TxPack BuildKit frontend. These are simple: they include a txpack binary in a image that can be executed by the buildpack frontend. One is designed to be built for production, one is for local testing and development. These are not used by the user's application during build or runtime.
+* **`images/debian/*`:** for the TxPack build process. These are used within the buildpack exection of the txpack-generated llb.
   * `images/debian/build` used during the llb build process. These contain common tools, languages, mise, etc that might be used during the build process. Note that all of these utilities are *not* included in the final image in order to reduce the total image size.
-  * `images/debian/runtime` a bare bones debian image used at runtime. The tools, build artifacts, etc generated during the railpack build are added to this base image.
+  * `images/debian/runtime` a bare bones debian image used at runtime. The tools, build artifacts, etc generated during the txpack build are added to this base image.
 
 Build the runtime image for local development with:
 
@@ -143,22 +143,22 @@ The frontend needs to be built into an image and accessible to the BuildKit inst
 ```bash
 docker build \
   -f images/alpine/frontend/Dockerfile \
-  -t railpack-frontend:local \
+  -t txpack-frontend:local \
   .
 ```
 
 Then, generate a build plan for an app:
 
 ```bash
-mise run cli plan examples/node-bun --out test/railpack-plan.json
+mise run cli plan examples/node-bun --out test/txpack-plan.json
 ```
 
 With the image you built previously, you can now run the build:
 
 ```bash
 docker buildx build \
-  --build-arg BUILDKIT_SYNTAX="railpack-frontend:local" \
-  -f test/railpack-plan.json \
+  --build-arg BUILDKIT_SYNTAX="txpack-frontend:local" \
+  -f test/txpack-plan.json \
   examples/node-bun
 ```
 
@@ -178,13 +178,13 @@ Then, you can run the build with the locally-build frontend:
 ```bash
 buildctl build \
   --frontend=gateway.v0 \
-  --opt source=host.docker.internal:7890/railpack-frontend:local \
+  --opt source=host.docker.internal:7890/txpack-frontend:local \
   --local context=examples/node-bun \
   --local dockerfile=test \
   --output type=docker,name=test | docker load
 ```
 
-The `dockerfile=` param instructs railpack to use that directory to look for the `railpack-plan.json` file. The `context=` param is the path to the app to build. More specifically, `--local` 'uploads' the referenced directories
+The `dockerfile=` param instructs txpack to use that directory to look for the `txpack-plan.json` file. The `context=` param is the path to the app to build. More specifically, `--local` 'uploads' the referenced directories
 to the buildkit daemon.
 
 Note the `docker load` here to load the image into Docker. However, you can
@@ -197,7 +197,7 @@ cache import/export (use top-level flags, not `--opt`):
 ```bash
 buildctl build \
   --frontend=gateway.v0 \
-  --opt source=host.docker.internal:7890/railpack-frontend:local \
+  --opt source=host.docker.internal:7890/txpack-frontend:local \
   --local context=examples/node-bun \
   --local dockerfile=test \
   --export-cache type=registry,ref=host.docker.internal:7890/node-bun:cache,mode=max \
@@ -209,10 +209,10 @@ Note that the cache arguments are different than what `docker buildx`. The equiv
 
 ```bash
 docker buildx build \
-  --build-arg BUILDKIT_SYNTAX="host.docker.internal:7890/railpack-frontend:local" \
+  --build-arg BUILDKIT_SYNTAX="host.docker.internal:7890/txpack-frontend:local" \
   --cache-to=type=registry,ref=host.docker.internal:7890/node-bun:cache,mode=max \
   --cache-from=type=registry,ref=host.docker.internal:7890/node-bun:cache \
-  -f test/railpack-plan.json \
+  -f test/txpack-plan.json \
   examples/node-bun
 ```
 
@@ -221,7 +221,7 @@ Debugging a buildkit related problem? Enable debug logging:
 ```bash
 buildctl --debug build \
   --frontend=gateway.v0 \
-  --opt source=host.docker.internal:7890/railpack-frontend:local \
+  --opt source=host.docker.internal:7890/txpack-frontend:local \
   --local context=examples/node-bun \
   --local dockerfile=test \
   --progress=plain \
@@ -229,15 +229,15 @@ buildctl --debug build \
   --debug-json-cache-metrics stdout
 ```
 
-Quick note about `buildctl` vs `docker buildx`. These two ways of invoking the railpack frontend handle arguments differently:
+Quick note about `buildctl` vs `docker buildx`. These two ways of invoking the txpack frontend handle arguments differently:
 
 * `--build-arg` prefixes the argument with `build-arg:`.
 * `--opt` does not prefix the build arg at all. You must prefix args with `build-arg:` if they are
-  arguments handled by the railpack frontend.
+  arguments handled by the txpack frontend.
 
 ## Unit Tests
 
-Railpack uses [go-snaps](https://github.com/gkampitakis/go-snaps) for snapshot
+TxPack uses [go-snaps](https://github.com/gkampitakis/go-snaps) for snapshot
 testing. This helps prevent regressions to generated build plans. All example plans are snapshot tested in `core_test.go`
 
 If you see a test failure because of a snapshot change, please confirm that the
@@ -266,7 +266,7 @@ mise run test-integration-cwd
 
 The `test.json` file contains an array of test cases. Each case builds and runs the same
 image but checks for different expected output strings. See [this
-file](https://github.com/railwayapp/railpack/blob/main/integration_tests/run_test.go#L26)
+file](https://github.com/Tenzix-Cloud/txpack/blob/main/integration_tests/run_test.go#L26)
 for the schema.
 
 ### HTTP Checks
@@ -310,7 +310,7 @@ Or with multiple strings:
 
 You can pass environment variables to the container at runtime using the
 `envs` key. This is useful for testing with different configurations, secrets,
-or Railpack configuration variables:
+or TxPack configuration variables:
 
 ```json title="test.json"
 {
@@ -322,22 +322,22 @@ or Railpack configuration variables:
 }
 ```
 
-You can also use `RAILPACK_*` configuration variables in `envs` to test
+You can also use `TXPACK_*` configuration variables in `envs` to test
 different build configurations:
 
 ```json title="test.json"
 {
   "expectedOutput": "hello from Node",
   "envs": {
-    "RAILPACK_PRUNE_DEPS": "true",
-    "RAILPACK_STATIC_FILE_ROOT": "/custom/path"
+    "TXPACK_PRUNE_DEPS": "true",
+    "TXPACK_STATIC_FILE_ROOT": "/custom/path"
   }
 }
 ```
 
 See the [environment variables
 documentation](/config/environment-variables) for a complete list of available
-`RAILPACK_*` configuration options.
+`TXPACK_*` configuration options.
 
 ### Services
 
@@ -345,7 +345,7 @@ Integration tests can define services (postgres, redis, anything with a docker i
 are required for the application to run. Create a `docker-compose.yml` in a test directory
 and it will automatically be picked up and run before the project container is run.
 
-Label every service with `com.railpack.integration-test: "true"` so containers
+Label every service with `com.txpack.integration-test: "true"` so containers
 leaked by interrupted runs can be found and removed (with their anonymous
 volumes) by `mise run clean`:
 
@@ -354,7 +354,7 @@ services:
   postgres:
     image: postgres:17-alpine
     labels:
-      com.railpack.integration-test: "true"
+      com.txpack.integration-test: "true"
 ```
 
 Here's an example of how to run the container locally to manually test it:
@@ -370,7 +370,7 @@ Mise is critical to this project. For any serious change, you'll need to underst
 
 * `mise trust` state is located in `~/.local/state/mise/trusted-configs`
 * There are two mise 'environments' to keep in mind: the host environment, which uses a specific version of mise downloaded
-  just for Railpack, and the mise binary run during the build process. The mise version will be the same, but the environment
+  just for TxPack, and the mise binary run during the build process. The mise version will be the same, but the environment
   is different.
 * If `mise tool erlang` reports a `core:` plugin it means this plugin is compiled into the mise binary and its source is available with the mise monorepo. This can be confusing since there are often open source shell-based repos available for a tool as well, but they are unused by default.
 
@@ -412,12 +412,12 @@ mise exec pipx:httpie -- http google.com
 Here's some helpful debugging tricks:
 
 * `URFAVE_CLI_TRACING=on` for debugging CLI argument parsing
-* `RAILPACK_DEBUG=1` for debugging Railpack debug logging
+* `TXPACK_DEBUG=1` for debugging TxPack debug logging
 * `--build-arg verbose=true` for debugging the frontend (or `--opt build-arg:verbose=true` with `buildctl`)
-* `docker logs -f buildkit` to see the BuildKit daemon logs, which includes railpack logs when it's used as a frontend
-* `docker logs -f railpack-registry` to inspect local registry logs. Helpful for debugging cache import/export issues.
+* `docker logs -f buildkit` to see the BuildKit daemon logs, which includes txpack logs when it's used as a frontend
+* `docker logs -f txpack-registry` to inspect local registry logs. Helpful for debugging cache import/export issues.
 * `mise run cli -- --verbose build --show-plan --progress plain examples/node-bun`
-* `mise run build`, add `./bin/` to your `$PATH`, and then run `railpack` in a separate local directory
+* `mise run build`, add `./bin/` to your `$PATH`, and then run `txpack` in a separate local directory
 * `docker exec buildkit buildctl prune` to clean the builder cache
 * `NO_COLOR=1`
 
@@ -473,14 +473,14 @@ The commands you probably want: `ls`, `print build.Commands`, `continue`, `next`
 
 ### Frontend
 
-* When using Railpack as a frontend, all logs go to the buildkit container logs, and are not outputted to the build progress logs.
+* When using TxPack as a frontend, all logs go to the buildkit container logs, and are not outputted to the build progress logs.
 * `buildctl` is the lower level interface to BuildKit compared to `docker buildx`. There are more options available for debugging.
-* `builtctl` and `docker buildx` handle arguments differently. `--build-arg` prefixes the argument with `build-arg:`. `--opt` does not prefix the build arg at all. You must prefix args with `build-arg:` if they are arguments handled by the railpack frontend.
+* `builtctl` and `docker buildx` handle arguments differently. `--build-arg` prefixes the argument with `build-arg:`. `--opt` does not prefix the build arg at all. You must prefix args with `build-arg:` if they are arguments handled by the txpack frontend.
 
 ### Cache
 
-* Cache export does not require any logic within railpack. This is given "for free" since we are using BuildKit LLB.
-* However, all import cache support must be implemented in Railpack. BuildKit is careful not to be too opinionated about defaults.
+* Cache export does not require any logic within txpack. This is given "for free" since we are using BuildKit LLB.
+* However, all import cache support must be implemented in TxPack. BuildKit is careful not to be too opinionated about defaults.
 * If you use a registry cache you can tail the logs to inspect what is actually being pulled/pushed when building an image.
 * There's no util methods for parsing the cache kv comma-separated strings in the buildkit module.
 

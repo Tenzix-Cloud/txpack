@@ -1,10 +1,12 @@
 package php
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
-	"github.com/railwayapp/railpack/core/generate"
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 	"github.com/stretchr/testify/require"
 )
 
@@ -75,4 +77,17 @@ func TestPhpCombinesBuildAndDeployAptPackages(t *testing.T) {
 	}
 
 	require.Equal(t, []string{"git", "zip", "unzip", "ca-certificates", "curl", "jq"}, packages)
+}
+
+func TestPhpRootDirSupportsRailpackNames(t *testing.T) {
+	ctx := testingUtils.CreateGenerateContext(t, t.TempDir())
+	ctx.Env.SetVariable("RAILPACK_PHP_ROOT_DIR", "/app/web")
+	// an app-provided Caddyfile template written for Railpack
+	require.NoError(t, os.WriteFile(filepath.Join(ctx.App.Source, "Caddyfile"), []byte("root * {{.RAILPACK_PHP_ROOT_DIR}}"), 0644))
+	provider := PhpProvider{}
+
+	configFiles, err := provider.getConfigFiles(ctx)
+
+	require.NoError(t, err)
+	require.Equal(t, "root * /app/web", configFiles.Caddyfile.Contents)
 }

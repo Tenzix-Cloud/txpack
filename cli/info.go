@@ -8,8 +8,8 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/Tenzix-Cloud/txpack/core"
 	"github.com/charmbracelet/log"
-	"github.com/railwayapp/railpack/core"
 	"github.com/urfave/cli/v3"
 )
 
@@ -59,12 +59,12 @@ var InfoCommand = &cli.Command{
 					return cli.Exit(err, ExitCodeFailure)
 				}
 
-				core.PrettyPrintSectionHeader(&rendered, "Generated railpack-plan.json")
+				core.PrettyPrintSectionHeader(&rendered, "Generated txpack-plan.json")
 				core.PrettyPrintJSON(&rendered, serializedPlan)
 			} else {
 				fmt.Fprintf(
 					&rendered,
-					"Use %s to view generated railpack-plan.json\n",
+					"Use %s to view generated txpack-plan.json\n",
 					core.FormatHighlight("--show-plan"),
 				)
 			}

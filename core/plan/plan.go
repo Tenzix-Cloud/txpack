@@ -3,14 +3,14 @@ package plan
 import (
 	"fmt"
 
-	"github.com/railwayapp/railpack/core/mise"
+	"github.com/Tenzix-Cloud/txpack/core/mise"
 )
 
 var (
-	RailpackRuntimeImage = fmt.Sprintf("ghcr.io/railwayapp/railpack-runtime:mise-%s", mise.Version)
+	TxPackRuntimeImage = fmt.Sprintf("ghcr.io/tenzix-cloud/txpack-runtime:mise-%s", mise.Version)
 )
 
-// serialized to railpack.json
+// serialized to txpack.json
 type BuildPlan struct {
 	Steps   []Step            `json:"steps,omitempty"`
 	Caches  map[string]*Cache `json:"caches,omitempty"`

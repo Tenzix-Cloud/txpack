@@ -1,9 +1,9 @@
 ---
 title: BuildKit LLB Generation
-description: Understanding how Railpack generates BuildKit LLB definitions
+description: Understanding how TxPack generates BuildKit LLB definitions
 ---
 
-Railpack takes the build plan and generates a BuildKit LLB definition using the
+TxPack takes the build plan and generates a BuildKit LLB definition using the
 [LLB Go API](https://github.com/moby/buildkit#exploring-llb). The LLB is then
 either sent to the BuildKit daemon by the CLI or used by the
 [BuildKit frontend](/platforms/buildkit-frontend).

@@ -1,7 +1,7 @@
 [env]
 BUILDKIT_HOST = "docker-container://buildkit"
 TMP_DIR = "{{config_root}}/tmp"
-RAILPACK_MISE_VERSION = "{{read_file(path='core/mise/version.txt')}}"
+TXPACK_MISE_VERSION = "{{read_file(path='core/mise/version.txt')}}"
 
 _.path = './bin'
 
@@ -49,11 +49,11 @@ run = "go run cmd/cli/main.go"
 
 # run a go debugging against the CLI entrypoint
 [tasks.debug-cli]
-run = "dlv debug github.com/railwayapp/railpack/cmd/cli --"
+run = "dlv debug github.com/Tenzix-Cloud/txpack/cmd/cli --"
 
-# build the CLI binary (`./bin/railpack`) for local use outside the project
+# build the CLI binary (`./bin/txpack`) for local use outside the project
 [tasks.build]
-run = "go build -o bin/railpack cmd/cli/main.go"
+run = "go build -o bin/txpack cmd/cli/main.go"
 
 [tasks.clean]
 run = [
@@ -62,24 +62,24 @@ run = [
   # clean up buildkit cache, avoids cached layers from being used
   "docker exec buildkit buildctl prune || true",
   "rm -f *.test",
-  # stop all railpack containers
-  "docker ps -q --filter name=railpack | xargs -r docker stop",
+  # stop all txpack containers
+  "docker ps -q --filter name=txpack | xargs -r docker stop",
   # remove leaked integration-test service containers and their anonymous volumes (-v)
-  "docker ps -aq --filter \"label=com.railpack.integration-test\" | xargs -r docker rm -f -v",
+  "docker ps -aq --filter \"label=com.txpack.integration-test\" | xargs -r docker rm -f -v",
   # remove all images created by the integration test suite
-  "docker images 'railpack-test-*' -q | xargs -r docker rmi -f",
-  # remove images created by manually running `railpack build` against a project example
+  "docker images 'txpack-test-*' -q | xargs -r docker rmi -f",
+  # remove images created by manually running `txpack build` against a project example
   "find examples -name test.json -exec dirname {} \\; | xargs -n 1 basename | xargs -r -I {} docker rmi -f {}",
-  # remove railpack builder/frontend base images (ghcr + local tags)
-  "docker images 'ghcr.io/railwayapp/railpack-builder' -q | xargs -r docker rmi -f",
-  "docker images 'ghcr.io/railwayapp/railpack-frontend' -q | xargs -r docker rmi -f",
-  "docker images 'railpack-builder' -q | xargs -r docker rmi -f",
-  "docker images 'railpack-frontend' -q | xargs -r docker rmi -f",
+  # remove txpack builder/frontend base images (ghcr + local tags)
+  "docker images 'ghcr.io/tenzix-cloud/txpack-builder' -q | xargs -r docker rmi -f",
+  "docker images 'ghcr.io/tenzix-cloud/txpack-frontend' -q | xargs -r docker rmi -f",
+  "docker images 'txpack-builder' -q | xargs -r docker rmi -f",
+  "docker images 'txpack-frontend' -q | xargs -r docker rmi -f",
   # tear down Apple container machine + host Docker TCP proxy used by mise-linux-shell
   "mise run mise-linux-shell --stop",
   "go clean -testcache",
   "mise cache clear",
-  "rm -rf /tmp/railpack",
+  "rm -rf /tmp/txpack",
   # delete all top-level node_modules in examples/, this can cause state issues which cause snapshots to generate incorrectly
   "find examples -maxdepth 2 -type d -name node_modules -exec rm -rf {} +",
   # same goes for python .venv folders

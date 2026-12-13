@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/railwayapp/railpack/core/config"
-	"github.com/railwayapp/railpack/core/mise"
-	"github.com/railwayapp/railpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/config"
+	"github.com/Tenzix-Cloud/txpack/core/mise"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 	"github.com/stretchr/testify/require"
 )
 

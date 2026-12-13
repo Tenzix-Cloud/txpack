@@ -3,13 +3,13 @@ package staticfile
 import (
 	"path"
 
-	"github.com/railwayapp/railpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
 )
 
 // Caddy runs from the app directory, so a relative root is relative to it.
 const appDir = "/app"
 
-// The absolute directory Caddy serves for a root given as Railpack config.
+// The absolute directory Caddy serves for a root given as TxPack config.
 func servedDir(root string) string {
 	if path.IsAbs(root) {
 		return path.Clean(root)

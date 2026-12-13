@@ -1,5 +1,5 @@
-# Dropped here. railpack.json does not bring this file back.
+# Dropped here. txpack.json does not bring this file back.
 secret.txt
 
-# Dropped here, then re-included by a later railpack.json exclude entry.
+# Dropped here, then re-included by a later txpack.json exclude entry.
 kept.txt

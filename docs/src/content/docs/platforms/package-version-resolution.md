@@ -32,4 +32,3 @@ A previous version is only used in place of a provider default. If the
 application requests a more specific version through a manifest, configuration
 file, or environment variable, that explicit request takes precedence.
 
-Railway applies this workflow automatically.

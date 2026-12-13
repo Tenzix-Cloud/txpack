@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/Tenzix-Cloud/txpack/core/mise"
 	"github.com/charmbracelet/log"
-	"github.com/railwayapp/railpack/core/mise"
 )
 
 const (
-	DefaultSource = "railpack default"
+	DefaultSource = "txpack default"
 )
 
 type Resolver struct {

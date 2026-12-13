@@ -3,7 +3,7 @@ package node
 import (
 	"path"
 
-	"github.com/railwayapp/railpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
 )
 
 var turboConfigFiles = []string{"turbo.json", "turbo.jsonc"}

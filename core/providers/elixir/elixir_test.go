@@ -3,8 +3,8 @@ package elixir
 import (
 	"testing"
 
-	"github.com/railwayapp/railpack/core/resolver"
-	testingUtils "github.com/railwayapp/railpack/core/testing"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
+	testingUtils "github.com/Tenzix-Cloud/txpack/core/testing"
 	"github.com/stretchr/testify/require"
 )
 

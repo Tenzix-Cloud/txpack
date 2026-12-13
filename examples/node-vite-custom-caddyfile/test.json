@@ -7,7 +7,7 @@
       "internalPort": 80,
       "path": "/",
       "expected": 200,
-      "expectedOutput": "Railpack Node SPA"
+      "expectedOutput": "TxPack Node SPA"
     }
   },
   {

@@ -1,9 +1,9 @@
 ---
 title: Ruby
-description: Building Ruby applications with Railpack
+description: Building Ruby applications with TxPack
 ---
 
-Railpack builds and deploys Ruby applications with support for several
+TxPack builds and deploys Ruby applications with support for several
 language-specific tools and frameworks.
 
 ## Detection
@@ -15,7 +15,7 @@ the root directory.
 
 The Ruby version is determined in the following order:
 
-1. The `RAILPACK_RUBY_VERSION` environment variable
+1. The `TXPACK_RUBY_VERSION` environment variable
 2. A [mise config file](/config/mise#configuration-files), such as `mise.toml`
    or `.tool-versions`
 3. An [idiomatic version file](https://mise.jdx.dev/lang/ruby.html#version-files).
@@ -40,7 +40,7 @@ LD_PRELOAD="libjemalloc.so.2"
 
 ## Configuration
 
-Railpack builds your Ruby application based on your project structure. The build process:
+TxPack builds your Ruby application based on your project structure. The build process:
 
 - Installs Ruby and required system dependencies
 - Installs project dependencies
@@ -57,22 +57,22 @@ The start command is determined by:
 
 | Variable                   | Description                 | Example      |
 | -------------------------- | --------------------------- | ------------ |
-| `RAILPACK_RUBY_VERSION`    | Override the Ruby version   | `3.4.2`      |
+| `TXPACK_RUBY_VERSION`    | Override the Ruby version   | `3.4.2`      |
 
 
 ## Framework Support
 
-Railpack detects and configures caches and commands for popular frameworks:
+TxPack detects and configures caches and commands for popular frameworks:
 
 ### Rails
 
-Railpack detects Rails projects by:
+TxPack detects Rails projects by:
 
 - Presence of `config/application.rb`
 
 ### Databases
 
-Railpack automatically installs system dependencies for common databases:
+TxPack automatically installs system dependencies for common databases:
 
 - **PostgreSQL**: Installs `libpq-dev`
 - **MySQL**: Installs `default-libmysqlclient-dev`
@@ -94,7 +94,7 @@ This is particularly useful for Rails applications with frontend assets.
 
 ### Bootsnap
 
-Railpack automatically detects and optimizes applications using
+TxPack automatically detects and optimizes applications using
 [Bootsnap](https://github.com/Shopify/bootsnap):
 
 - Runs `bundle exec bootsnap precompile --gemfile` during dependency
@@ -104,7 +104,7 @@ Railpack automatically detects and optimizes applications using
 
 ### Asset Pipeline
 
-Railpack detects Rails applications using asset pipeline gems:
+TxPack detects Rails applications using asset pipeline gems:
 
 - **Sprockets**: Runs `bundle exec rake assets:precompile` during build
 - **Propshaft**: Runs `bundle exec rake assets:precompile` during build
@@ -114,12 +114,12 @@ compilation.
 
 ### Bundler Version
 
-Railpack automatically detects the Bundler version from the `BUNDLED WITH`
+TxPack automatically detects the Bundler version from the `BUNDLED WITH`
 section in your `Gemfile.lock` and installs that specific version.
 
 ### Precompiled Ruby
 
-By default, Railpack follows the Mise default of building Ruby from
+By default, TxPack follows the Mise default of building Ruby from
 source. You can opt into precompiled Ruby binaries for faster build times
 by adding a `mise.toml` to your repository:
 
@@ -136,7 +136,7 @@ or platforms.
 
 ### Performance Optimizations
 
-Railpack includes several performance optimizations:
+TxPack includes several performance optimizations:
 
 - **jemalloc**: Installs `libjemalloc2` and preloads it via `LD_PRELOAD`
   for improved memory allocation performance
@@ -145,5 +145,5 @@ Railpack includes several performance optimizations:
 
 ### Local Path Dependencies
 
-If your Gemfile includes gems with local `path:` specifications, Railpack
+If your Gemfile includes gems with local `path:` specifications, TxPack
 will automatically copy those local directories during the build process.

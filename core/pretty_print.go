@@ -6,12 +6,12 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/Tenzix-Cloud/txpack/core/logger"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/muesli/termenv"
-	"github.com/railwayapp/railpack/core/logger"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/core/resolver"
-	"github.com/railwayapp/railpack/internal/utils"
 	"github.com/tidwall/pretty"
 )
 
@@ -171,7 +171,7 @@ func FormatBuildResult(br *BuildResult, options ...PrintOptions) string {
 }
 
 func formatHeader(output *strings.Builder, version string) {
-	header := fmt.Sprintf("Railpack %s", version)
+	header := fmt.Sprintf("TxPack %s", version)
 	output.WriteString(headerStyle.Render(header))
 	output.WriteString("\n")
 }

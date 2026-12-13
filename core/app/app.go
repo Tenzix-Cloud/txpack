@@ -10,10 +10,10 @@ import (
 	"strings"
 
 	"github.com/BurntSushi/toml"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 	"github.com/bmatcuk/doublestar/v4"
 	"github.com/charmbracelet/log"
 	"github.com/moby/patternmatcher"
-	"github.com/railwayapp/railpack/internal/utils"
 	"gopkg.in/yaml.v2"
 )
 
@@ -67,7 +67,7 @@ func NewApp(path string) (*App, error) {
 // is excluded and emit a COPY for it; the build then fails late with
 // "failed to compute cache key: ... not found".
 //
-// Patterns come from .dockerignore and railpack.json's `exclude`. Negations
+// Patterns come from .dockerignore and txpack.json's `exclude`. Negations
 // are honoured, since this is the same matcher BuildKit builds the context
 // with. Passing no patterns clears the filter.
 func (a *App) SetExcludePatterns(patterns []string) error {
@@ -91,7 +91,7 @@ func (a *App) IsExcluded(path string) bool {
 		return false
 	}
 
-	// TODO this function is picky about the order of patterns, and since we are merging patterns (dockerignore + railpack.json)
+	// TODO this function is picky about the order of patterns, and since we are merging patterns (dockerignore + txpack.json)
 	//      this could create issues for users.
 	excluded, err := a.excludeMatcher.MatchesOrParentMatches(path)
 	if err != nil {

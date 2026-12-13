@@ -41,7 +41,7 @@ if ($jqExitCode !== 0 || !str_starts_with($jqVersion, 'jq-')) {
 	<body>
 		<div>
 		  <h1>Hello World!</h1>
-		  <p>Welcome to <a href="https://github.com/railwayapp/railpack">Railpack</a>!</p>
+		  <p>Welcome to <a href="https://github.com/Tenzix-Cloud/txpack">TxPack</a>!</p>
 		  <p><b>PHP Version:</b> <?php echo phpversion() ?></p>
 		  <p><b>jq:</b> <?php echo htmlspecialchars($jqVersion) ?></p>
 		</div>

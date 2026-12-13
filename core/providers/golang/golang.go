@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
 )
 
 const (
@@ -332,7 +332,7 @@ func (p *GoProvider) isGoWorkspace(ctx *generate.GenerateContext) bool {
 func (p *GoProvider) CleansePlan(buildPlan *plan.BuildPlan) {}
 
 func (p *GoProvider) StartCommandHelp() string {
-	return "To configure your start command, Railpack will check:\n\n" +
+	return "To configure your start command, TxPack will check:\n\n" +
 		"1. Create a main.go file in your project root\n\n" +
 		"2. Create a command in the cmd directory (e.g., cmd/server/main.go)\n\n" +
 		"3. Set the GO_BIN environment variable to specify which command to build\n\n" +

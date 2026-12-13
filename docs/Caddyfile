@@ -45,7 +45,7 @@
 		hide .env*
 	}
 
-	redir /install.sh https://raw.githubusercontent.com/railwayapp/railpack/refs/heads/main/install.sh 301
+	redir /install.sh https://raw.githubusercontent.com/Tenzix-Cloud/txpack/refs/heads/main/install.sh 301
 
 	file_server
 

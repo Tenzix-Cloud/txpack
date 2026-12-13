@@ -7,7 +7,7 @@
  },
  "deploy": {
   "base": {
-   "image": "ghcr.io/railwayapp/railpack-runtime:mise-2026.12.3"
+   "image": "ghcr.io/tenzix-cloud/txpack-runtime:mise-2026.12.3"
   },
   "inputs": [
    {
@@ -29,7 +29,7 @@
   ],
   "startCommand": "java $JAVA_OPTS -jar  $(ls -1 */build/libs/*jar | grep -v plain)",
   "variables": {
-   "RAILPACK_VERSION": "dev"
+   "TXPACK_VERSION": "dev"
   }
  },
  "steps": [
@@ -53,7 +53,7 @@
    ],
    "inputs": [
     {
-     "image": "ghcr.io/railwayapp/railpack-builder:mise-2026.12.3"
+     "image": "ghcr.io/tenzix-cloud/txpack-builder:mise-2026.12.3"
     }
    ],
    "name": "packages:mise",
@@ -110,7 +110,7 @@
    ],
    "inputs": [
     {
-     "image": "ghcr.io/railwayapp/railpack-builder:mise-2026.12.3"
+     "image": "ghcr.io/tenzix-cloud/txpack-builder:mise-2026.12.3"
     }
    ],
    "name": "packages:mise:runtime",

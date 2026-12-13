@@ -6,11 +6,11 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/railwayapp/railpack/core/generate"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/core/providers/node"
-	"github.com/railwayapp/railpack/core/resolver"
-	"github.com/railwayapp/railpack/internal/utils"
+	"github.com/Tenzix-Cloud/txpack/core/generate"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/providers/node"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
+	"github.com/Tenzix-Cloud/txpack/internal/utils"
 )
 
 const (
@@ -148,7 +148,7 @@ func (p *RubyProvider) GetStartCommand(ctx *generate.GenerateContext) string {
 func (p *RubyProvider) CleansePlan(buildPlan *plan.BuildPlan) {}
 
 func (p *RubyProvider) StartCommandHelp() string {
-	return "To start your Ruby application, Railpack will automatically:\n\n" +
+	return "To start your Ruby application, TxPack will automatically:\n\n" +
 		"1. Start the Rails server if a Rails application is detected\n" +
 		"2. Start the Ruby server if a config/environment.rb and script/server file is found\n" +
 		"3. Start the Rack server if a config.ru file is found\n" +
@@ -260,11 +260,11 @@ func (p *RubyProvider) InstallMisePackages(ctx *generate.GenerateContext, miseSt
 	}
 
 	// Lockfile version is a deprecated fallback. Supported sources already
-	// replaced the railpack default when they set a version.
+	// replaced the txpack default when they set a version.
 	if pkg := miseStep.Resolver.Get("ruby"); pkg != nil && pkg.Source == resolver.DefaultSource {
 		if version := parseRubyVersionFromGemfileLock(ctx); version != "" {
 			miseStep.Version(ruby, version, "Gemfile.lock")
-			ctx.Logger.LogDeprecation("Gemfile.lock RUBY VERSION is deprecated.", "/languages/ruby#versions")
+			ctx.Logger.LogDeprecation("Gemfile.lock RUBY VERSION is deprecated.", "/languages/ruby.md#versions")
 		}
 	}
 

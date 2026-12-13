@@ -11,10 +11,10 @@ import (
 	"sort"
 	"strings"
 
-	a "github.com/railwayapp/railpack/core/app"
-	"github.com/railwayapp/railpack/core/mise"
-	"github.com/railwayapp/railpack/core/plan"
-	"github.com/railwayapp/railpack/core/resolver"
+	a "github.com/Tenzix-Cloud/txpack/core/app"
+	"github.com/Tenzix-Cloud/txpack/core/mise"
+	"github.com/Tenzix-Cloud/txpack/core/plan"
+	"github.com/Tenzix-Cloud/txpack/core/resolver"
 )
 
 const (
@@ -24,7 +24,7 @@ const (
 )
 
 var (
-	RailpackBuilderImage = fmt.Sprintf("ghcr.io/railwayapp/railpack-builder:mise-%s", mise.Version)
+	TxPackBuilderImage = fmt.Sprintf("ghcr.io/tenzix-cloud/txpack-builder:mise-%s", mise.Version)
 )
 
 // represents a app-local mise package
@@ -254,7 +254,7 @@ func (b *MiseStepBuilder) GetLayer() plan.Layer {
 }
 
 func (b *MiseStepBuilder) Build(p *plan.BuildPlan, options *BuildStepOptions) error {
-	baseLayer := plan.NewImageLayer(RailpackBuilderImage)
+	baseLayer := plan.NewImageLayer(TxPackBuilderImage)
 
 	if len(b.SupportingAptPackages) > 0 {
 		aptStep := plan.NewStep("packages:apt:build")

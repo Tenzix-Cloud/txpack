@@ -1,9 +1,9 @@
 ---
 title: Rust
-description: Building Rust applications with Railpack
+description: Building Rust applications with TxPack
 ---
 
-Railpack builds and deploys Rust applications.
+TxPack builds and deploys Rust applications.
 
 ## Detection
 
@@ -18,7 +18,7 @@ The Rust version is determined in the following order:
 - Any mise-supported version file (`mise.toml`, `.tool-versions`, etc).
 - Read from the `package.rust-version` field in the `Cargo.toml` file
 - Read from the `.rust-version` or `rust-version.txt` file
-- Set via the `RAILPACK_RUST_VERSION` environment variable
+- Set via the `TXPACK_RUST_VERSION` environment variable
 - Set via the `package.edition` field in the `Cargo.toml` file
 - Defaults to `1.98`
 
@@ -36,7 +36,7 @@ ROCKET_ADDRESS="0.0.0.0"
 
 ## Configuration
 
-Railpack builds your Rust application based on your project structure. The build process:
+TxPack builds your Rust application based on your project structure. The build process:
 
 - Installs Rust and required system dependencies
 - Installs package dependencies
@@ -52,7 +52,7 @@ The start command is:
 
 | Variable                   | Description                 | Example      |
 | -------------------------- | --------------------------- | ------------ |
-| `RAILPACK_RUST_VERSION`    | Override the Rust version   | `1.85.1`     |
+| `TXPACK_RUST_VERSION`    | Override the Rust version   | `1.85.1`     |
 
 ## BuildKit Caching
 

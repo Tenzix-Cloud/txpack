@@ -196,10 +196,21 @@ With a single Next.js app, selection is automatic. With multiple apps, set
 
 #### TanStack Start
 
-TanStack Start is detected via `@tanstack/react-start` and is not treated as a
-Vite SPA. If there is no `start` script, TxPack installs `srvx` globally and
-starts with `srvx --prod -s ../client dist/server/server.js`. For production
-Node deploys, set up Nitro per the
+TanStack Start is detected via `@tanstack/react-start`, `@tanstack/solid-start`,
+or `@tanstack/vue-start` in `dependencies`, and is not treated as a Vite SPA. A
+`start` script always takes precedence. Without one, the start command depends
+on the build:
+
+| Build                                                    | Start command                                        |
+| -------------------------------------------------------- | ---------------------------------------------------- |
+| Vite                                                     | `srvx --prod -s ../client dist/server/server.js`     |
+| Rsbuild                                                  | `srvx --prod -s ../client dist/server/index.js`      |
+| Vite with `nitro` or `@tanstack/nitro-v2-vite-plugin`    | `node .output/server/index.mjs`                      |
+
+`srvx` runs through your package manager (for example, `npx srvx`). Add it to
+`dependencies` to pin its version, otherwise it may be downloaded when the
+container starts.
+For production Node deploys with Vite, set up Nitro per the
 [TanStack hosting docs](https://tanstack.com/start/latest/docs/framework/react/guide/hosting#nitro).
 TxPack caches `node_modules/.vite`.
 

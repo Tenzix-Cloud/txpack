@@ -87,9 +87,9 @@ func (p *NodeProvider) DeploySPA(ctx *generate.GenerateContext, build *generate.
 	ctx.Logger.LogInfo("Deploying as %s static site", spaFramework)
 	ctx.Logger.LogInfo("Output directory: %s", outputDir)
 
-	if p.hasMisplacedTanstackStart() {
+	if name := p.misplacedTanstackStartPackage(); name != "" {
 		ctx.Logger.LogSuggestion(
-			"Found @tanstack/react-start in devDependencies; move it to dependencies to deploy with SSR instead of a static site",
+			fmt.Sprintf("Found %s in devDependencies; move it to dependencies to deploy with SSR instead of a static site", name),
 			"https://docs.railway.com/guides/tanstack-start",
 		)
 	}

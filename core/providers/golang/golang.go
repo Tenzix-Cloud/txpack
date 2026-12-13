@@ -5,7 +5,7 @@ import (
 	"go/build/constraint"
 	"go/parser"
 	"go/token"
-	"path/filepath"
+	"path"
 	"strings"
 
 	"github.com/Tenzix-Cloud/txpack/core/generate"
@@ -147,9 +147,9 @@ func (p *GoProvider) InstallGoDeps(ctx *generate.GenerateContext, install *gener
 
 	workspacePackages := p.GoWorkspacePackages(ctx)
 	for _, pkgPath := range workspacePackages {
-		install.AddCommand(plan.NewCopyCommand(filepath.Join(pkgPath, "go.mod")))
-		if ctx.App.HasFile(filepath.Join(pkgPath, "go.sum")) {
-			install.AddCommand(plan.NewCopyCommand(filepath.Join(pkgPath, "go.sum")))
+		install.AddCommand(plan.NewCopyCommand(path.Join(pkgPath, "go.mod")))
+		if ctx.App.HasFile(path.Join(pkgPath, "go.sum")) {
+			install.AddCommand(plan.NewCopyCommand(path.Join(pkgPath, "go.sum")))
 		}
 	}
 
@@ -222,7 +222,7 @@ func (p *GoProvider) findCmdPackage(ctx *generate.GenerateContext) string {
 
 	for _, dir := range dirs {
 		if p.hasMainPackage(ctx, dir) {
-			return filepath.Base(dir)
+			return path.Base(dir)
 		}
 	}
 
@@ -233,7 +233,7 @@ func (p *GoProvider) findCmdPackage(ctx *generate.GenerateContext) string {
 func (p *GoProvider) hasMainPackage(ctx *generate.GenerateContext, dir string) bool {
 	pattern := "*.go"
 	if dir != "." && dir != "" {
-		pattern = filepath.ToSlash(filepath.Join(dir, "*.go"))
+		pattern = path.Join(dir, "*.go")
 	}
 
 	files, err := ctx.App.FindFiles(pattern)
@@ -318,7 +318,7 @@ func (p *GoProvider) GoWorkspacePackages(ctx *generate.GenerateContext) []string
 			continue
 		}
 
-		dir := filepath.Dir(modFile)
+		dir := path.Dir(modFile)
 		packages = append(packages, dir)
 	}
 

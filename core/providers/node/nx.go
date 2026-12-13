@@ -2,7 +2,7 @@ package node
 
 import (
 	"fmt"
-	"path/filepath"
+	"path"
 	"strings"
 
 	"github.com/Tenzix-Cloud/txpack/core/generate"
@@ -47,11 +47,7 @@ func (p *NodeProvider) isNextAppPackage(pkg *WorkspacePackage, ctx *generate.Gen
 
 func (p *NodeProvider) packageHasNextConfig(ctx *generate.GenerateContext, packagePath string) bool {
 	for _, name := range nextConfigFiles {
-		path := name
-		if packagePath != "" {
-			path = filepath.Join(packagePath, name)
-		}
-		if ctx.App.HasFile(path) {
+		if ctx.App.HasFile(path.Join(packagePath, name)) {
 			return true
 		}
 	}
@@ -83,7 +79,7 @@ func nxProjectName(pkg *WorkspacePackage) string {
 		return pkg.PackageJson.Name
 	}
 	if pkg.Path != "" {
-		return filepath.Base(pkg.Path)
+		return path.Base(pkg.Path)
 	}
 	return ""
 }
@@ -101,7 +97,7 @@ func matchesNxAppSelector(pkg *WorkspacePackage, selector string) bool {
 		return true
 	}
 
-	if pkg.Path != "" && filepath.Base(pkg.Path) == selector {
+	if pkg.Path != "" && path.Base(pkg.Path) == selector {
 		return true
 	}
 

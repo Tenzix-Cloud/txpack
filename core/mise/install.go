@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/alexflint/go-filemutex"
 	"github.com/charmbracelet/log"
 )
 
@@ -85,6 +86,23 @@ func ensureInstalled(cacheDir string) (string, error) {
 
 	if err := os.MkdirAll(cacheDir, 0755); err != nil {
 		return "", fmt.Errorf("failed to create cache directory: %w", err)
+	}
+
+	// Windows cannot replace an executable that another process is already running,
+	// so concurrent installs must wait for the first one instead of racing to rename
+	mu, err := filemutex.New(filepath.Join(cacheDir, "install.lock"))
+	if err != nil {
+		return "", fmt.Errorf("failed to create install lock: %w", err)
+	}
+	defer func() { _ = mu.Close() }()
+
+	if err := mu.Lock(); err != nil {
+		return "", fmt.Errorf("failed to acquire install lock: %w", err)
+	}
+
+	// another process may have finished the install while this one waited
+	if _, err := os.Stat(binaryPath); err == nil {
+		return binaryPath, nil
 	}
 
 	if err := downloadAndInstall(cacheDir); err != nil {
@@ -248,9 +266,10 @@ func extractZip(archivePath, binaryPath string) error {
 	}
 	defer cleanup()
 
-	binaryName := getBinaryName()
+	// matched exactly because the archive also ships mise/bin/mise-shim.exe
+	binaryPathInArchive := "mise/bin/mise.exe"
 	for _, f := range r.File {
-		if strings.HasSuffix(f.Name, binaryName) {
+		if f.Name == binaryPathInArchive {
 			rc, err := f.Open()
 			if err != nil {
 				return err
@@ -266,7 +285,7 @@ func extractZip(archivePath, binaryPath string) error {
 		}
 	}
 
-	return fmt.Errorf("binary not found in archive")
+	return fmt.Errorf("binary not found in archive at %s", binaryPathInArchive)
 }
 
 func validateInstallation(cacheDir string) error {

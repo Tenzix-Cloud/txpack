@@ -6,6 +6,7 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -41,6 +42,11 @@ func TestGenerateBuildPlanForExamples(t *testing.T) {
 
 		// For each example, generate a build plan that we can snapshot test
 		t.Run(entry.Name(), func(t *testing.T) {
+			// mise on Windows only lists prebuilt Windows Pythons, which do not include the 3.7 this example compiles
+			if runtime.GOOS == "windows" && entry.Name() == "python-compiled" {
+				snaps.Skip(t, "mise cannot resolve python 3.7 on Windows")
+			}
+
 			examplePath := filepath.Join(examplesDir, entry.Name())
 
 			userApp, err := app.NewApp(examplePath)

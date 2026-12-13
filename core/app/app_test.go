@@ -1,8 +1,10 @@
 package app
 
 import (
+	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -53,6 +55,33 @@ func TestAppAbsolutePath(t *testing.T) {
 	require.NoError(t, err)
 
 	require.Equal(t, app.Source, absPath)
+}
+
+func TestAppNormalizesForwardSlashSource(t *testing.T) {
+	absPath, err := filepath.Abs("../../examples/node-bun")
+	require.NoError(t, err)
+
+	// C:/app style paths are what Git Bash and most cross-platform tools pass on Windows
+	app, err := NewApp(filepath.ToSlash(absPath))
+	require.NoError(t, err)
+
+	require.Equal(t, absPath, app.Source)
+}
+
+func TestIsFileExecutable(t *testing.T) {
+	dir := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "script"), []byte("#!/bin/sh\n"), 0755))
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "data"), []byte("data"), 0644))
+	require.NoError(t, os.Mkdir(filepath.Join(dir, "folder"), 0755))
+
+	app, err := NewApp(dir)
+	require.NoError(t, err)
+
+	require.True(t, app.IsFileExecutable("script"))
+	// BuildKit sends every regular file from a Windows host as executable
+	require.Equal(t, runtime.GOOS == "windows", app.IsFileExecutable("data"))
+	require.False(t, app.IsFileExecutable("folder"))
+	require.False(t, app.IsFileExecutable("missing"))
 }
 
 func TestAppReadJsonWithComments(t *testing.T) {

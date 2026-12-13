@@ -421,14 +421,8 @@ func TestGenerateContextDockerignore(t *testing.T) {
 		require.NoError(t, err)
 		defer func() { _ = os.RemoveAll(tempDir) }()
 
-		dockerignorePath := filepath.Join(tempDir, ".dockerignore")
-		err = os.WriteFile(dockerignorePath, []byte("*.log\nnode_modules\n"), 0644)
-		require.NoError(t, err)
-
-		// Make the file unreadable to simulate a parsing error
-		err = os.Chmod(dockerignorePath, 0000)
-		require.NoError(t, err)
-		defer func() { _ = os.Chmod(dockerignorePath, 0644) }()
+		// a directory cannot be read as a file on any OS, while chmod 0000 has no effect on Windows or as root
+		require.NoError(t, os.Mkdir(filepath.Join(tempDir, ".dockerignore"), 0755))
 
 		// Create app with the temp directory
 		userApp, err := app.NewApp(tempDir)

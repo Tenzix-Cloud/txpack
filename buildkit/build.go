@@ -11,6 +11,7 @@ import (
 	"maps"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -281,8 +282,8 @@ func BuildWithBuildkitClient(appDir string, plan *plan.BuildPlan, opts BuildWith
 
 // determine the image name from the app dir path
 func getImageName(appDir string) string {
-	parts := strings.Split(appDir, string(os.PathSeparator))
-	name := parts[len(parts)-1]
+	// unlike filepath.Base, Split returns "" for an empty path or a trailing separator
+	_, name := filepath.Split(appDir)
 
 	// TODO how could this happen in practice?
 	if name == "" {

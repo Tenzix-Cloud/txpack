@@ -1,8 +1,10 @@
 package mise
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -162,6 +164,36 @@ func TestMiseGetAllVersions(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestGetCurrentListIgnoresEveryListedConfig(t *testing.T) {
+	mise, err := New(TestInstallDir)
+	require.NoError(t, err)
+
+	appDir := t.TempDir()
+	files := map[string]string{
+		"mise.toml":       "[tools]\nnode = \"22\"\n",
+		"mise.local.toml": "[tools]\nnode = \"20\"\n",
+		".python-version": "3.12\n",
+	}
+	for name, contents := range files {
+		require.NoError(t, os.WriteFile(filepath.Join(appDir, name), []byte(contents), 0644))
+	}
+
+	// two entries, so the list separator has to be the one mise splits on
+	output, err := mise.GetCurrentList(appDir, []string{
+		filepath.Join(appDir, "mise.local.toml"),
+		filepath.Join(appDir, ".python-version"),
+	})
+	require.NoError(t, err)
+
+	var tools map[string][]struct {
+		RequestedVersion string `json:"requested_version"`
+	}
+	require.NoError(t, json.Unmarshal([]byte(output), &tools))
+	require.NotContains(t, tools, "python")
+	require.Len(t, tools["node"], 1)
+	require.Equal(t, "22", tools["node"][0].RequestedVersion)
 }
 
 func TestMiseVersion(t *testing.T) {

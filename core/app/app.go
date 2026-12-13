@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 
 	"github.com/BurntSushi/toml"
@@ -33,7 +34,8 @@ func NewApp(path string) (*App, error) {
 	var source string
 
 	if filepath.IsAbs(path) {
-		source = path
+		// Windows accepts C:/app, but mise reports config paths as C:\app and they are compared by prefix
+		source = filepath.FromSlash(path)
 	} else {
 		currentDir, err := os.Getwd()
 		if err != nil {
@@ -301,6 +303,12 @@ func (a *App) IsFileExecutable(name string) bool {
 
 	if !info.Mode().IsRegular() {
 		return false
+	}
+
+	// Windows has no executable bit, and BuildKit marks every file sent from a Windows host as executable
+	// https://github.com/tonistiigi/fsutil/blob/master/stat.go
+	if runtime.GOOS == "windows" {
+		return true
 	}
 
 	// Check executable bit

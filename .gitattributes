@@ -1,0 +1,6 @@
+# snapshot tests compare raw bytes, so checkouts must be LF even with core.autocrlf=true
+* text=auto eol=lf
+
+# cmd.exe can misparse batch files that have LF line endings
+*.bat text eol=crlf
+*.cmd text eol=crlf

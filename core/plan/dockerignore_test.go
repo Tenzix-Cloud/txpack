@@ -51,19 +51,13 @@ func TestCheckAndParseDockerignore(t *testing.T) {
 		require.NoError(t, err)
 		defer func() { _ = os.RemoveAll(tempDir) }()
 
-		dockerignorePath := filepath.Join(tempDir, ".dockerignore")
-		err = os.WriteFile(dockerignorePath, []byte("*.log\nnode_modules\n"), 0644)
-		require.NoError(t, err)
-
-		// Make the file unreadable (this simulates permission errors)
-		err = os.Chmod(dockerignorePath, 0000)
-		require.NoError(t, err)
-		defer func() { _ = os.Chmod(dockerignorePath, 0644) }() // Restore permissions for cleanup
+		// a directory cannot be read as a file on any OS, while chmod 0000 has no effect on Windows or as root
+		require.NoError(t, os.Mkdir(filepath.Join(tempDir, ".dockerignore"), 0755))
 
 		testApp, err := app.NewApp(tempDir)
 		require.NoError(t, err)
 
-		// This should fail with a permission error
+		// This should fail with a read error
 		patterns, err := checkAndParseDockerignore(testApp)
 		require.Error(t, err)
 		require.Contains(t, err.Error(), "error reading .dockerignore")
@@ -165,14 +159,8 @@ func TestDockerignoreContext(t *testing.T) {
 		require.NoError(t, err)
 		defer func() { _ = os.RemoveAll(tempDir) }()
 
-		dockerignorePath := filepath.Join(tempDir, ".dockerignore")
-		err = os.WriteFile(dockerignorePath, []byte("*.log\n"), 0644)
-		require.NoError(t, err)
-
-		// Make the file unreadable
-		err = os.Chmod(dockerignorePath, 0000)
-		require.NoError(t, err)
-		defer func() { _ = os.Chmod(dockerignorePath, 0644) }()
+		// a directory cannot be read as a file on any OS, while chmod 0000 has no effect on Windows or as root
+		require.NoError(t, os.Mkdir(filepath.Join(tempDir, ".dockerignore"), 0755))
 
 		testApp, err := app.NewApp(tempDir)
 		require.NoError(t, err)

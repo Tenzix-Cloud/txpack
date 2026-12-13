@@ -190,6 +190,30 @@ func TestIsPathExcluded(t *testing.T) {
 	}
 }
 
+func TestResolvePathsUsesContainerPaths(t *testing.T) {
+	tests := []struct {
+		name     string
+		include  string
+		isLocal  bool
+		wantSrc  string
+		wantDest string
+	}{
+		{name: "local path keeps only the basename", include: "dist/client", isLocal: true, wantSrc: "dist/client", wantDest: "/app/client"},
+		{name: "app root", include: ".", wantSrc: "/app", wantDest: "/app"},
+		{name: "absolute path", include: "/root/.cache", wantSrc: "/root/.cache", wantDest: "/root/.cache"},
+		{name: "relative path", include: "apps/web", wantSrc: "/app/apps/web", wantDest: "/app/apps/web"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			src, dest := resolvePaths(tt.include, tt.isLocal)
+
+			require.Equal(t, tt.wantSrc, src)
+			require.Equal(t, tt.wantDest, dest)
+		})
+	}
+}
+
 func TestPathOverlap(t *testing.T) {
 	tests := []struct {
 		name     string
